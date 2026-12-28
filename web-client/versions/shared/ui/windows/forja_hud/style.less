@@ -1,0 +1,336 @@
+.forja-hud {
+  position: fixed;
+  right: 12px;
+  top: 42%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.forja-hud-btn {
+  min-width: 108px;
+  padding: 8px 12px;
+  border: 1px solid #c9a227;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #2a2118 0%, #120e0b 100%);
+  color: #f0d78c;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 162, 39, 0.25);
+}
+
+.forja-hud-btn:hover,
+.forja-hud-btn.active {
+  color: #fff4cc;
+  border-color: #f0d78c;
+  background: linear-gradient(180deg, #3a2c1c 0%, #1a120c 100%);
+}
+
+.forja-hud-btn small {
+  display: block;
+  margin-top: 2px;
+  color: #b9a27a;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.forja-modal {
+  position: fixed;
+  z-index: 80;
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(78vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1c1612 0%, #0d0b09 100%);
+  border: 1px solid #c9a227;
+  border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(139, 30, 63, 0.35);
+  color: #efe6d2;
+  font-family: Arial, Helvetica, sans-serif;
+  pointer-events: auto;
+}
+
+.forja-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: move;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+  background: linear-gradient(90deg, rgba(139, 30, 63, 0.35), rgba(201, 162, 39, 0.12));
+  user-select: none;
+}
+
+.forja-modal-head h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  color: #f0d78c;
+  font-weight: 600;
+}
+
+.forja-close {
+  border: 1px solid #c9a227;
+  background: #1a120c;
+  color: #f0d78c;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.forja-modal-body {
+  overflow: auto;
+  padding: 14px;
+}
+
+.forja-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.forja-card {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.forja-card strong {
+  display: block;
+  color: #f0d78c;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.forja-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.forja-toolbar input {
+  flex: 1;
+  min-width: 160px;
+  background: #0b0908;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  color: #efe6d2;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.forja-tab {
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  background: #16110d;
+  color: #d8c7a2;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.forja-tab.active {
+  background: #3a2a14;
+  color: #fff4cc;
+  border-color: #f0d78c;
+}
+
+.forja-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.forja-mob {
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-radius: 6px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.forja-mob h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #f6e7b8;
+}
+
+.forja-meta {
+  color: #b9a27a;
+  font-size: 11px;
+}
+
+.forja-bar {
+  height: 7px;
+  margin: 6px 0 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.forja-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8b1e3f, #d4af37);
+}
+
+.forja-equip {
+  margin-top: 6px;
+  border: 1px solid #c9a227;
+  background: #24180f;
+  color: #f0d78c;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.forja-equip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.forja-ladder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.forja-ladder table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.forja-ladder th,
+.forja-ladder td {
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.18);
+}
+
+.forja-badge {
+  display: inline-block;
+  border: 1px solid #c9a227;
+  color: #f0d78c;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.forja-error {
+  color: #ffb4b4;
+}
+
+.forja-note {
+  color: #cbb892;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .forja-summary,
+  .forja-ladder {
+    grid-template-columns: 1fr;
+  }
+  .forja-hud {
+    top: auto;
+    bottom: 120px;
+  }
+}
+
+.forja-select {
+  background: #0b0908;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  color: #efe6d2;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.forja-market-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.forja-market-item.exc h3 { color: #9dff9d; }
+.forja-market-item.anc h3 { color: #9fdcff; }
+.forja-market-item h3 small { color: #8d8270; font-weight: normal; }
+
+.forja-market-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.forja-market-foot strong { color: #f0d78c; font-size: 12px; }
+.forja-market-foot .forja-equip { margin-top: 0; }
+
+.forja-jbank-panel {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(212, 168, 79, 0.35);
+  background: rgba(16, 13, 10, 0.78);
+  border-radius: 6px;
+}
+.forja-jbank-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f3d286;
+  margin-bottom: 6px;
+}
+.forja-jbank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 6px;
+}
+.forja-jbank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+.forja-jbank-name {
+  font-size: 11px;
+  color: #d7d0c0;
+  b { color: #ffe6a8; margin-left: 3px; }
+}
+.forja-jbank-btns {
+  display: flex;
+  gap: 3px;
+}
+.forja-jb-btn {
+  padding: 2px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 3px;
+  cursor: pointer;
+  &.dep {
+    background: rgba(217, 155, 58, 0.2);
+    border: 1px solid rgba(217, 155, 58, 0.55);
+    color: #ffe29a;
+    &:hover { background: rgba(217, 155, 58, 0.38); }
+  }
+  &.wdr {
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    color: #dce3ec;
+    &:hover { background: rgba(148, 163, 184, 0.28); }
+  }
+}

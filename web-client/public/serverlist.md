@@ -1,0 +1,1 @@
+[1:S6EP3:MU FORJA:Servidor OpenMU Season 6:pt](10.147.18.162:44405@ws://10.147.18.162:3000)

@@ -1,0 +1,287 @@
+<rml>
+	<!-- bound-geometry: the progress bar fill width is the completion percentage itself -->
+<head>
+	<title>MU FORJA</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="mu_forja.rcss"/>
+</head>
+<body>
+	<div id="panel" data-model="mu_forja">
+		<div class="mf-frame mf-frame-back"></div>
+		<div class="mf-frame mf-frame-top"></div>
+		<div class="mf-frame mf-frame-middle"></div>
+		<div class="mf-frame mf-frame-bottom"></div>
+		<div class="mf-frame mf-frame-titlebar"></div>
+		<div class="mf-title">MU FORJA</div>
+		<div class="mf-close" data-event-click="forja_close()"></div>
+
+		<div class="header">
+			<span class="hero">{{character}}</span>
+			<span class="dim loading" data-class-hidden="!loading">carregando...</span>
+			<span class="spacer"></span>
+			<span class="mf-btn small" data-event-click="forja_refresh()">Atualizar</span>
+		</div>
+
+		<div class="mf-tabs">
+			<div class="mf-tab" data-class-active="active_tab == 0" data-event-click="forja_tab(0)">Bestiário (F8)</div>
+			<div class="mf-tab" data-class-active="active_tab == 1" data-event-click="forja_tab(1)">Passe (F9)</div>
+			<div class="mf-tab" data-class-active="active_tab == 2" data-event-click="forja_tab(2)">VIP (F10)</div>
+			<div class="mf-tab" data-class-active="active_tab == 3" data-event-click="forja_tab(3)">Mercado (F11)</div>
+		</div>
+
+		<div class="status" data-class-hidden="status == ''">{{status}}</div>
+
+		<!-- Tab 0: Bestiário & Pets (F8) -->
+		<div class="content" data-class-hidden="active_tab != 0">
+			<div class="mf-card best-hero">
+				<div class="best-hero-top">
+					<span class="gold-lg">{{bestiary_summary}}</span>
+					<span class="spacer"></span>
+					<span class="best-pet-lbl">{{equipped_pet}}</span>
+					<span class="mf-btn small" data-class-hidden="!has_equipped_pet" data-event-click="forja_unequip()">Desequipar</span>
+				</div>
+				<div class="best-pills">
+					<span class="stat-pill"><span class="stat-k">Vida</span><span class="stat-v">{{best_hp}}</span></span>
+					<span class="stat-pill"><span class="stat-k">Físico</span><span class="stat-v">{{best_phys}}</span></span>
+					<span class="stat-pill"><span class="stat-k">Mágico</span><span class="stat-v">{{best_wiz}}</span></span>
+					<span class="stat-pill"><span class="stat-k">Defesa</span><span class="stat-v">{{best_def}}</span></span>
+					<span class="stat-pill"><span class="stat-k">Zen</span><span class="stat-v">{{best_zen}}</span></span>
+				</div>
+			</div>
+			<div class="filters">
+				<span class="mf-btn small" data-class-active="bestiary_filter == 0" data-event-click="forja_filter(0)">Todos</span>
+				<span class="mf-btn small" data-class-active="bestiary_filter == 1" data-event-click="forja_filter(1)">Desbloqueados</span>
+				<span class="mf-btn small" data-class-active="bestiary_filter == 2" data-event-click="forja_filter(2)">Em progresso</span>
+			</div>
+			<div class="list-head row">
+				<span class="c-name">Monstro</span>
+				<span class="c-tier">Tipo</span>
+				<span class="c-prog">Abates</span>
+				<span class="c-bar">Progresso</span>
+				<span class="c-bonus">Bônus passivo</span>
+				<span class="c-act">Pet</span>
+			</div>
+			<div class="list scroll-pane">
+				<div class="row" data-for="r : bestiary" data-class-unlocked="r.unlocked" data-class-equipped="r.equipped">
+					<span class="c-name">{{r.name}} <span class="dim">{{r.level}}</span></span>
+					<span class="c-tier">{{r.tier}}</span>
+					<span class="c-prog">{{r.progress}}</span>
+					<span class="c-bar"><span class="bar"><span class="bar-fill" data-style-width="r.percent"></span></span></span>
+					<span class="c-bonus">{{r.bonus}}</span>
+					<span class="c-act"><span class="mf-btn small" data-class-disabled="!r.unlocked" data-class-on="r.equipped" data-event-click="forja_pet(r.number)">{{r.action}}</span></span>
+				</div>
+			</div>
+			<div class="hint">Os bônus passivos dos pets desbloqueados valem sempre, mesmo sem o pet equipado.</div>
+		</div>
+
+		<!-- Tab 1: Passe da Forja (F9) -->
+		<div class="content" data-class-hidden="active_tab != 1">
+			<div class="mf-card pass-hero">
+				<div class="pass-hero-top">
+					<span class="gold-lg">{{pass_title}}</span>
+					<span class="pass-lv-badge">{{pass_level}}</span>
+					<span class="spacer"></span>
+					<span class="pass-prem-badge">{{pass_premium}}</span>
+				</div>
+				<div class="xp-row">
+					<span class="bar big"><span class="bar-fill" data-style-width="pass_percent"></span></span>
+					<span class="xp-text">{{pass_xp}}</span>
+				</div>
+			</div>
+			<div class="section-title">Missões</div>
+			<div class="missions">
+				<div class="mission" data-for="m : missions">
+					<span class="m-label">{{m.label}}</span>
+					<span class="m-prog">{{m.progress}}</span>
+				</div>
+			</div>
+			<div class="section-title">Recompensas</div>
+			<div class="list-head prow">
+				<span class="p-lv">Nv</span>
+				<span class="p-free">Trilha Gratuita</span>
+				<span class="p-fs">Status</span>
+				<span class="p-prem">Trilha Premium</span>
+				<span class="p-ps">Status</span>
+			</div>
+			<div class="list pass-list scroll-pane">
+				<div class="prow" data-for="w : rewards">
+					<span class="p-lv">{{w.level}}</span>
+					<span class="p-free">{{w.free}}</span>
+					<span class="p-fs state">{{w.free_state}}</span>
+					<span class="p-prem">{{w.premium}}</span>
+					<span class="p-ps state">{{w.premium_state}}</span>
+				</div>
+			</div>
+			<div class="hint">Resgate com /pass claim no chat. Toda a progressão de poder está na trilha gratuita.</div>
+		</div>
+
+		<!-- Tab 2: VIP (F10) -->
+		<div class="content" data-class-hidden="active_tab != 2">
+			<div class="mf-card vip-banner" data-class-active-vip="vip_is_active">
+				<div class="vip-banner-left">
+					<div class="vip-heading" data-class-gold-heading="vip_is_active">{{vip_tier_heading}}</div>
+					<div class="vip-subline">{{vip_status_line}}</div>
+				</div>
+				<div class="vip-banner-badges">
+					<span class="vip-pill" data-for="b : vip_badges">{{b}}</span>
+				</div>
+			</div>
+			<div class="vip-compare-grid">
+				<div class="vip-plan-card" data-class-current="!vip_is_active">
+					<div class="plan-head">
+						<span class="plan-title">PLANO FREE</span>
+						<span class="plan-tag" data-class-hidden="vip_is_active">Seu plano</span>
+					</div>
+					<div class="plan-row"><span class="plan-k">Experiência</span><span class="plan-v">+0% (Padrão)</span></div>
+					<div class="plan-row"><span class="plan-k">Custo de /reset</span><span class="plan-v">Padrão</span></div>
+					<div class="plan-row"><span class="plan-k">Baús da Conta</span><span class="plan-v">1 Baú</span></div>
+					<div class="plan-row"><span class="plan-k">Chaos &amp; Joias</span><span class="plan-v">Taxa base</span></div>
+					<div class="plan-row last"><span class="plan-k">Dungeons Diárias</span><span class="plan-v">1 entrada / dia</span></div>
+				</div>
+				<div class="vip-plan-card vip-gold-card" data-class-current="vip_is_active">
+					<div class="plan-head">
+						<span class="plan-title gold">PLANO VIP</span>
+						<span class="plan-tag gold-tag" data-class-hidden="!vip_is_active">Ativo</span>
+					</div>
+					<div class="plan-row"><span class="plan-k">Experiência</span><span class="plan-v gold">{{vip_plan_exp}}</span></div>
+					<div class="plan-row"><span class="plan-k">Custo de /reset</span><span class="plan-v gold">{{vip_plan_reset}}</span></div>
+					<div class="plan-row"><span class="plan-k">Baús da Conta</span><span class="plan-v gold">{{vip_plan_vaults}}</span></div>
+					<div class="plan-row"><span class="plan-k">Chaos &amp; Joias</span><span class="plan-v gold">{{vip_plan_chaos}}</span></div>
+					<div class="plan-row last"><span class="plan-k">Dungeons Diárias</span><span class="plan-v gold">{{vip_plan_dungeons}}</span></div>
+				</div>
+			</div>
+			<div class="hint">VIP justo: mais conforto, ritmo e espaço sem nenhuma vantagem direta em PvP.</div>
+		</div>
+
+		<!-- Tab 3: Mercado (F11) -->
+		<div class="content" data-class-hidden="active_tab != 3">
+			<div class="mkt-topbar">
+				<span class="mf-btn small" data-class-active="market_mode == 0" data-event-click="forja_market_mode(0)">Explorar Mercado</span>
+				<span class="mf-btn small" data-class-active="market_mode == 1" data-event-click="forja_market_mode(1)">Vender Item</span>
+				<span class="spacer"></span>
+				<span class="gold mkt-pending">{{market_pending}}</span>
+				<span class="mf-btn small" data-event-click="forja_market_claim()">Receber entregas</span>
+				<span class="mf-btn small" data-event-click="forja_open_jbank()">Banco de Joias (J)</span>
+			</div>
+
+			<!-- Sub-mode 0: Explorar Mercado -->
+			<div class="mkt-pane" data-class-hidden="market_mode != 0">
+				<div class="filters compact">
+					<span class="flt-lbl">Tipo:</span>
+					<span class="mf-btn small" data-class-active="market_category == 0" data-event-click="forja_market_category(0)">Todos</span>
+					<span class="mf-btn small" data-class-active="market_category == 1" data-event-click="forja_market_category(1)">Armas</span>
+					<span class="mf-btn small" data-class-active="market_category == 2" data-event-click="forja_market_category(2)">Armaduras</span>
+					<span class="mf-btn small" data-class-active="market_category == 3" data-event-click="forja_market_category(3)">Asas/Pets</span>
+					<span class="mf-btn small" data-class-active="market_category == 4" data-event-click="forja_market_category(4)">Joias</span>
+					<span class="mf-btn small" data-class-active="market_category == 5" data-event-click="forja_market_category(5)">Outros</span>
+				</div>
+				<div class="filters compact">
+					<span class="flt-lbl">Moeda:</span>
+					<span class="mf-btn small" data-class-active="market_currency == 0" data-event-click="forja_market_currency(0)">Todas</span>
+					<span class="mf-btn small" data-class-active="market_currency == 1" data-event-click="forja_market_currency(1)">Zen</span>
+					<span class="mf-btn small" data-class-active="market_currency == 2" data-event-click="forja_market_currency(2)">Bless</span>
+					<span class="mf-btn small" data-class-active="market_currency == 3" data-event-click="forja_market_currency(3)">Soul</span>
+					<span class="mf-btn small" data-class-active="market_currency == 4" data-event-click="forja_market_currency(4)">Chaos</span>
+					<span class="mf-btn small" data-class-active="market_currency == 5" data-event-click="forja_market_currency(5)">Life</span>
+					<span class="mf-btn small" data-class-active="market_currency == 6" data-event-click="forja_market_currency(6)">Creation</span>
+					<span class="flt-sep"></span>
+					<span class="mf-btn small" data-class-active="market_excellent" data-event-click="forja_market_toggle(0)">Exc</span>
+					<span class="mf-btn small" data-class-active="market_luck" data-event-click="forja_market_toggle(1)">Luck</span>
+					<span class="mf-btn small" data-class-active="market_skill" data-event-click="forja_market_toggle(2)">Skill</span>
+					<span class="mf-btn small" data-class-active="market_ancient" data-event-click="forja_market_toggle(3)">Ancient</span>
+				</div>
+				<div class="list-head mrow">
+					<span class="k-id">#</span>
+					<span class="k-name">Item</span>
+					<span class="k-badges">Opções</span>
+					<span class="k-seller">Vendedor</span>
+					<span class="k-price">Preço</span>
+					<span class="k-act"></span>
+				</div>
+				<div class="list scroll-pane">
+					<div class="mrow" data-for="k : market" data-class-excellent="k.excellent" data-event-mouseover="forja_market_hover(k.id)" data-event-mouseout="forja_market_unhover()">
+						<span class="k-id dim">{{k.id_text}}</span>
+						<span class="k-name">{{k.name}}</span>
+						<span class="k-badges">{{k.badges}}</span>
+						<span class="k-seller">{{k.seller}}</span>
+						<span class="k-price gold">{{k.price}}</span>
+						<span class="k-act"><span class="mf-btn small" data-class-on="k.own" data-event-click="forja_market_action(k.id)">{{k.action}}</span></span>
+					</div>
+				</div>
+				<div class="hint">Passe o mouse sobre qualquer item para ver os detalhes completos. Tecla J abre o Banco de Joias.</div>
+			</div>
+
+			<!-- Sub-mode 1: Vender Item -->
+			<div class="mkt-pane" data-class-hidden="market_mode != 1">
+				<div class="sell-split">
+					<div class="sell-bag-col">
+						<div class="sell-col-head">
+							<span class="gold">Mochila do Personagem</span>
+							<span class="spacer"></span>
+							<span class="dim">{{bag_count_label}}</span>
+						</div>
+						<div class="list scroll-pane">
+							<div class="bag-row" data-for="b : bag_items" data-class-selected="b.slot == sell_slot" data-event-click="forja_sell_select(b.slot)">
+								<div class="bag-row-top">
+									<span class="bag-slot">{{b.slot_label}}</span>
+									<span class="bag-name">{{b.display_name}}</span>
+								</div>
+								<div class="bag-opts" data-class-hidden="b.options == ''">{{b.options}}</div>
+							</div>
+						</div>
+					</div>
+					<div class="sell-form-col">
+						<div class="mf-card sell-sel-card">
+							<div class="sell-sel-title">{{sell_item_title}}</div>
+							<div class="sell-sel-meta">{{sell_item_meta}}</div>
+						</div>
+						<div class="sell-section">
+							<div class="sell-lbl">Moeda de venda</div>
+							<div class="sell-btn-row">
+								<span class="mf-btn small" data-class-active="sell_currency == 0" data-event-click="forja_sell_currency(0)">Zen</span>
+								<span class="mf-btn small" data-class-active="sell_currency == 1" data-event-click="forja_sell_currency(1)">Bless</span>
+								<span class="mf-btn small" data-class-active="sell_currency == 2" data-event-click="forja_sell_currency(2)">Soul</span>
+								<span class="mf-btn small" data-class-active="sell_currency == 3" data-event-click="forja_sell_currency(3)">Chaos</span>
+								<span class="mf-btn small" data-class-active="sell_currency == 4" data-event-click="forja_sell_currency(4)">Life</span>
+								<span class="mf-btn small" data-class-active="sell_currency == 5" data-event-click="forja_sell_currency(5)">Creation</span>
+							</div>
+						</div>
+						<div class="sell-section">
+							<div class="sell-price-head">
+								<span class="sell-lbl">Preço do anúncio</span>
+								<span class="spacer"></span>
+								<span class="gold-lg">{{sell_price_text}}</span>
+							</div>
+							<div class="sell-btn-row">
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(1)">+1</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(5)">+5</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(10)">+10</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(50)">+50</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(100)">+100</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_add(1000000)">+1M</span>
+								<span class="mf-btn small" data-event-click="forja_sell_price_clear()">Zerar</span>
+							</div>
+						</div>
+						<div class="sell-submit-row">
+							<span class="mf-btn sell-submit" data-class-disabled="sell_slot &lt; 0 || sell_price &lt;= 0" data-event-click="forja_sell_submit()">Anunciar no Mercado</span>
+						</div>
+					</div>
+				</div>
+				<div class="hint">Selecione o item na mochila, ajuste moeda e preço e clique em Anunciar no Mercado (sem precisar digitar /sell).</div>
+			</div>
+		</div>
+
+		<!-- Floating MU-style item tooltip for F11 Mercado -->
+		<div id="mf-market-tip" data-class-hidden="!market_tip_visible || active_tab != 3 || market_mode != 0">
+			<div class="tip-title" data-class-normal="market_tip_rarity == 'normal'" data-class-magic="market_tip_rarity == 'magic'" data-class-excellent="market_tip_rarity == 'excellent'" data-class-ancient="market_tip_rarity == 'ancient'" data-class-jewel="market_tip_rarity == 'jewel'">{{market_tip_title}}</div>
+			<div class="tip-meta">{{market_tip_meta}}</div>
+			<div class="tip-sep"></div>
+			<div class="tip-line" data-for="tl : market_tip_lines" data-class-blue="tl.tone == 'blue'" data-class-green="tl.tone == 'green'" data-class-cyan="tl.tone == 'cyan'" data-class-purple="tl.tone == 'purple'" data-class-dim="tl.tone == 'dim'">{{tl.text}}</div>
+			<div class="tip-sep"></div>
+			<div class="tip-foot">{{market_tip_footer}}</div>
+		</div>
+
+		<div class="footer">D / F7 Dungeons · F8 Bestiário · F9 Passe · F10 VIP · F11 Mercado · J Joias · Esc fecha</div>
+	</div>
+</body>
+</rml>

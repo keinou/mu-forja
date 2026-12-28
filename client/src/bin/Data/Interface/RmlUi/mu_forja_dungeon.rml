@@ -1,0 +1,124 @@
+<rml>
+<head>
+	<title>DUNGEONS — MU FORJA</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="mu_forja_dungeon.rcss"/>
+</head>
+<body>
+	<div id="panel" data-model="mu_forja_dungeon">
+		<div class="mf-frame mf-frame-back"></div>
+		<div class="mf-frame mf-frame-top"></div>
+		<div class="mf-frame mf-frame-middle"></div>
+		<div class="mf-frame mf-frame-bottom"></div>
+		<div class="mf-frame mf-frame-titlebar"></div>
+		<div class="mf-title">DUNGEONS — MU FORJA</div>
+		<div class="mf-close" data-event-click="dg_close()"></div>
+
+		<div class="header">
+			<span class="gold-lg">Dungeon Finder</span>
+			<span class="dim loading" data-class-hidden="!loading">carregando...</span>
+			<span class="dim status">{{status}}</span>
+			<span class="spacer"></span>
+			<span class="dg-daily-badge">Restantes hoje: <span class="gold">{{daily}}</span> <span class="amber">{{plan}}</span></span>
+			<span class="mf-btn small" data-event-click="dg_refresh()">Atualizar</span>
+		</div>
+
+		<div class="dg-columns">
+			<!-- Left column: dungeon list -->
+			<div class="dg-left">
+				<div class="section-title">Lista de Dungeons</div>
+				<div class="dg-card selected">
+					<div class="dg-card-name">Cripta da Forja</div>
+					<div class="dg-card-sub">Boss: Lorde Gorgon · Lv 150+</div>
+					<div class="dg-card-sub dim">3 ondas + Boss · Solo ou Party</div>
+				</div>
+				<div class="dg-card locked">
+					<div class="dg-card-row">
+						<span class="dg-card-name">Santuário do Abismo</span>
+						<span class="spacer"></span>
+						<span class="dg-soon">Em breve</span>
+					</div>
+					<div class="dg-card-sub">Bloqueada · novos desafios em breve</div>
+				</div>
+				<div class="hint">Limite diário: 1 entrada Free / 3 entradas VIP (horário de Brasília).</div>
+			</div>
+
+			<!-- Right column: selected dungeon -->
+			<div class="dg-right">
+				<div class="dg-subtabs">
+					<span class="mf-btn" data-class-active="sub_tab == 0" data-event-click="dg_subtab(0)">Seleção de Tier</span>
+					<span class="mf-btn" data-class-active="sub_tab == 1" data-event-click="dg_subtab(1)">Ranking</span>
+					<span class="spacer"></span>
+					<span class="dg-tier-title">{{tier_title}}</span>
+				</div>
+
+				<div class="dg-pane" data-class-hidden="sub_tab != 0">
+					<div class="filters">
+						<span class="mf-btn small" data-class-active="tier == 1" data-event-click="dg_tier(1)">T1 Normal</span>
+						<span class="mf-btn small" data-class-active="tier == 2" data-event-click="dg_tier(2)">T2 Veterano</span>
+						<span class="mf-btn small" data-class-active="tier == 3" data-event-click="dg_tier(3)">T3 Pesadelo</span>
+						<span class="mf-btn small" data-class-active="tier == 4" data-event-click="dg_tier(4)">T4 Inferno</span>
+						<span class="mf-btn small" data-class-active="tier == 5" data-event-click="dg_tier(5)">T5 Mítico</span>
+					</div>
+					<div class="dg-specs">
+						<span class="dg-spec"><span class="dg-k">Boss:</span> <span class="dg-v gold">{{boss}}</span></span>
+						<span class="dg-spec"><span class="dg-k">Recomendado:</span> <span class="dg-v">{{recommended}}</span></span>
+						<span class="dg-spec"><span class="dg-k">Ondas:</span> <span class="dg-v">{{waves}}</span></span>
+					</div>
+					<div class="dg-detail">
+						<div class="dg-detail-col">
+							<div class="section-title">Mecânicas ativas</div>
+							<div class="dg-lines">
+								<div class="dg-line" data-for="mc : mechanics"><span class="amber">▸</span> {{mc.text}}</div>
+							</div>
+						</div>
+						<div class="dg-detail-col">
+							<div class="section-title">Drops (% por item)</div>
+							<div class="dg-lines">
+								<div class="dg-line" data-for="dp : drops"><span class="gold">◆</span> {{dp.text}}</div>
+							</div>
+						</div>
+					</div>
+					<div class="dg-actions">
+						<span class="mf-btn on" data-event-click="dg_enter(0)">Entrar Solo</span>
+						<span class="mf-btn" data-event-click="dg_enter(1)">Entrar em Party</span>
+						<span class="mf-btn" data-event-click="dg_leave()">Sair</span>
+					</div>
+				</div>
+
+				<div class="dg-pane" data-class-hidden="sub_tab != 1">
+					<div class="filters">
+						<span class="mf-btn small" data-class-active="tier == 1" data-event-click="dg_tier(1)">T1</span>
+						<span class="mf-btn small" data-class-active="tier == 2" data-event-click="dg_tier(2)">T2</span>
+						<span class="mf-btn small" data-class-active="tier == 3" data-event-click="dg_tier(3)">T3</span>
+						<span class="mf-btn small" data-class-active="tier == 4" data-event-click="dg_tier(4)">T4</span>
+						<span class="mf-btn small" data-class-active="tier == 5" data-event-click="dg_tier(5)">T5</span>
+						<span class="flt-sep"></span>
+						<span class="mf-btn small" data-class-active="mode == 'solo'" data-event-click="dg_mode('solo')">Solo</span>
+						<span class="mf-btn small" data-class-active="mode == 'party'" data-event-click="dg_mode('party')">Party</span>
+						<span class="spacer"></span>
+						<span class="section-title dg-rank-title">Top 10 Mais Rápidos — <span class="amber">{{mode == 'party' ? 'Party' : 'Solo'}}</span></span>
+					</div>
+					<div class="list-head row">
+						<span class="rk-rank">#</span>
+						<span class="rk-leader">Líder / Grupo</span>
+						<span class="rk-time">Tempo</span>
+						<span class="rk-date">Data</span>
+					</div>
+					<div class="list scroll-pane">
+						<div class="row" data-for="r : rank">
+							<span class="rk-rank gold">{{r.rank}}</span>
+							<span class="rk-leader">{{r.leader}}</span>
+							<span class="rk-time amber">{{r.time}}</span>
+							<span class="rk-date dim">{{r.date}}</span>
+						</div>
+						<div class="dg-empty dim" data-if="rank.size == 0">Nenhum tempo registrado neste Tier ainda.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer">D / F7 Dungeons · F8 Bestiário · F9 Passe · F10 VIP · F11 Mercado · J Joias · Esc fecha</div>
+	</div>
+</body>
+</rml>

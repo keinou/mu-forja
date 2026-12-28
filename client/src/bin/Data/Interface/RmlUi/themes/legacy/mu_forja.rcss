@@ -1,0 +1,427 @@
+/* MU FORJA - Bestiário, Passe, VIP, Mercado & Dungeon.
+   Authentic native MU Online chrome: warm cream (#e8dcc0), MU gold (#ffd257), amber (#f5a623),
+   bronze/iron borders (#5c4c33 / #7d6742). ZERO green UI text (green is ONLY for Excellent item rarity). */
+body { pointer-events: none; font-family: "token(font-body)"; }
+
+#panel {
+	position: absolute;
+	left: 50%;
+	top: 18dp;
+	width: 700dp;
+	height: 404dp;
+	margin-left: -350dp;
+	pointer-events: auto;
+	color: #e8dcc0;
+	font-size: 12dp;
+	display: flex;
+	flex-direction: column;
+	padding: 50dp 26dp 42dp 26dp;
+	box-sizing: border-box;
+}
+
+/* Native msgbox frame (newui_msgbox_*), ninepatched like option_window.rcss. */
+@spritesheet mf-cap-top-sheet    { src: "../../../newui_msgbox_top.tga";    mf-cap-top:    0px 0px 230px 67px; mf-cap-top-inner:    12px 12px 206px 43px; }
+@spritesheet mf-cap-middle-sheet { src: "../../../newui_msgbox_middle.tga"; mf-cap-middle: 0px 0px 230px 15px; mf-cap-middle-inner: 12px  4px 206px  7px; }
+@spritesheet mf-cap-bottom-sheet { src: "../../../newui_msgbox_bottom.tga"; mf-cap-bottom: 0px 0px 230px 50px; mf-cap-bottom-inner: 12px 12px 206px 26px; }
+@spritesheet mf-back-sheet       { src: "../../../newui_msgbox_back.jpg";   mf-back:       0px 0px 222px 250px; }
+@spritesheet mf-titlebar-sheet   { src: "../../../newui_Message_03.tga";    mf-titlebar:   0px 0px 230px 67px; mf-titlebar-inner:   12px 12px 206px 43px; }
+@spritesheet mf-exit-sheet       { src: "../../../newui_exit_00.tga";       mf-exit:       0px 0px 36px 29px; }
+
+.mf-frame { position: absolute; pointer-events: none; z-index: -1; }
+.mf-frame-back     { left: 4dp; right: 4dp; top: 5dp; bottom: 5dp; decorator: image(mf-back repeat left top); }
+.mf-frame-top      { left: 0; right: 0; top: 0; height: 67dp; decorator: ninepatch(mf-cap-top, mf-cap-top-inner); }
+.mf-frame-middle   { left: 0; right: 0; top: 67dp; bottom: 50dp; decorator: ninepatch(mf-cap-middle, mf-cap-middle-inner); }
+.mf-frame-bottom   { left: 0; right: 0; bottom: 0; height: 50dp; decorator: ninepatch(mf-cap-bottom, mf-cap-bottom-inner); }
+.mf-frame-titlebar { left: 0; right: 0; top: 0; height: 67dp; decorator: ninepatch(mf-titlebar, mf-titlebar-inner); }
+
+.mf-title {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 14dp;
+	text-align: center;
+	font-weight: bold;
+	font-size: 14dp;
+	color: #f4efe4;
+	pointer-events: none;
+}
+
+.mf-close {
+	position: absolute;
+	left: 22dp;
+	bottom: 9dp;
+	width: 36dp;
+	height: 29dp;
+	cursor: pointer;
+	pointer-events: auto;
+	decorator: image(mf-exit);
+}
+.mf-close:hover { filter: brightness(1.25); }
+
+.header { position: relative; z-index: 1; display: flex; flex-direction: row; align-items: center; height: 18dp; flex-shrink: 0; }
+.hero { color: #ffd257; font-size: 12dp; font-weight: bold; margin-right: 10dp; }
+.dim { color: #a99b82; }
+.gold { color: #ffd257; font-weight: bold; }
+.gold-lg { color: #ffd257; font-size: 13dp; font-weight: bold; }
+.amber { color: #f5a623; font-weight: bold; }
+.loading { margin-right: 10dp; }
+.spacer { flex: 1; }
+
+/* Quest tab sprites (Quest_tab01/02), ninepatched. */
+@spritesheet mf-tab-idle-sheet {
+	src: "../../../Quest_tab01.tga";
+	mf-tab-idle:      0px 0px 47px 22px; mf-tab-idle-inner:      5px 4px 37px 14px;
+	mf-tab-idle-last: 0px 0px 48px 22px; mf-tab-idle-last-inner: 5px 4px 38px 14px;
+}
+@spritesheet mf-tab-active-sheet { src: "../../../Quest_tab02.tga"; mf-tab-active: 0px 0px 48px 22px; mf-tab-active-inner: 4px 4px 40px 14px; }
+.mf-tabs { position: relative; z-index: 1; display: flex; flex-direction: row; height: 22dp; flex-shrink: 0; margin-top: 3dp; }
+.mf-tab {
+	flex: 1 1 auto;
+	height: 22dp;
+	line-height: 22dp;
+	padding: 0 6dp;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+	pointer-events: auto;
+	color: #b7aa92;
+	decorator: ninepatch(mf-tab-idle, mf-tab-idle-inner);
+}
+.mf-tab:last-child { decorator: ninepatch(mf-tab-idle-last, mf-tab-idle-last-inner); }
+.mf-tab:hover { color: #f4efe4; }
+.mf-tab.active { color: #ffd257; font-weight: bold; decorator: ninepatch(mf-tab-active, mf-tab-active-inner); }
+
+.status { display: block; position: relative; z-index: 1; color: #f5a623; height: 14dp; line-height: 14dp; font-size: 11dp; flex-shrink: 0; margin-top: 1dp; }
+.content { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; padding: 4dp 0 0 0; overflow: hidden; min-height: 0; }
+.content.hidden, .hidden { display: none; }
+
+/* Shared recessed MU card */
+.mf-card {
+	display: flex;
+	flex-direction: column;
+	padding: 6dp 10dp;
+	background-color: rgba(12, 10, 8, 210);
+	border: 1dp #6b5839;
+	flex-shrink: 0;
+}
+
+.filters { display: flex; flex-direction: row; align-items: center; margin: 4dp 0; flex-shrink: 0; }
+.filters.compact { margin: 2dp 0; }
+.flt-lbl { color: #a99b82; font-size: 11dp; margin-right: 5dp; white-space: nowrap; }
+.flt-sep { display: inline-block; width: 1dp; height: 14dp; background-color: #5c4c33; margin: 0 6dp 0 2dp; }
+
+/* Native MU buttons: ninepatch inner Y strictly at 5px / 28px / 51px (zero ghost bars). */
+@spritesheet mf-btn-sheet {
+	src: "../../../newui_btn_empty_very_small.tga";
+	mf-btn-up:   0px  0px 53px 23px; mf-btn-up-inner:   6px  5px 41px 13px;
+	mf-btn-over: 0px 23px 53px 23px; mf-btn-over-inner: 6px 28px 41px 13px;
+	mf-btn-down: 0px 46px 53px 23px; mf-btn-down-inner: 6px 51px 41px 13px;
+}
+.mf-btn {
+	display: inline-block;
+	position: relative;
+	height: 18dp;
+	line-height: 18dp;
+	padding: 0 7dp;
+	margin-right: 4dp;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+	pointer-events: auto;
+	color: #f0e6d2;
+	decorator: ninepatch(mf-btn-up, mf-btn-up-inner);
+	box-sizing: border-box;
+}
+.mf-btn:hover { color: #ffffff; decorator: ninepatch(mf-btn-over, mf-btn-over-inner); }
+.mf-btn.active, .mf-btn.on { color: #ffd257; font-weight: bold; decorator: ninepatch(mf-btn-down, mf-btn-down-inner); }
+.mf-btn.disabled { color: #7a7060; image-color: rgba(110, 110, 110, 255); cursor: default; }
+.small { font-size: 11dp; }
+
+/* Shared table primitives */
+.row { display: flex; flex-direction: row; align-items: center; padding: 2dp 6dp; min-height: 21dp; border-bottom: 1dp rgba(110, 92, 58, 55); flex-shrink: 0; }
+.list-head { color: #ffd257; font-weight: bold; font-size: 11dp; background-color: rgba(28, 22, 14, 180); border-top: 1dp #5c4c33; border-bottom: 1dp #7d6742; min-height: 18dp; }
+.list { flex: 1; min-height: 0; background-color: rgba(10, 8, 6, 175); border: 1dp #5c4c33; border-top: 0; }
+.section-title { display: block; color: #ffd257; font-size: 11dp; font-weight: bold; margin-top: 5dp; margin-bottom: 2dp; flex-shrink: 0; }
+.hint { display: block; color: #a99b82; font-size: 10dp; margin-top: 3dp; flex-shrink: 0; }
+.footer { position: absolute; left: 70dp; right: 26dp; bottom: 15dp; text-align: right; color: #a99b82; font-size: 10dp; pointer-events: none; }
+
+/* Progress bars: warm MU amber-gold fill on recessed dark iron track */
+.bar { display: inline-block; width: 76dp; height: 8dp; background-color: #120f0b; border: 1dp #5c4c33; box-sizing: border-box; }
+.bar.big { width: 300dp; height: 10dp; }
+.bar-fill { display: block; height: 100%; background-color: #d48f2a; }
+
+/* Tab 0: Bestiário */
+.best-hero { gap: 5dp; }
+.best-hero-top { display: flex; flex-direction: row; align-items: center; }
+.best-pet-lbl { color: #f5a623; font-size: 11dp; margin-right: 8dp; }
+.best-pills { display: flex; flex-direction: row; align-items: center; gap: 6dp; }
+.stat-pill {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 5dp;
+	padding: 2dp 7dp;
+	background-color: rgba(28, 22, 14, 220);
+	border: 1dp #5c4c33;
+	font-size: 11dp;
+}
+.stat-k { color: #a99b82; }
+.stat-v { color: #ffd257; font-weight: bold; }
+
+.row.unlocked .c-name { color: #ffd257; }
+.row.equipped { background-color: rgba(110, 74, 22, 105); }
+.c-name  { width: 166dp; white-space: nowrap; overflow: hidden; }
+.c-tier  { width: 54dp; color: #c8bca4; }
+.c-prog  { width: 76dp; color: #e8dcc0; }
+.c-bar   { width: 84dp; }
+.c-bonus { flex: 1; white-space: nowrap; color: #e8dcc0; }
+.c-act   { width: 76dp; text-align: right; }
+.c-act .mf-btn { margin-right: 0; }
+
+/* Tab 1: Passe da Forja */
+.pass-hero { gap: 5dp; }
+.pass-hero-top { display: flex; flex-direction: row; align-items: center; gap: 8dp; }
+.pass-lv-badge {
+	display: inline-block;
+	padding: 1dp 7dp;
+	background-color: rgba(120, 82, 24, 140);
+	border: 1dp #9a7a3e;
+	color: #ffd257;
+	font-size: 11dp;
+	font-weight: bold;
+}
+.pass-prem-badge {
+	display: inline-block;
+	padding: 1dp 7dp;
+	background-color: rgba(28, 22, 14, 220);
+	border: 1dp #5c4c33;
+	color: #e8dcc0;
+	font-size: 11dp;
+}
+.xp-row { display: flex; flex-direction: row; align-items: center; }
+.xp-text { margin-left: 10dp; font-size: 11dp; color: #e8dcc0; }
+
+.missions { display: flex; flex-direction: column; flex-shrink: 0; background-color: rgba(10, 8, 6, 175); border: 1dp #5c4c33; padding: 2dp 6dp; }
+.mission { display: flex; flex-direction: row; align-items: center; padding: 2dp 2dp; border-bottom: 1dp rgba(110, 92, 58, 40); font-size: 11dp; }
+.mission:last-child { border-bottom: 0; }
+.m-label { flex: 1; color: #e8dcc0; }
+.m-prog { width: 100dp; text-align: right; color: #f5a623; font-weight: bold; }
+
+.prow { display: flex; flex-direction: row; align-items: center; padding: 2dp 6dp; min-height: 19dp; border-bottom: 1dp rgba(110, 92, 58, 50); font-size: 11dp; flex-shrink: 0; }
+.p-lv { width: 28dp; color: #ffd257; font-weight: bold; }
+.p-free { flex: 1; color: #e8dcc0; padding-right: 4dp; }
+.p-fs { width: 68dp; text-align: right; padding-right: 8dp; }
+.p-prem { flex: 1; color: #d8c8f5; padding-right: 4dp; }
+.p-ps { width: 64dp; text-align: right; }
+.state { color: #a99b82; font-size: 10dp; }
+
+/* Tab 2: VIP (2-part structured layout, zero glued text) */
+.vip-banner {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10dp 14dp;
+	border: 1dp #7d6742;
+}
+.vip-banner.active-vip {
+	background-color: rgba(34, 24, 12, 225);
+	border: 1dp #b89348;
+}
+.vip-banner-left { display: flex; flex-direction: column; gap: 3dp; }
+.vip-heading { display: block; font-size: 17dp; font-weight: bold; color: #f4efe4; }
+.vip-heading.gold-heading { color: #ffd257; }
+.vip-subline { display: block; font-size: 11dp; color: #c8bca4; }
+.vip-banner-badges { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 5dp; max-width: 350dp; }
+.vip-pill {
+	display: inline-block;
+	padding: 2dp 7dp;
+	background-color: rgba(28, 22, 14, 230);
+	border: 1dp #8c703c;
+	color: #ffd257;
+	font-size: 11dp;
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+.vip-compare-grid {
+	display: flex;
+	flex-direction: row;
+	gap: 10dp;
+	flex: 1;
+	margin-top: 8dp;
+	min-height: 0;
+}
+.vip-plan-card {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	padding: 10dp 14dp;
+	background-color: rgba(12, 10, 8, 200);
+	border: 1dp #5c4c33;
+}
+.vip-plan-card.vip-gold-card { border-color: #8c703c; background-color: rgba(24, 18, 10, 215); }
+.vip-plan-card.current { border-color: #d4a64a; background-color: rgba(38, 28, 14, 225); }
+.plan-head {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding-bottom: 6dp;
+	margin-bottom: 4dp;
+	border-bottom: 1dp #6b5839;
+}
+.plan-title { font-size: 13dp; font-weight: bold; color: #f0e6d2; }
+.plan-tag {
+	display: inline-block;
+	padding: 1dp 6dp;
+	background-color: rgba(45, 38, 28, 220);
+	border: 1dp #7d6742;
+	color: #e8dcc0;
+	font-size: 10dp;
+}
+.plan-tag.gold-tag { background-color: rgba(120, 82, 24, 160); border-color: #d4a64a; color: #ffd257; font-weight: bold; }
+.plan-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6dp 0;
+	border-bottom: 1dp rgba(110, 92, 58, 50);
+	font-size: 11dp;
+}
+.plan-row.last { border-bottom: 0; }
+.plan-k { color: #a99b82; }
+.plan-v { color: #e8dcc0; text-align: right; }
+
+/* Tab 3: Mercado (Explorar + Vender Item) */
+.mkt-topbar { display: flex; flex-direction: row; align-items: center; margin-bottom: 2dp; flex-shrink: 0; }
+.mkt-pending { font-size: 11dp; margin-right: 8dp; }
+.mkt-pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.mkt-pane.hidden { display: none; }
+
+.mrow { display: flex; flex-direction: row; align-items: center; padding: 2dp 6dp; min-height: 21dp; border-bottom: 1dp rgba(110, 92, 58, 55); flex-shrink: 0; }
+.mrow:hover { background-color: rgba(42, 33, 20, 140); }
+.mrow.excellent .k-name { color: #6ee787; }
+.k-id     { width: 38dp; }
+.k-name   { width: 205dp; white-space: nowrap; overflow: hidden; }
+.k-badges { width: 132dp; color: #a99b82; font-size: 11dp; white-space: nowrap; overflow: hidden; }
+.k-seller { flex: 1; white-space: nowrap; overflow: hidden; }
+.k-price  { width: 102dp; text-align: right; padding-right: 8dp; }
+.k-act    { width: 74dp; text-align: right; }
+.k-act .mf-btn { margin-right: 0; }
+
+/* Market Sell UI */
+.sell-split { display: flex; flex-direction: row; gap: 10dp; flex: 1; min-height: 0; margin-top: 3dp; }
+.sell-bag-col { width: 325dp; display: flex; flex-direction: column; min-height: 0; }
+.sell-col-head {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	padding: 4dp 8dp;
+	background-color: rgba(28, 22, 14, 190);
+	border: 1dp #6b5839;
+	font-size: 11dp;
+	flex-shrink: 0;
+}
+.bag-row {
+	display: flex;
+	flex-direction: column;
+	padding: 4dp 8dp;
+	border-bottom: 1dp rgba(110, 92, 58, 55);
+	cursor: pointer;
+	pointer-events: auto;
+}
+.bag-row:hover { background-color: rgba(42, 33, 20, 150); }
+.bag-row.selected { background-color: rgba(110, 76, 22, 130); border-left: 2dp #ffd257; }
+.bag-row-top { display: flex; flex-direction: row; align-items: center; gap: 6dp; }
+.bag-slot { color: #a99b82; font-size: 10dp; width: 48dp; flex-shrink: 0; }
+.bag-name { color: #f4efe4; font-weight: bold; font-size: 11dp; flex: 1; }
+.bag-opts { display: block; color: #c8bca4; font-size: 10dp; margin-top: 1dp; padding-left: 54dp; }
+
+.sell-form-col { flex: 1; display: flex; flex-direction: column; gap: 7dp; min-height: 0; }
+.sell-sel-card { padding: 8dp 10dp; gap: 3dp; border-color: #7d6742; }
+.sell-sel-title { display: block; color: #ffd257; font-size: 12dp; font-weight: bold; }
+.sell-sel-meta { display: block; color: #c8bca4; font-size: 11dp; }
+.sell-section {
+	display: flex;
+	flex-direction: column;
+	gap: 5dp;
+	padding: 7dp 10dp;
+	background-color: rgba(12, 10, 8, 195);
+	border: 1dp #5c4c33;
+}
+.sell-lbl { display: block; color: #a99b82; font-size: 11dp; font-weight: bold; }
+.sell-price-head { display: flex; flex-direction: row; align-items: center; }
+.sell-btn-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 3dp; }
+.sell-btn-row .mf-btn { margin-right: 0; }
+.sell-submit-row { display: flex; flex-direction: row; justify-content: flex-end; margin-top: 2dp; }
+.sell-submit { height: 22dp; line-height: 22dp; padding: 0 14dp; font-size: 12dp; font-weight: bold; color: #ffd257; margin-right: 0; }
+
+/* Tab 4: Dungeon (D) */
+.dg-topbar { display: flex; flex-direction: row; align-items: center; margin-bottom: 2dp; flex-shrink: 0; }
+.dg-sub { font-size: 11dp; }
+.dg-daily-badge {
+	display: inline-block;
+	padding: 2dp 8dp;
+	background-color: rgba(24, 18, 10, 220);
+	border: 1dp #7d6742;
+	color: #e8dcc0;
+	font-size: 11dp;
+}
+.dg-hero-card {
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8dp 12dp;
+	margin-top: 2dp;
+	border: 1dp #7d6742;
+}
+.dg-info-col { display: flex; flex-direction: column; gap: 4dp; flex: 1; padding-right: 10dp; }
+.dg-tier-title { display: block; color: #ffd257; font-size: 13dp; font-weight: bold; }
+.dg-spec-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12dp; font-size: 11dp; }
+.dg-spec { display: inline-block; }
+.dg-k { color: #a99b82; }
+.dg-v { color: #f0e6d2; }
+.dg-reward-line { display: block; font-size: 11dp; line-height: 14dp; white-space: normal; word-break: normal; }
+.dg-reward-line .gold { white-space: normal; }
+.dg-actions-col { display: flex; flex-direction: column; gap: 4dp; width: 106dp; flex-shrink: 0; }
+.dg-actions-col .mf-btn { width: 100%; margin-right: 0; }
+
+.dg-rank-head { display: flex; flex-direction: row; align-items: center; margin-top: 5dp; margin-bottom: 2dp; flex-shrink: 0; }
+.dg-rank-head .dg-rank-title { margin: 0; }
+.dg-rank-head .mf-btn { min-width: 48dp; margin-right: 0; margin-left: 4dp; }
+
+.dg-rank    { width: 40dp; }
+.dg-leader  { width: 145dp; color: #f4efe4; font-weight: bold; }
+.dg-members { flex: 1; }
+.dg-mode    { width: 82dp; color: #e8dcc0; }
+.dg-time    { width: 86dp; text-align: right; }
+
+/* Floating MU-style item hover tooltip for F11 Mercado */
+#mf-market-tip {
+	position: absolute;
+	right: 32dp;
+	bottom: 44dp;
+	width: 280dp;
+	padding: 8dp 10dp;
+	background-color: rgba(8, 10, 16, 238);
+	border: 1dp #8d7648;
+	pointer-events: none;
+	z-index: 25;
+	text-align: center;
+}
+#mf-market-tip.hidden { display: none; }
+.tip-title { display: block; font-size: 13dp; font-weight: bold; color: #f0f0f0; margin-bottom: 2dp; }
+.tip-title.magic { color: #8cb8ff; }
+.tip-title.excellent { color: #6ee787; }
+.tip-title.ancient { color: #5eead4; }
+.tip-title.jewel { color: #ffd257; }
+.tip-meta { display: block; font-size: 10dp; color: #b8b0a0; }
+.tip-sep { display: block; height: 1dp; background-color: rgba(141, 118, 72, 120); margin: 4dp 0; }
+.tip-line { display: block; font-size: 11dp; line-height: 14dp; color: #d8d8d8; }
+.tip-line.blue { color: #8cb8ff; }
+.tip-line.green { color: #6ee787; }
+.tip-line.cyan { color: #5eead4; }
+.tip-line.purple { color: #c4a3ff; }
+.tip-line.dim { color: #8f8a80; }
+.tip-foot { display: block; font-size: 10dp; color: #ffd257; font-weight: bold; }

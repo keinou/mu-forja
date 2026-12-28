@@ -1,0 +1,87 @@
+<rml>
+<head>
+	<title>Banco de Joias</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="docked_panel_frame.rcss"/>
+	<link type="text/rcss" href="mu_forja_jbank.rcss"/>
+</head>
+<body data-model="mu_forja_jbank">
+	<!-- CMuForjaJewelBankWindow: the docked Jewel Bank (tecla J). The workspace slot places #panel
+	     (190x429, native docked frame) directly to the left of the Inventory, like the Vault. -->
+	<div id="panel">
+		<div class="frame-piece frame-top"></div>
+		<div class="frame-piece frame-left"></div>
+		<div class="frame-piece frame-right"></div>
+		<div class="frame-piece frame-bottom"></div>
+
+		<span id="title">Banco de Joias</span>
+		<div id="title_line"></div>
+
+		<div class="jb-head">
+			<span class="jb-h-name">Moeda</span>
+			<span class="jb-h-count">Saldo</span>
+		</div>
+
+		<div class="jb-list">
+			<div class="jb-row">
+				<div class="jb-slot" id="jb_slot_bless"></div>
+				<span class="jb-name">Jewel of Bless</span>
+				<span class="jb-count">{{jb_bless}}</span>
+				<span class="jb-btn jb-dep" data-event-click="jbank_do('bless','deposit','1')" data-hint="Depositar 1 Bless">&#9650;</span>
+				<span class="jb-btn jb-wd" data-event-click="jbank_do('bless','withdraw','1')" data-hint="Sacar 1 Bless">&#9660;</span>
+				<span class="jb-btn jb-btn-all jb-all" data-event-click="jbank_do('bless','deposit','all')" data-hint="Depositar todos os Bless">+</span>
+			</div>
+			<div class="jb-row">
+				<div class="jb-slot" id="jb_slot_soul"></div>
+				<span class="jb-name">Jewel of Soul</span>
+				<span class="jb-count">{{jb_soul}}</span>
+				<span class="jb-btn jb-dep" data-event-click="jbank_do('soul','deposit','1')" data-hint="Depositar 1 Soul">&#9650;</span>
+				<span class="jb-btn jb-wd" data-event-click="jbank_do('soul','withdraw','1')" data-hint="Sacar 1 Soul">&#9660;</span>
+				<span class="jb-btn jb-btn-all jb-all" data-event-click="jbank_do('soul','deposit','all')" data-hint="Depositar todos os Soul">+</span>
+			</div>
+			<div class="jb-row">
+				<div class="jb-slot" id="jb_slot_chaos"></div>
+				<span class="jb-name">Jewel of Chaos</span>
+				<span class="jb-count">{{jb_chaos}}</span>
+				<span class="jb-btn jb-dep" data-event-click="jbank_do('chaos','deposit','1')" data-hint="Depositar 1 Chaos">&#9650;</span>
+				<span class="jb-btn jb-wd" data-event-click="jbank_do('chaos','withdraw','1')" data-hint="Sacar 1 Chaos">&#9660;</span>
+				<span class="jb-btn jb-btn-all jb-all" data-event-click="jbank_do('chaos','deposit','all')" data-hint="Depositar todos os Chaos">+</span>
+			</div>
+			<div class="jb-row">
+				<div class="jb-slot" id="jb_slot_life"></div>
+				<span class="jb-name">Jewel of Life</span>
+				<span class="jb-count">{{jb_life}}</span>
+				<span class="jb-btn jb-dep" data-event-click="jbank_do('life','deposit','1')" data-hint="Depositar 1 Life">&#9650;</span>
+				<span class="jb-btn jb-wd" data-event-click="jbank_do('life','withdraw','1')" data-hint="Sacar 1 Life">&#9660;</span>
+				<span class="jb-btn jb-btn-all jb-all" data-event-click="jbank_do('life','deposit','all')" data-hint="Depositar todos os Life">+</span>
+			</div>
+			<div class="jb-row">
+				<div class="jb-slot" id="jb_slot_creation"></div>
+				<span class="jb-name">Jewel of Creation</span>
+				<span class="jb-count">{{jb_creation}}</span>
+				<span class="jb-btn jb-dep" data-event-click="jbank_do('creation','deposit','1')" data-hint="Depositar 1 Creation">&#9650;</span>
+				<span class="jb-btn jb-wd" data-event-click="jbank_do('creation','withdraw','1')" data-hint="Sacar 1 Creation">&#9660;</span>
+				<span class="jb-btn jb-btn-all jb-all" data-event-click="jbank_do('creation','deposit','all')" data-hint="Depositar todos os Creation">+</span>
+			</div>
+			<div class="jb-row jb-row-zen">
+				<div class="jb-slot" id="jb_slot_zen"></div>
+				<span class="jb-name">Zen</span>
+				<span class="jb-count">{{jb_zen}}</span>
+				<span class="jb-btn jb-btn-zen jb-zen-dep" data-event-click="jbank_do('zen','deposit','1000000')" data-hint="Depositar 1.000.000 Zen">+1M</span>
+				<span class="jb-btn jb-btn-zen jb-zen-wd" data-event-click="jbank_do('zen','withdraw','1000000')" data-hint="Sacar 1.000.000 Zen">-1M</span>
+			</div>
+		</div>
+
+		<div id="legend">
+			<span class="lg">&#9650; +1</span><span class="lg-sep">&#183;</span><span class="lg">&#9660; -1</span><span class="lg-sep">&#183;</span><span class="lg">+ Tudo</span>
+		</div>
+		<span id="status">{{status}}</span>
+
+		<span class="jb-wide-btn" id="btn_deposit_all" data-event-click="jbank_deposit_all" data-hint="Deposita Bless, Soul, Chaos, Life e Creation da mochila">Depositar Tudo</span>
+		<span class="jb-wide-btn" id="btn_refresh" data-event-click="jbank_refresh" data-hint="Atualiza o saldo do banco">Atualizar</span>
+
+		<img id="jb_item_view" class="jb-item-view"/>
+		<div id="btn_exit" data-event-click="window_close" data-hint="Fechar (J)"><span class="jb-exit-glyph">&#215;</span></div>
+	</div>
+</body>
+</rml>

@@ -1,0 +1,193 @@
+/* MU FORJA docked Jewel Bank (tecla J), legacy theme: the native 190x429 docked panel frame
+   (docked_panel_frame.rcss, linked first) with the native exit button at the bottom-left. */
+
+#panel { font-size: 11px; color: rgb(216, 216, 216); }
+.frame-top { decorator: image(docked-bg-top-b); }
+
+#title {
+	position: absolute;
+	left: 0;
+	top: 11px;
+	width: 100%;
+	text-align: center;
+	font-weight: bold;
+	font-size: 12px;
+	color: rgb(216, 216, 216);
+}
+#title_line {
+	position: absolute;
+	left: 22px;
+	top: 30px;
+	width: 146px;
+	height: 1px;
+	background-color: #8a6a2a;
+	pointer-events: none;
+}
+
+.jb-head {
+	position: absolute;
+	left: 14px;
+	top: 36px;
+	width: 162px;
+	height: 12px;
+	font-size: 9px;
+	color: #c8a860;
+}
+.jb-h-name { position: absolute; left: 36px; top: 0; }
+.jb-h-count { position: absolute; right: 4px; top: 0; }
+
+.jb-list {
+	position: absolute;
+	left: 12px;
+	top: 48px;
+	width: 166px;
+	display: flex;
+	flex-direction: column;
+}
+.jb-row {
+	position: relative;
+	width: 166px;
+	height: 38px;
+	margin-bottom: 3px;
+	background-color: rgba(10, 8, 6, 150);
+	border-width: 1px;
+	border-color: #4a3a22;
+}
+.jb-row-zen { border-color: #6e5a28; }
+
+/* Recessed native MU icon slot; the real 3D jewel model is drawn into it by C++. */
+.jb-slot {
+	position: absolute;
+	left: 4px;
+	top: 4px;
+	width: 28px;
+	height: 28px;
+	background-color: rgba(0, 0, 0, 170);
+	border-width: 1px;
+	border-color: #3a3024;
+	pointer-events: none;
+}
+
+.jb-name {
+	position: absolute;
+	left: 38px;
+	top: 4px;
+	font-size: 10px;
+	font-weight: bold;
+	color: #e8dcc0;
+	white-space: nowrap;
+}
+.jb-count {
+	position: absolute;
+	right: 6px;
+	top: 4px;
+	font-size: 10px;
+	font-weight: bold;
+	color: #ffe08a;
+	white-space: nowrap;
+}
+
+.jb-btn {
+	position: absolute;
+	top: 17px;
+	width: 24px;
+	height: 17px;
+	line-height: 16px;
+	text-align: center;
+	font-size: 9px;
+	font-weight: bold;
+	color: #d8c8a0;
+	background-color: #1c1610;
+	border-width: 1px;
+	border-color: #6e5a38;
+	cursor: pointer;
+}
+.jb-btn:hover {
+	border-color: #ffcc33;
+	color: #fff3c4;
+	background-color: #352816;
+}
+/* Buttons sit on the row's second line, right-aligned: [up] [down] [+]. */
+.jb-dep { left: 80px; }
+.jb-wd  { left: 107px; }
+.jb-all { left: 134px; }
+.jb-zen-dep { left: 80px; width: 37px; }
+.jb-zen-wd  { left: 121px; width: 37px; }
+
+#legend {
+	position: absolute;
+	left: 12px;
+	top: 312px;
+	width: 166px;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	font-size: 9px;
+	color: #b8a888;
+	pointer-events: none;
+}
+.lg { margin: 0 2px; white-space: nowrap; }
+.lg-sep { margin: 0 7px; color: #8a7650; }
+
+#status {
+	position: absolute;
+	left: 12px;
+	top: 327px;
+	width: 166px;
+	text-align: center;
+	font-size: 9px;
+	color: #ffdc96;
+	pointer-events: none;
+}
+
+/* Bottom action buttons, native dark MU buttons, above the exit row. */
+/* The 3D jewel models, drawn over the panel into each row's slot. */
+.jb-item-view {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 190px;
+	height: 429px;
+	pointer-events: none;
+}
+
+.jb-wide-btn {
+	position: absolute;
+	height: 20px;
+	line-height: 19px;
+	text-align: center;
+	font-size: 10px;
+	font-weight: bold;
+	color: #e8d8a8;
+	background-color: #1c1610;
+	border-width: 1px;
+	border-color: #7a6238;
+	cursor: pointer;
+}
+.jb-wide-btn:hover {
+	border-color: #ffcc33;
+	color: #fff3c4;
+	background-color: #352816;
+}
+#btn_deposit_all { left: 14px; top: 344px; width: 98px; }
+#btn_refresh { left: 116px; top: 344px; width: 60px; }
+
+/* Modern theme: docked_panel_frame.rcss paints the forged-dialog panel and hides .frame-piece;
+   the exit button uses the bordered square icon-button look of the other docked windows. */
+#title { top: 16px; }
+#btn_exit {
+	position: absolute;
+	left: 13px;
+	bottom: 8px;
+	width: 36px;
+	height: 29px;
+	cursor: pointer;
+	pointer-events: auto;
+	background-color: #1a1b16;
+	border-width: 1px;
+	border-color: #6a6248;
+	background-color: #1a1b16;
+}
+#btn_exit:hover { border-color: #d8c48a; }
+.jb-exit-glyph { display: block; width: 100%; line-height: 27px; text-align: center; font-size: 16px; font-weight: bold; color: #d8c8a0; }

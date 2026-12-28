@@ -1,0 +1,137 @@
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct FSInput
+{
+    float4 pos;
+    float2 uv;
+    float4 color;
+    float fogFactor;
+    float eyeDepth;
+};
+
+struct SceneLighting
+{
+    float4 sceneLightDirection;
+    float4 sceneLightColor;
+    float4 diffuseCurve;
+    float4 rimParameters;
+    float4 specularParameters;
+    float4 sceneFogColor;
+    float4 sceneFogParameters;
+    float4 cameraPosition;
+    float4x4 sunViewProjection;
+    float4 sunShadowParameters;
+    float4 lightingParameters;
+    float4 cloudParameters;
+    float4 cloudOffset;
+    float4 skyFill;
+    float4 sunTowards;
+    float4 sunColor;
+};
+
+struct FogUniforms
+{
+    uint fogEnabled;
+    uint alphaDiscardEnabled;
+    float alphaThreshold;
+    uint alphaToCoverage;
+    float fogStart;
+    float fogEnd;
+    float2 fogPadding;
+    float4 fogColor;
+};
+
+struct main0_out
+{
+    float4 _entryPointOutput [[color(0)]];
+};
+
+struct main0_in
+{
+    float2 input_uv [[user(locn0)]];
+    float4 input_color [[user(locn1)]];
+    float input_fogFactor [[user(locn2)]];
+    float input_eyeDepth [[user(locn3)]];
+};
+
+static inline __attribute__((always_inline))
+float3 TexelColor(thread const float3& texel)
+{
+    return texel;
+}
+
+static inline __attribute__((always_inline))
+float3 PaintedColor(thread const float3& color)
+{
+    return color;
+}
+
+static inline __attribute__((always_inline))
+float3 DrawColor(thread const float3& color)
+{
+    return color;
+}
+
+static inline __attribute__((always_inline))
+float EnhancedFogAmount(thread const float& eyeDepth, constant SceneLighting& _37)
+{
+    float scaledDistance = fast::max(eyeDepth - _37.sceneFogParameters.x, 0.0) * _37.sceneFogParameters.z;
+    return fast::clamp(1.0 - exp((-scaledDistance) * scaledDistance), 0.0, 1.0);
+}
+
+static inline __attribute__((always_inline))
+float4 _main(thread const FSInput& _input, constant SceneLighting& _37, texture2d<float> tex, sampler s, constant FogUniforms& _114)
+{
+    float4 texel = tex.sample(s, _input.uv);
+    float3 param = texel.xyz;
+    float3 param_1 = _input.color.xyz;
+    float3 param_2 = TexelColor(param) * PaintedColor(param_1);
+    float4 color = float4(DrawColor(param_2), texel.w * _input.color.w);
+    if (_114.alphaToCoverage != 0u)
+    {
+        float edge = fast::clamp(((color.w - _114.alphaThreshold) / fast::max(fwidth(color.w), 9.9999997473787516355514526367188e-05)) + 0.5, 0.0, 1.0);
+        color.w *= edge;
+        if (color.w <= 0.0)
+        {
+            discard_fragment();
+        }
+    }
+    else
+    {
+        if ((_114.alphaDiscardEnabled != 0u) && (color.w <= _114.alphaThreshold))
+        {
+            discard_fragment();
+        }
+    }
+    if ((_114.fogEnabled != 0u) && (_37.sceneFogColor.w > 0.0))
+    {
+        float4 _173 = color;
+        float param_3 = _input.eyeDepth;
+        float3 _185 = mix(_173.xyz, _37.sceneFogColor.xyz, float3(EnhancedFogAmount(param_3, _37)));
+        color.x = _185.x;
+        color.y = _185.y;
+        color.z = _185.z;
+    }
+    return color;
+}
+
+fragment main0_out main0(main0_in in [[stage_in]], constant FogUniforms& _114 [[buffer(0)]], constant SceneLighting& _37 [[buffer(1)]], texture2d<float> tex [[texture(0)]], sampler s [[sampler(0)]], float4 gl_FragCoord [[position]])
+{
+    main0_out out = {};
+    FSInput _input;
+    _input.pos = gl_FragCoord;
+    _input.uv = in.input_uv;
+    _input.color = in.input_color;
+    _input.fogFactor = in.input_fogFactor;
+    _input.eyeDepth = in.input_eyeDepth;
+    FSInput param = _input;
+    float4 _219 = _main(param, _37, tex, s, _114);
+    out._entryPointOutput = _219;
+    return out;
+}
+

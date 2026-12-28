@@ -1,0 +1,52 @@
+<rml>
+	<!-- bound-geometry: each .clip is a region of the window the map may paint in, carved around the
+	     native bottom HUD's band from the live window size, with .world offsetting its copy of the
+	     picture back to window coordinates; a marker's size and turned quad are its own; the location
+	     hint is placed near the pointer. The map's own art is turned 45 degrees in physical px
+	     (MiniMapLayout.h), which is why this document has no reference-px space for a theme to work in -->
+<head>
+	<title>Mini Map</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="mini_map.rcss"/>
+</head>
+<body data-model="mini_map">
+	<div class="clip" data-for="clip : clips" data-style-left="clip.left + 'px'" data-style-top="clip.top + 'px'"
+	     data-style-width="clip.width + 'px'" data-style-height="clip.height + 'px'">
+		<div class="world" data-style-left="clip.world_left + 'px'" data-style-top="clip.world_top + 'px'">
+			<div class="screen">
+				<div class="dim"></div>
+			</div>
+			<img class="map" data-attr-src="map_source" data-style-transform="map_transform"/>
+			<div class="route-dot" data-for="dot : route_dots" data-style-left="dot.left + 'px'" data-style-top="dot.top + 'px'"></div>
+			<div class="hotspot" data-for="hs : hotspots" data-class-hovered="hs.hovered" data-class-target="hs.active_target"
+			     data-style-left="hs.left + 'px'" data-style-top="hs.top + 'px'"></div>
+			<div class="dest-pin" data-if="dest_visible" data-style-left="dest_left + 'px'" data-style-top="dest_top + 'px'"></div>
+			<div class="marker" data-for="marker : markers" data-class-portal="marker.portal"
+			     data-style-width="marker.size + 'px'" data-style-height="marker.size + 'px'"
+			     data-style-transform="marker.transform"></div>
+			<div class="screen">
+				<div class="hero"></div>
+				<div class="edges edges-top"><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div><div class="edge-top"></div></div>
+				<div class="edges edges-bottom"><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div><div class="edge-bottom"></div></div>
+			</div>
+			<div class="edge-side" data-for="line : side_lines" data-style-transform="line"></div>
+			<div class="screen">
+				<div class="corner corner-tl"></div>
+				<div class="corner corner-tr"></div>
+				<div class="corner corner-bl"></div>
+				<div class="corner corner-br"></div>
+				<div class="hit"></div>
+				<div class="close" data-event-click="minimap_close" data-attr-data-hint="close_hint"></div>
+			</div>
+			<div class="autowalk-status" data-if="status_visible" data-style-width="status_width + 'px'" data-style-height="status_height + 'px'">
+				<span class="autowalk-status-text" data-style-font-size="text_px + 'px'">{{status_text}}</span>
+			</div>
+			<div class="hint" data-if="hint_visible" data-style-left="hint_left + 'px'" data-style-top="hint_top + 'px'"
+			     data-style-width="hint_width + 'px'" data-style-height="hint_height + 'px'">
+				<span class="hint-text" data-style-font-size="text_px + 'px'">{{hint_text}}</span>
+				<span class="hint-sub" data-if="hint_sub_text != ''" data-style-font-size="(text_px * 0.85) + 'px'">{{hint_sub_text}}</span>
+			</div>
+		</div>
+	</div>
+</body>
+</rml>

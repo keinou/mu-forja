@@ -1,0 +1,125 @@
+# ============================================================
+# MU FORJA monorepo - .gitignore
+# ============================================================
+
+# ---------- C# / .NET (server, launcher) ----------
+[Dd]ebug/
+[Rr]elease/
+bld/
+[Oo]bj/
+artifacts/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+project.lock.json
+project.fragment.lock.json
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+TestResults/
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+*.binlog
+
+# .NET build output folders named bin (the client keeps its runtime data in client/src/bin)
+server/**/bin/
+launcher/**/bin/
+client/ClientLibrary/**/bin/
+client/ConstantsReplacer/**/bin/
+
+# ---------- C++ / CMake / MinGW (client) ----------
+client/build/
+client/build-*/
+build-mingw/
+build-linux/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.ilk
+*.pdb
+*.ipdb
+*.iobj
+*.pch
+*.tlog
+*.idb
+*.exp
+*.exe
+*.dll
+!client/src/bin/*.dll
+*.o
+*.a
+!client/src/dependencies/**/*.a
+vcpkg_installed/
+_deps/
+imgui.ini
+
+# ---------- Node / Next.js / Bun / Vite (website, web-client) ----------
+node_modules/
+.next/
+.nuxt/
+.vite/
+out/
+.turbo/
+# (dist/ is not ignored globally: client/src/ThirdParty/SDL/src/hidapi/dist is vendored source)
+.parcel-cache/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------- Environment / secrets ----------
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+id_ecdsa
+
+# ---------- Logs, backups, dumps ----------
+*.log
+*.bak
+*.bak-*
+*.orig
+*.before-*
+*.tmp
+*.dump
+
+# ---------- Archives ----------
+*.zip
+*.7z
+*.rar
+!client/src/bin/Data/**/*.rar
+!web-client/**/*.rar
+!web-client/**/*.zip
+
+# ---------- IDE / editors ----------
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- OS junk ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

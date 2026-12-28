@@ -1,0 +1,93 @@
+<rml>
+<head>
+	<title>Livro de Receitas</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="docked_panel_frame.rcss"/>
+	<link type="text/rcss" href="chaos_recipes.rcss"/>
+</head>
+<body data-model="chaos_recipes">
+	<div id="panel" data-class-is-collapsed="collapsed">
+		<div class="frame-piece frame-top" data-if="!collapsed"></div>
+		<div class="frame-piece frame-left" data-if="!collapsed"></div>
+		<div class="frame-piece frame-right" data-if="!collapsed"></div>
+		<div class="frame-piece frame-bottom" data-if="!collapsed"></div>
+
+		<div id="cr_tab" data-if="collapsed" data-event-click="toggle_collapse">
+			<span class="cr-tab-arrow">&lt;</span>
+			<span class="cr-tab-text">R</span>
+			<span class="cr-tab-text">E</span>
+			<span class="cr-tab-text">C</span>
+			<span class="cr-tab-text">E</span>
+			<span class="cr-tab-text">I</span>
+			<span class="cr-tab-text">T</span>
+			<span class="cr-tab-text">A</span>
+			<span class="cr-tab-text">S</span>
+		</div>
+
+		<div id="cr_body" data-if="!collapsed">
+			<div id="title">Livro de Receitas</div>
+			<div id="cr_collapse" data-event-click="toggle_collapse">&gt;</div>
+
+			<div class="cr-flow">
+				<div class="cr-cats">
+					<div class="cr-cat-row">
+						<span class="cr-cat" data-class-active="category == 'Todas'" data-event-click="set_category('Todas')">Todas</span>
+						<span class="cr-cat" data-class-active="category == 'Upgrades'" data-event-click="set_category('Upgrades')">Upgrades</span>
+						<span class="cr-cat" data-class-active="category == 'Asas'" data-event-click="set_category('Asas')">Asas</span>
+						<span class="cr-cat" data-class-active="category == 'Montarias'" data-event-click="set_category('Montarias')">Montarias</span>
+					</div>
+					<div class="cr-cat-row">
+						<span class="cr-cat" data-class-active="category == 'Eventos'" data-event-click="set_category('Eventos')">Eventos</span>
+						<span class="cr-cat" data-class-active="category == 'Socket/380'" data-event-click="set_category('Socket/380')">Socket/380</span>
+						<span class="cr-cat" data-class-active="category == 'Outros'" data-event-click="set_category('Outros')">Outros</span>
+					</div>
+				</div>
+
+				<div class="cr-filter-bar">
+					<span class="cr-toggle" data-class-active="craftable_only" data-event-click="toggle_craftable"><span data-if="craftable_only">&#9670;</span><span data-if="!craftable_only">&#9671;</span> Só prontas</span>
+					<span class="cr-count">{{count_text}}</span>
+				</div>
+
+				<div class="cr-list">
+					<div class="cr-row"
+					     data-for="r : recipes"
+					     data-class-selected="r.selected"
+					     data-class-ready="r.craftable"
+					     data-event-click="select_recipe(r.id)">
+						<span class="cr-row-mark" data-if="r.craftable">&#9670;</span>
+						<span class="cr-row-mark-dim" data-if="!r.craftable">&#9671;</span>
+						<span class="cr-row-name">{{r.name}}</span>
+						<span class="cr-row-rate">{{r.rate}}</span>
+					</div>
+					<div class="cr-empty" data-if="recipes.size == 0">Nenhuma receita disponível com os itens atuais.</div>
+				</div>
+
+				<div class="cr-detail">
+					<div class="cr-det-title">{{sel_title}}</div>
+					<div class="cr-det-desc">{{sel_desc}}</div>
+					<div class="cr-det-npc" data-if="sel_npc_note != ''">{{sel_npc_note}}</div>
+					<div class="cr-ing-head">INGREDIENTES</div>
+					<div class="cr-ing-list">
+						<div class="cr-ing-row"
+						     data-for="ing : ingredients"
+						     data-class-ok="ing.state == 'ok'"
+						     data-class-miss="ing.state == 'miss'"
+						     data-class-opt="ing.state == 'opt'">
+							<span class="cr-ing-dot" data-if="ing.state == 'ok'">&#9670;</span>
+							<span class="cr-ing-dot" data-if="ing.state == 'miss'">&#9671;</span>
+							<span class="cr-ing-dot" data-if="ing.state == 'opt'">&#183;</span>
+							<span class="cr-ing-name">{{ing.label}}</span>
+							<span class="cr-ing-qty">{{ing.progress}}</span>
+						</div>
+					</div>
+					<div class="cr-footer">
+						<div class="cr-foot-line"><span class="cr-foot-k">Custo: </span><span class="cr-foot-v" data-class-ok="sel_zen_ok" data-class-miss="!sel_zen_ok">{{sel_zen}}</span></div>
+						<div class="cr-foot-line"><span class="cr-foot-k">Taxa: </span><span class="cr-foot-rate">{{sel_rate_base}}</span></div>
+						<div class="cr-foot-vip" data-if="sel_rate_vip != ''" data-class-active="vip_active">{{sel_rate_vip}}</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</rml>
