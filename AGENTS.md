@@ -121,7 +121,7 @@ O monorepo fica em `D:\dev\mu-forja` (KarczevskiPC) e é versionado em `https://
 
 ## 4. Regras de Website, Loja & Privacidade (`website/`)
 
-- **Estética:** obsidian/glass, com sprites reais de itens Season 6.
+- **Estética:** Crônica da Forja (pedra carvão quente #0b0908, ferro batido, latão envelhecido #d49b42, brasa #d9521e, Cinzel + Plus Jakarta Sans + JetBrains Mono), zero texto verde, com sprites reais de itens Season 6.
 - **Marketplace:** Paperdoll visual + inventário 8×8 e venda 1-click.
 - **Privacidade estrita:** `/bestiary` e `/battlepass` são acessíveis **apenas para os personagens da própria conta autenticada**, dentro de `/account`. **Nunca** expor consulta de progresso de outros jogadores.
 - **Loja `/vip`:**

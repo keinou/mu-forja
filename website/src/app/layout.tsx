@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Cinzel, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -8,17 +8,24 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { webClientUrlForRequest } from "@/lib/requestHost";
 import { site } from "@/config/site";
 
-const outfit = Outfit({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-cinzel",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-mono",
+  variable: "--font-jbmono",
   display: "swap",
 });
 
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const webClientUrl = await webClientUrlForRequest();
   return (
-    <html lang="pt-BR" className={outfit.variable + " " + jetbrainsMono.variable}>
+    <html lang="pt-BR" className={`${cinzel.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}>
       <body>
         <WebClientUrlProvider url={webClientUrl}>
           <AuthProvider>

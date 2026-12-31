@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WebClientLink } from "@/components/WebClientLink";
 import { LiveWorldStrip } from "@/components/LiveWorldStrip";
+import { ForgeBench } from "@/components/ForgeBench";
 import { ClassShowcase } from "@/components/ClassShowcase";
 import { MuItemHover, MuItemSprite } from "@/components/MuItem";
 import { itemRarityClass } from "@/lib/itemStyle";
@@ -45,29 +46,26 @@ export default async function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/hero-banner.webp" alt="" />
         </div>
-        <div className="container hero-content">
+        <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="hero-pill">
-              <span className="hero-pill-dot" aria-hidden="true" />
-              <span>{site.season} · Sem Pay-to-Win</span>
-            </div>
             <h1>
-              Forje sua lenda em <span>Lorencia.</span>
+              A Forja de <span>Lorencia</span>, sem atalhos.
             </h1>
             <p className="hero-lead">
-              Experiência {site.rates.experience} por resets (Medium-Hard, até 100 resets), Bestiário que desbloqueia mini-pets 3D e Mercado com custódia anti-dupe em Zen ou Joias — jogue direto no navegador ou no Client PC.
+              Experiência {site.rates.experience} até 100 resets, Bestiário com mini-pets 3D, Cripta da Forja T1–T5 e Mercado em custódia por Zen ou Joias — no navegador ou no Client PC a 60+ FPS.
             </p>
             <div className="hero-actions">
               <WebClientLink className="btn btn-ember btn-lg">Jogar no Navegador</WebClientLink>
-              <Link href="/register" className="btn btn-glass btn-lg">Criar Conta</Link>
-              <Link href="/downloads" className="btn btn-outline btn-lg">Baixar Client PC</Link>
+              <Link href="/downloads" className="btn btn-glass btn-lg">Baixar Client PC</Link>
+              <Link href="/register" className="btn btn-outline btn-lg">Criar Conta</Link>
             </div>
           </div>
+
+          <LiveWorldStrip initialOnline={status.online} initialPlayers={status.players} />
         </div>
-        <LiveWorldStrip initialOnline={status.online} initialPlayers={status.players} />
       </section>
 
-      <ClassShowcase />
+      <ForgeBench />
 
       <section className="world">
         <div className="container world-layout">
@@ -114,7 +112,7 @@ export default async function Home() {
             <div className="world-head">
               <div>
                 <h2>Vitrine do Mercado</h2>
-                <p className="world-sub">Escrow atômico em Zen e Joias</p>
+                <p className="world-sub">Custódia anti-dupe em Zen e Joias</p>
               </div>
               <Link href="/market" className="world-link">Abrir mercado →</Link>
             </div>
@@ -171,11 +169,13 @@ export default async function Home() {
         </div>
       </section>
 
+      <ClassShowcase />
+
       <section className="features-band">
         <div className="container">
           <div className="features-card">
             <div className="features-copy">
-              <h2>Bestiário, Mini-Pets & Progressão</h2>
+              <h2>Bestiário, Mini-Pets &amp; Progressão</h2>
               <p>
                 Abata monstros para completar o Bestiário da sua conta, desbloqueie mini-pets 3D que seguem seu personagem nos dois clients e acumule bônus permanentes sem precisar gastar dinheiro real.
               </p>
@@ -190,12 +190,12 @@ export default async function Home() {
               <li>
                 <span className="pet-plate rar-gold"><MuItemSprite group={13} number={0} alt="Guardian Angel" /></span>
                 <b>Guardian Angel</b>
-                <small>Defesa & Pet</small>
+                <small>Defesa &amp; Pet</small>
               </li>
               <li>
                 <span className="pet-plate rar-gold"><MuItemSprite group={13} number={1} alt="Imp" /></span>
                 <b>Imp</b>
-                <small>Ataque & Pet</small>
+                <small>Ataque &amp; Pet</small>
               </li>
               <li>
                 <span className="pet-plate rar-gold"><MuItemSprite group={13} number={3} alt="Horn of Dinorant" /></span>

@@ -6,35 +6,49 @@ import { WebClientLink } from "./WebClientLink";
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer-inner">
-        <div>
-          <div className="brand" style={{ marginBottom: 14 }}>
-            <Emblem className="brand-emblem" />
-            <span className="brand-name gold-text">{site.name}</span>
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <div className="footer-mark">
+            <Emblem className="footer-emblem" />
+            <div>
+              <strong>{site.name}</strong>
+              <small>{site.season} · OpenMU</small>
+            </div>
           </div>
-          <p style={{ color: "var(--muted)", maxWidth: 380, margin: 0 }}>{site.description}</p>
+          <p className="footer-note">
+            Servidor Medium-Hard sem venda de poder. Progressão justa, economia em Zen e Joias, client 60+ FPS no PC e no navegador.
+          </p>
         </div>
-        <div>
-          <h4>Navegação</h4>
-          <ul>
-            <li><Link href="/">Início</Link></li>
-            <li><Link href="/register">Criar conta</Link></li>
-            <li><Link href="/rankings">Ranking</Link></li>
-            <li><Link href="/craft">Sistema de Craft</Link></li>
-            <li><Link href="/downloads">Downloads</Link></li>
-          </ul>
-        </div>
-        <div>
+
+        <div className="footer-col">
           <h4>Jogar</h4>
-          <ul>
-            <li><WebClientLink>Jogar no Navegador</WebClientLink></li>
-            <li><Link href="/downloads">Client PC 60+ FPS</Link></li>
-          </ul>
+          <WebClientLink>Client Web</WebClientLink>
+          <Link href="/downloads">Baixar Client PC</Link>
+          <Link href="/register">Criar Conta</Link>
+          <Link href="/account">Minha Conta</Link>
+        </div>
+
+        <div className="footer-col">
+          <h4>Mundo</h4>
+          <Link href="/rankings">Ranking</Link>
+          <Link href="/market">Mercado</Link>
+          <Link href="/dungeons">Dungeons</Link>
+          <Link href="/craft">Sistema de Craft</Link>
+        </div>
+
+        <div className="footer-col">
+          <h4>Guias &amp; Conta</h4>
+          <Link href="/docs/drops">Lista de Drops</Link>
+          <Link href="/docs">Documentação</Link>
+          <Link href="/bestiary">Bestiário</Link>
+          <Link href="/battlepass">Passe da Forja</Link>
+          <Link href="/vip">VIP &amp; Baús</Link>
         </div>
       </div>
+
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {site.name}. Servidor de fãs, sem vínculo com a Webzen.</span>
-        <span>{site.season} · OpenMU</span>
+        <span>{site.name} · {site.season}</span>
+        <span>Rates: EXP {site.rates.experience} · Master {site.rates.masterExperience} · Zen {site.rates.zen}</span>
       </div>
     </footer>
   );
