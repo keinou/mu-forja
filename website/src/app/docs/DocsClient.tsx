@@ -109,6 +109,10 @@ export function DocsClient() {
             </div>
           ))}
           {filtered.length === 0 ? <p className="docs-empty">Nenhum tópico encontrado.</p> : null}
+          <div className="docs-nav-group">
+            <div className="docs-nav-title">Referências</div>
+            <a href="/docs/drops">Lista de Drops</a>
+          </div>
         </nav>
       </aside>
       <div className="docs-main">
