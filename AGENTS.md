@@ -130,6 +130,8 @@ O monorepo fica em `D:\dev\mu-forja` (KarczevskiPC) e é versionado em `https://
   - Adapter `PaymentProvider` com fulfillment transacional e idempotente (`SELECT ... FOR UPDATE`).
   - Atualmente em modo `simulated`, pronto para troca por um gateway real.
 - **Testes de UI Web:** ao alterar o site, validar automaticamente no navegador (incluindo **Chrome**) até não haver erros de console nem de layout; apresentar screenshots das telas alteradas.
+- **Site sempre em sincronia com server/client (obrigatório):** toda mudança no servidor (`server/`, `database/`) ou nos clients (desktop `client/` e web) que afete o que o site mostra (docs, Lista de Drops, comandos, sistemas, VIP/loja, eventos, mapas, rates, Dungeons, Battle Pass, Bestiário etc.) **deve atualizar o site na mesma entrega**. A tarefa só está concluída quando o site reflete a mudança.
+- **Reinício do site (porta 3001):** o Launcher usa `/api/status` e `/api/launcher/manifest` dessa porta; cada reinício mostra "Servidor offline" aos jogadores. Rodar `next build` antes e reiniciar **uma única vez**, no final, com downtime de poucos segundos.
 
 ---
 
