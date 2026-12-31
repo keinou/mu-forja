@@ -89,6 +89,9 @@ namespace mu::ui::window
         bool CanRemoveKeepingConnected(int nodeId) const;
         int FindClassStartNode() const;
         void ApplyPendingMessages();
+        bool ViewportLocalDp(float mouseX, float mouseY, float& outX, float& outY) const;
+        int HitTestNode(float localX, float localY) const;
+        void HandleViewportClick(float mouseX, float mouseY);
 
         CManager* m_pNewUIMng = nullptr;
         UI::RmlBridge::ThemedView<Model> m_View{"mu_forja_passive_tree",

@@ -112,6 +112,7 @@ export function DocsClient() {
           <div className="docs-nav-group">
             <div className="docs-nav-title">Referências</div>
             <a href="/docs/drops">Lista de Drops</a>
+            <a href="/docs/arvore-passiva">Árvore Passiva da Forja</a>
           </div>
         </nav>
       </aside>

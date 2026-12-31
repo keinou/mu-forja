@@ -16,9 +16,7 @@
 
 		<div class="pt-header">
 			<span class="gold-lg">Classe: {{class_code}}</span>
-			<span class="pt-pill">Pontos: <span class="gold">{{points_text}}</span></span>
-			<span class="pt-pill">Restantes: <span class="amber">{{remaining_text}}</span></span>
-			<span class="dim">{{sources_text}}</span>
+			<span class="pt-pill"><span class="gold">{{points_text}}</span> pts · restam <span class="amber">{{remaining_text}}</span> · <span class="dim">{{sources_text}}</span></span>
 			<span class="spacer"></span>
 			<span class="mf-btn small" data-event-click="pt_zoom_in()">+</span>
 			<span class="mf-btn small" data-event-click="pt_zoom_out()">-</span>

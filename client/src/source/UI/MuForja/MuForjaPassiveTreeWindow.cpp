@@ -7,6 +7,9 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "UI/Core/WindowSystem.h"
 #include "UI/RmlBridge/RmlPointer.h"
+
+#include <RmlUi/Core/Context.h>
+#include <RmlUi/Core/Element.h>
 #include "Scenes/SceneCore.h"
 
 #include <RmlUi/Core/DataModelHandle.h>
@@ -78,6 +81,57 @@ std::string FormatError(const std::string& code)
     if (code == "JA_ALOCADO") return "Este nó já está alocado.";
     if (code == "NO_INICIAL") return "O início de classe não pode ser removido.";
     return "Ação recusada: " + code;
+}
+
+// Liang-Barsky clip of segment (x0,y0)-(x1,y1) against [xmin,xmax] x [ymin,ymax].
+bool ClipSegmentToRect(float& x0, float& y0, float& x1, float& y1, float xmin, float ymin, float xmax, float ymax)
+{
+    const float dx = x1 - x0;
+    const float dy = y1 - y0;
+    float t0 = 0.0f;
+    float t1 = 1.0f;
+    const float p[4] = {-dx, dx, -dy, dy};
+    const float q[4] = {x0 - xmin, xmax - x0, y0 - ymin, ymax - y0};
+    for (int i = 0; i < 4; ++i)
+    {
+        if (p[i] == 0.0f)
+        {
+            if (q[i] < 0.0f)
+                return false;
+            continue;
+        }
+        const float r = q[i] / p[i];
+        if (p[i] < 0.0f)
+        {
+            if (r > t1) return false;
+            if (r > t0) t0 = r;
+        }
+        else
+        {
+            if (r < t0) return false;
+            if (r < t1) t1 = r;
+        }
+    }
+    const float nx0 = x0 + t0 * dx;
+    const float ny0 = y0 + t0 * dy;
+    const float nx1 = x0 + t1 * dx;
+    const float ny1 = y0 + t1 * dy;
+    x0 = nx0; y0 = ny0; x1 = nx1; y1 = ny1;
+    return true;
+}
+
+float NodeDrawSize(NodeKind kind, float zoom)
+{
+    float baseSize = 9.0f;
+    switch (kind)
+    {
+    case NodeKind::Start: baseSize = 22.0f; break;
+    case NodeKind::Keystone: baseSize = 18.0f; break;
+    case NodeKind::Notable: baseSize = 14.0f; break;
+    case NodeKind::Socket: baseSize = 13.0f; break;
+    default: baseSize = 9.0f; break;
+    }
+    return std::clamp(baseSize * (0.65f + zoom * 0.9f), 6.0f, 30.0f);
 }
 
 std::vector<std::vector<int>> BuildAdjacency()
@@ -359,9 +413,10 @@ void CMuForjaPassiveTreeWindow::RebuildViewport()
         const float bx = (b.x - m_CamX) * m_Zoom + halfW;
         const float by = (b.y - m_CamY) * m_Zoom + halfH;
 
-        // Cull edges completely outside viewport
-        if ((ax < -40 && bx < -40) || (ax > kViewportW + 40 && bx > kViewportW + 40) ||
-            (ay < -40 && by < -40) || (ay > kViewportH + 40 && by > kViewportH + 40))
+        // Clip the segment to the viewport rectangle. RmlUi overflow:hidden does not
+        // reliably clip transformed elements, so edges are clipped on the CPU.
+        float cx0 = ax, cy0 = ay, cx1 = bx, cy1 = by;
+        if (!ClipSegmentToRect(cx0, cy0, cx1, cy1, 1.0f, 1.0f, kViewportW - 1.0f, kViewportH - 1.0f))
             continue;
 
         const float dx = bx - ax;
@@ -373,7 +428,7 @@ void CMuForjaPassiveTreeWindow::RebuildViewport()
         const bool on = IsAllocated(a.id) && IsAllocated(b.id);
         std::snprintf(buf, sizeof(buf),
             "left: %.1fdp; top: %.1fdp; width: %.1fdp; transform: rotate(%.2fdeg);",
-            ax, ay, len, angleDeg);
+            cx0, cy0, std::sqrt((cx1 - cx0) * (cx1 - cx0) + (cy1 - cy0) * (cy1 - cy0)), angleDeg);
         EdgeVm ev;
         ev.cls = on ? "pt-edge on" : "pt-edge";
         ev.style = buf;
@@ -400,7 +455,11 @@ void CMuForjaPassiveTreeWindow::RebuildViewport()
         case NodeKind::Socket: baseSize = 13.0f; cls += "k-socket"; break;
         default: baseSize = 9.0f; cls += "k-small"; break;
         }
-        const float sz = std::clamp(baseSize * (0.65f + m_Zoom * 0.9f), 6.0f, 30.0f);
+        const float sz = NodeDrawSize(n.kind, m_Zoom);
+        // Rotated socket diamonds reach sz/sqrt(2) from the center.
+        const float extent = (n.kind == NodeKind::Socket) ? sz * 0.7072f : sz * 0.5f;
+        if (sx - extent < 0.0f || sy - extent < 0.0f || sx + extent > kViewportW || sy + extent > kViewportH)
+            continue;
         const bool on = IsAllocated(n.id);
         const bool avail = !on && n.kind != NodeKind::Start && n.enabled && IsAdjacentToAllocated(n.id);
         if (on) cls += " on";
@@ -431,6 +490,73 @@ void CMuForjaPassiveTreeWindow::RebuildViewport()
         };
         for (const char* f : kFields) m_View.MarkDirty(f);
     }
+}
+
+
+bool CMuForjaPassiveTreeWindow::ViewportLocalDp(float mouseX, float mouseY, float& outX, float& outY) const
+{
+    Rml::ElementDocument* doc = m_View.Document();
+    if (!doc)
+        return false;
+    Rml::Element* vp = doc->GetElementById("pt-viewport");
+    if (!vp)
+        return false;
+    Rml::Vector2f p(mouseX, mouseY);
+    if (!vp->Project(p))
+        return false;
+    // Content box origin, in window pixels, accounts for the viewport border and any ancestor transform.
+    const Rml::Vector2f origin = vp->GetAbsoluteOffset(Rml::BoxArea::Content);
+    float ratio = 1.0f;
+    if (Rml::Context* ctx = doc->GetContext())
+        ratio = ctx->GetDensityIndependentPixelRatio();
+    if (ratio <= 0.0f)
+        ratio = 1.0f;
+    outX = (p.x - origin.x) / ratio;
+    outY = (p.y - origin.y) / ratio;
+    return true;
+}
+
+int CMuForjaPassiveTreeWindow::HitTestNode(float localX, float localY) const
+{
+    if (localX < 0.0f || localY < 0.0f || localX > kViewportW || localY > kViewportH)
+        return 0;
+    const float halfW = kViewportW * 0.5f;
+    const float halfH = kViewportH * 0.5f;
+    int best = 0;
+    float bestDist = 1.0e9f;
+    for (int i = 0; i < kNodeCount; ++i)
+    {
+        const auto& n = kNodes[i];
+        const float sx = (n.x - m_CamX) * m_Zoom + halfW;
+        const float sy = (n.y - m_CamY) * m_Zoom + halfH;
+        const float sz = NodeDrawSize(n.kind, m_Zoom);
+        // Slightly larger than the drawn node so small nodes stay easy to click at every zoom.
+        float radius = sz * 0.5f + 4.0f;
+        if (radius < 9.0f)
+            radius = 9.0f;
+        const float dx = localX - sx;
+        const float dy = localY - sy;
+        const float dist = std::sqrt(dx * dx + dy * dy);
+        if (dist <= radius && dist < bestDist)
+        {
+            bestDist = dist;
+            best = n.id;
+        }
+    }
+    return best;
+}
+
+void CMuForjaPassiveTreeWindow::HandleViewportClick(float mouseX, float mouseY)
+{
+    float lx = 0.0f, ly = 0.0f;
+    if (!ViewportLocalDp(mouseX, mouseY, lx, ly))
+        return;
+    const int nid = HitTestNode(lx, ly);
+    if (nid <= 0)
+        return;
+    SelectNode(nid);
+    if (m_View.GetModel().selCanAlloc)
+        SendCommand("/arvore alocar " + std::to_string(nid));
 }
 
 void CMuForjaPassiveTreeWindow::ApplyPendingMessages()
@@ -563,15 +689,10 @@ void CMuForjaPassiveTreeWindow::BindModel(Rml::DataModelConstructor& c, Model& m
         if (!args.empty() && !m_Dragging)
             SelectNode(args[0].Get<int>());
     });
-    c.BindEventCallback("pt_node_click", [this](Rml::DataModelHandle, Rml::Event& ev, const Rml::VariantList& args)
+    c.BindEventCallback("pt_node_click", [this](Rml::DataModelHandle, Rml::Event& ev, const Rml::VariantList&)
     {
+        // Hit-testing is done on the viewport so pan/zoom, dp scale and node size stay consistent.
         ev.StopPropagation();
-        if (m_DragMoved || args.empty())
-            return;
-        const int nid = args[0].Get<int>();
-        SelectNode(nid);
-        if (m_View.GetModel().selCanAlloc)
-            SendCommand("/arvore alocar " + std::to_string(nid));
     });
     c.BindEventCallback("pt_alloc_sel", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
     {
@@ -613,9 +734,18 @@ void CMuForjaPassiveTreeWindow::BindModel(Rml::DataModelConstructor& c, Model& m
             RebuildViewport();
         }
     });
-    c.BindEventCallback("pt_vp_up", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
+    c.BindEventCallback("pt_vp_up", [this](Rml::DataModelHandle, Rml::Event& ev, const Rml::VariantList&)
     {
+        const bool wasDrag = m_DragMoved;
+        const bool wasDown = m_Dragging;
         m_Dragging = false;
+        if (wasDown && !wasDrag)
+        {
+            const float mx = ev.GetParameter<float>("mouse_x", m_DragStartX);
+            const float my = ev.GetParameter<float>("mouse_y", m_DragStartY);
+            HandleViewportClick(mx, my);
+        }
+        m_DragMoved = false;
     });
     c.BindEventCallback("pt_vp_wheel", [this](Rml::DataModelHandle, Rml::Event& ev, const Rml::VariantList&)
     {

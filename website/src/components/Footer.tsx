@@ -39,6 +39,7 @@ export function Footer() {
         <div className="footer-col">
           <h4>Guias &amp; Conta</h4>
           <Link href="/docs/drops">Lista de Drops</Link>
+          <Link href="/docs/arvore-passiva">Árvore Passiva da Forja</Link>
           <Link href="/docs">Documentação</Link>
           <Link href="/bestiary">Bestiário</Link>
           <Link href="/battlepass">Passe da Forja</Link>
