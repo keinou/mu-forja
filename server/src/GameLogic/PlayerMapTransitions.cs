@@ -242,6 +242,9 @@ internal sealed class PlayerMapTransitions
             player.SelectedCharacter.PositionY = spawnPosition.Y;
         }
 
+        // MU FORJA: se a posição (salva no login, destino de warp/gate ou respawn) caiu num tile
+        // bloqueado, corrige para o tile caminhável mais próximo do mesmo mapa antes de entrar nele.
+        WalkablePlacementFallback.TryRelocateIfBlocked(player);
         await player.CurrentMap!.AddAsync(player).ConfigureAwait(false);
         if (!player.CurrentMap.Terrain.WalkMap[player.SelectedCharacter.PositionX, player.SelectedCharacter.PositionY]
             && await this.RecoverFromBlockedSpawnAsync().ConfigureAwait(false))
@@ -428,6 +431,8 @@ internal sealed class PlayerMapTransitions
             await respawnPlugIn.RespawnAsync().ConfigureAwait(false);
             if (await player.EnterWorldAfterMapChangeAsync().ConfigureAwait(false))
             {
+                // MU FORJA: mesma rede de segurança para o respawn de clientes antigos.
+                WalkablePlacementFallback.TryRelocateIfBlocked(player);
                 await player.CurrentMap!.AddAsync(player).ConfigureAwait(false);
 
                 // A lethal hit can be recorded while this path is placing the player. The new-client

@@ -99,6 +99,8 @@ private:
     std::size_t m_AutoWalkIndex = 0;
     int m_LastSubTargetX = -1;
     int m_LastSubTargetY = -1;
+    // True after the first movement chunk of the current auto-walk was sent.
+    bool m_AutoWalkChunkSent = false;
     int m_LastHeroX = -1;
     int m_LastHeroY = -1;
     std::uint64_t m_LastProgressTick = 0;

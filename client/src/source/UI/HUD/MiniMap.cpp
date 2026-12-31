@@ -65,6 +65,12 @@ constexpr float kSideElementHeight = 8.f;
 // Auto-walk tuning.
 constexpr std::size_t kLookaheadSteps = 9;
 constexpr std::uint64_t kMoveCooldownMs = 180;
+// Next chunk is sent only when the hero is this close (tiles) to the end of the current chunk.
+constexpr int kChunkEndDistance = 2;
+// A single update moving the hero more than this many tiles means a server correction/teleport.
+constexpr int kCorrectionJumpTiles = 4;
+// Hero farther than this from every nearby waypoint of the planned route: treat as correction.
+constexpr int kRouteDeviationTiles = 5;
 constexpr std::uint64_t kStallTimeoutMs = 2500;
 
 template <typename Model, typename T>
@@ -318,6 +324,7 @@ void mu::ui::window::CMiniMap::CancelAutoWalk()
     m_AutoWalkLabel.clear();
     m_LastSubTargetX = -1;
     m_LastSubTargetY = -1;
+    m_AutoWalkChunkSent = false;
 }
 
 bool mu::ui::window::CMiniMap::ComputeFullMapPath(int startX, int startY, int goalX, int goalY,
@@ -450,6 +457,7 @@ void mu::ui::window::CMiniMap::StartAutoWalkTo(int targetX, int targetY, const s
     m_AutoWalkIndex = 0;
     m_LastSubTargetX = -1;
     m_LastSubTargetY = -1;
+    m_AutoWalkChunkSent = false;
     m_LastHeroX = Hero->PositionX;
     m_LastHeroY = Hero->PositionY;
     m_LastProgressTick = SDL_GetTicks();
@@ -499,6 +507,14 @@ void mu::ui::window::CMiniMap::UpdateAutoWalk()
     const std::uint64_t now = SDL_GetTicks();
     if (hx != m_LastHeroX || hy != m_LastHeroY)
     {
+        // Server correction or teleport: the hero jumped several tiles at once. Walking normally
+        // advances one tile at a time, so stop the auto-walk instead of fighting the correction.
+        const int jump = std::max(std::abs(hx - m_LastHeroX), std::abs(hy - m_LastHeroY));
+        if (m_LastHeroX >= 0 && jump > kCorrectionJumpTiles)
+        {
+            CancelAutoWalk();
+            return;
+        }
         m_LastHeroX = hx;
         m_LastHeroY = hy;
         m_LastProgressTick = now;
@@ -530,13 +546,29 @@ void mu::ui::window::CMiniMap::UpdateAutoWalk()
     }
     m_AutoWalkIndex = bestIdx;
 
-    const bool nearSubTarget =
-        (m_LastSubTargetX < 0) ||
-        (std::max(std::abs(hx - m_LastSubTargetX), std::abs(hy - m_LastSubTargetY)) <= 3);
-    const bool pathEnding = !Hero->Movement || Hero->Path.PathNum <= 1 ||
-                            (Hero->Path.CurrentPath + 3 >= Hero->Path.PathNum);
+    // Pushed away from the planned route (e.g. a small server correction): cancel cleanly.
+    if (bestDist > kRouteDeviationTiles)
+    {
+        CancelAutoWalk();
+        return;
+    }
 
-    if ((!nearSubTarget && !pathEnding) || (now - m_LastMoveTick < kMoveCooldownMs))
+    // Send the next chunk only when the current one is (almost) finished: the hero is within
+    // 1-2 tiles of the end of the current chunk, or the current path already finished.
+    // Previously a new chunk went out every ~180 ms while still walking, which made the server
+    // see walk starts away from its own position ("Walk start position mismatch").
+    bool chunkFinished = true;
+    if (m_AutoWalkChunkSent)
+    {
+        const int distToChunkEnd =
+            std::max(std::abs(hx - m_LastSubTargetX), std::abs(hy - m_LastSubTargetY));
+        // (Hero->Movement is not used here: it can still be false right after SendMove.)
+        const bool pathFinished = Hero->Movement &&
+                                  (Hero->Path.PathNum <= 1 || Hero->Path.CurrentPath + 1 >= Hero->Path.PathNum);
+        chunkFinished = distToChunkEnd <= kChunkEndDistance || pathFinished;
+    }
+
+    if (!chunkFinished || (now - m_LastMoveTick < kMoveCooldownMs))
         return;
 
     const std::size_t subIdx = std::min(m_AutoWalkPath.size() - 1, m_AutoWalkIndex + kLookaheadSteps);
@@ -582,6 +614,7 @@ void mu::ui::window::CMiniMap::UpdateAutoWalk()
         SendMove(Hero, &Hero->Object);
         m_LastSubTargetX = subX;
         m_LastSubTargetY = subY;
+        m_AutoWalkChunkSent = true;
         m_LastMoveTick = now;
     }
     else
