@@ -1282,6 +1282,54 @@
   <data name="DropItemGroup_ExcellentOptionsAddChance_Description" xml:space="preserve">
     <value>Chance for each excellent option, when this group drops excellent items. Leave empty to use the chance of the excellent option definition of the item.</value>
   </data>
+  <data name="ItemGroups_Swords_Caption" xml:space="preserve">
+    <value>Swords</value>
+  </data>
+  <data name="ItemGroups_Axes_Caption" xml:space="preserve">
+    <value>Axes</value>
+  </data>
+  <data name="ItemGroups_Scepters_Caption" xml:space="preserve">
+    <value>Scepters</value>
+  </data>
+  <data name="ItemGroups_Spears_Caption" xml:space="preserve">
+    <value>Spears</value>
+  </data>
+  <data name="ItemGroups_Bows_Caption" xml:space="preserve">
+    <value>Bows</value>
+  </data>
+  <data name="ItemGroups_Staff_Caption" xml:space="preserve">
+    <value>Staffs</value>
+  </data>
+  <data name="ItemGroups_Shields_Caption" xml:space="preserve">
+    <value>Shields</value>
+  </data>
+  <data name="ItemGroups_Helm_Caption" xml:space="preserve">
+    <value>Helms</value>
+  </data>
+  <data name="ItemGroups_Armor_Caption" xml:space="preserve">
+    <value>Armor</value>
+  </data>
+  <data name="ItemGroups_Pants_Caption" xml:space="preserve">
+    <value>Pants</value>
+  </data>
+  <data name="ItemGroups_Gloves_Caption" xml:space="preserve">
+    <value>Gloves</value>
+  </data>
+  <data name="ItemGroups_Boots_Caption" xml:space="preserve">
+    <value>Boots</value>
+  </data>
+  <data name="ItemGroups_Orbs_Caption" xml:space="preserve">
+    <value>Orbs, wings and capes</value>
+  </data>
+  <data name="ItemGroups_Misc1_Caption" xml:space="preserve">
+    <value>Miscellaneous 1 (pets, jewelry and capes)</value>
+  </data>
+  <data name="ItemGroups_Misc2_Caption" xml:space="preserve">
+    <value>Miscellaneous 2 (potions and jewels)</value>
+  </data>
+  <data name="ItemGroups_Scrolls_Caption" xml:space="preserve">
+    <value>Scrolls</value>
+  </data>
   <data name="DropItemGroup_ExcellentOptionsMaximumOptionsPerItem_Caption" xml:space="preserve">
     <value>Maximum Excellent Options per Item</value>
   </data>
@@ -1330,6 +1378,12 @@
   <data name="DuelConfiguration_TypeDescription" xml:space="preserve">
     <value></value>
   </data>
+  <data name="DuelConfiguration_Variant_Caption" xml:space="preserve">
+    <value>Variant</value>
+  </data>
+  <data name="DuelConfiguration_Variant_Description" xml:space="preserve">
+    <value>Defines where a duel takes place: in the duel arena, or on the map where the two players are standing.</value>
+  </data>
   <data name="DuelConfiguration_MaximumScore_Caption" xml:space="preserve">
     <value>Maximum Score</value>
   </data>
@@ -1365,6 +1419,24 @@
   </data>
   <data name="DuelConfiguration_DuelAreas_Description" xml:space="preserve">
     <value></value>
+  </data>
+  <data name="DuelVariant_TypeCaption" xml:space="preserve">
+    <value>Duel Variant</value>
+  </data>
+  <data name="DuelVariant_TypeDescription" xml:space="preserve">
+    <value>The variant of the duel system, which defines where a duel takes place.</value>
+  </data>
+  <data name="DuelVariant_DuelArena_Caption" xml:space="preserve">
+    <value>Duel Arena</value>
+  </data>
+  <data name="DuelVariant_DuelArena_Description" xml:space="preserve">
+    <value>The duelists are teleported into a free area of the duel arena, where other players can watch them.</value>
+  </data>
+  <data name="DuelVariant_CurrentMap_Caption" xml:space="preserve">
+    <value>Current Map</value>
+  </data>
+  <data name="DuelVariant_CurrentMap_Description" xml:space="preserve">
+    <value>The duel takes place on the map where the duelists are standing, like before Season 4.</value>
   </data>
   <data name="EnterGate_TypeCaption" xml:space="preserve">
     <value>Enter Gate</value>
@@ -6891,5 +6963,170 @@
   </data>
   <data name="Skill_RageSettings_Caption" xml:space="preserve">
     <value>Rage Settings</value>
+  </data>
+  <data name="Skill_SummonedMonster_Caption" xml:space="preserve">
+    <value>Summoned Monster</value>
+  </data>
+  <data name="Skill_SummonedMonster_Description" xml:space="preserve">
+    <value>The monster which is summoned by this skill. Only relevant for skills of the type "SummonMonster".</value>
+  </data>
+  <data name="GameConfiguration_ExcellentDamageMultiplier_Caption" xml:space="preserve">
+    <value>Excellent Damage Multiplier</value>
+  </data>
+  <data name="GameConfiguration_ExcellentDamageMultiplier_Description" xml:space="preserve">
+    <value>The multiplier of the damage of excellent hits.</value>
+  </data>
+  <data name="GameConfiguration_OverrateDamageMultiplier_Caption" xml:space="preserve">
+    <value>Overrate Damage Multiplier</value>
+  </data>
+  <data name="GameConfiguration_OverrateDamageMultiplier_Description" xml:space="preserve">
+    <value>The multiplier of the damage, when the defense rate of the target is higher than the attack rate of the attacker. It is not applied to the damage between players.</value>
+  </data>
+  <data name="GameConfiguration_MinimumDamageLevelDivisor_Caption" xml:space="preserve">
+    <value>Minimum Damage Level Divisor</value>
+  </data>
+  <data name="GameConfiguration_MinimumDamageLevelDivisor_Description" xml:space="preserve">
+    <value>The level of the attacker divided by this value is the minimum damage of a hit. If it is 0, the minimum damage is 1.</value>
+  </data>
+  <data name="GameConfiguration_MinimumHitChance_Caption" xml:space="preserve">
+    <value>Minimum Hit Chance</value>
+  </data>
+  <data name="GameConfiguration_MinimumHitChance_Description" xml:space="preserve">
+    <value>The chance to hit a target whose defense rate is not lower than the attack rate of the attacker. 0.03 means 3 %.</value>
+  </data>
+  <data name="DuelConfiguration_ClassicPvpDamageMultiplier_Caption" xml:space="preserve">
+    <value>Damage Multiplier Without Shield</value>
+  </data>
+  <data name="DuelConfiguration_ClassicPvpDamageMultiplier_Description" xml:space="preserve">
+    <value>The multiplier of the damage in a duel, when the target has no shield.</value>
+  </data>
+  <data name="ItemDefinition_IsTwoHanded_Caption" xml:space="preserve">
+    <value>Is Two-Handed</value>
+  </data>
+  <data name="ItemDefinition_IsTwoHanded_Description" xml:space="preserve">
+    <value>If active, the item needs both hands. The other hand can only hold ammunition.</value>
+  </data>
+  <data name="GameConfiguration_BaseMoneyDrop_Caption" xml:space="preserve">
+    <value>Base Money Drop</value>
+  </data>
+  <data name="GameConfiguration_BaseMoneyDrop_Description" xml:space="preserve">
+    <value>The amount of money which is added to the gained experience, when a monster drops money.</value>
+  </data>
+  <data name="GameConfiguration_SkillDropChancePercent_Caption" xml:space="preserve">
+    <value>Skill Drop Chance (%)</value>
+  </data>
+  <data name="GameConfiguration_SkillDropChancePercent_Description" xml:space="preserve">
+    <value>The chance in percent that a dropped item has its skill, if it can have one.</value>
+  </data>
+  <data name="GameConfiguration_ItemDropLevelGap_Caption" xml:space="preserve">
+    <value>Item Drop Level Gap</value>
+  </data>
+  <data name="GameConfiguration_ItemDropLevelGap_Description" xml:space="preserve">
+    <value>A monster does not randomly drop items whose drop level is lower than its own level by this value or more. Items of a drop item group are not affected.</value>
+  </data>
+  <data name="GameConfiguration_HeroStateDuration_Caption" xml:space="preserve">
+    <value>Hero State Duration</value>
+  </data>
+  <data name="GameConfiguration_HeroStateDuration_Description" xml:space="preserve">
+    <value>How long a hero state lasts until it falls back one step.</value>
+  </data>
+  <data name="GameConfiguration_PlayerKillerStateDuration_Caption" xml:space="preserve">
+    <value>Player Killer State Duration</value>
+  </data>
+  <data name="GameConfiguration_PlayerKillerStateDuration_Description" xml:space="preserve">
+    <value>How long a player killer state lasts until it falls back one step. Each player kill restarts it.</value>
+  </data>
+  <data name="GameConfiguration_MinimumSetPartySize_Caption" xml:space="preserve">
+    <value>Minimum Set Party Size</value>
+  </data>
+  <data name="GameConfiguration_MinimumSetPartySize_Description" xml:space="preserve">
+    <value>The minimum number of members of a set party, in which every member belongs to a different character class line.</value>
+  </data>
+  <data name="GameConfiguration_PersonalStoreMinimumLevel_Caption" xml:space="preserve">
+    <value>Minimum Level for the Personal Store</value>
+  </data>
+  <data name="GameConfiguration_PersonalStoreMinimumLevel_Description" xml:space="preserve">
+    <value>The minimum character level to set prices for the items of a personal store.</value>
+  </data>
+  <data name="JewelMix_CombineFeePerTenJewels_Caption" xml:space="preserve">
+    <value>Combine Fee per Ten Jewels</value>
+  </data>
+  <data name="JewelMix_CombineFeePerTenJewels_Description" xml:space="preserve">
+    <value>The fee for combining ten jewels. A bigger stack costs a multiple of it.</value>
+  </data>
+  <data name="JewelMix_DismantleFee_Caption" xml:space="preserve">
+    <value>Dismantle Fee</value>
+  </data>
+  <data name="JewelMix_DismantleFee_Description" xml:space="preserve">
+    <value>The fee for dismantling a stack, regardless of its size.</value>
+  </data>
+  <data name="MonsterDefinition_Skills_Caption" xml:space="preserve">
+    <value>Skills</value>
+  </data>
+  <data name="MonsterDefinition_Skills_Description" xml:space="preserve">
+    <value>The special skills, which this monster uses with a certain chance instead of its normal attack. They are only used by the default intelligence and the ones which are based on it.</value>
+  </data>
+  <data name="MonsterSkill_TypeCaption" xml:space="preserve">
+    <value>Monster Skill</value>
+  </data>
+  <data name="MonsterSkill_TypeCaptionPlural" xml:space="preserve">
+    <value>Monster Skills</value>
+  </data>
+  <data name="MonsterSkill_TypeDescription" xml:space="preserve">
+    <value>A special skill of a monster, which it uses with a certain chance instead of its normal attack. It hits with the damage of a normal attack.</value>
+  </data>
+  <data name="MonsterSkill_Number_Caption" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="MonsterSkill_Number_Description" xml:space="preserve">
+    <value>The number of the monster skill, by which the game client selects the animation. It is not the number of a player skill. The client shows the normal attack for numbers which it does not know for this monster.</value>
+  </data>
+  <data name="MonsterSkill_ChancePercent_Caption" xml:space="preserve">
+    <value>Chance (%)</value>
+  </data>
+  <data name="MonsterSkill_ChancePercent_Description" xml:space="preserve">
+    <value>The chance that the monster uses this skill instead of its normal attack. The chances of several skills add up.</value>
+  </data>
+  <data name="MonsterSkill_Radius_Caption" xml:space="preserve">
+    <value>Radius</value>
+  </data>
+  <data name="MonsterSkill_Radius_Description" xml:space="preserve">
+    <value>The radius of the area in which the skill hits. When it is 0, the skill only hits the target.</value>
+  </data>
+  <data name="MonsterSkill_IsAroundMonster_Caption" xml:space="preserve">
+    <value>Is Around Monster</value>
+  </data>
+  <data name="MonsterSkill_IsAroundMonster_Description" xml:space="preserve">
+    <value>If set, the area of the skill is around the monster. Otherwise, it is around the target.</value>
+  </data>
+  <data name="MonsterSkill_MagicEffect_Caption" xml:space="preserve">
+    <value>Magic Effect</value>
+  </data>
+  <data name="MonsterSkill_MagicEffect_Description" xml:space="preserve">
+    <value>The magic effect which can be applied to the hit targets, e.g. a stun. Optional.</value>
+  </data>
+  <data name="MonsterSkill_MagicEffectChancePercent_Caption" xml:space="preserve">
+    <value>Magic Effect Chance (%)</value>
+  </data>
+  <data name="MonsterSkill_MagicEffectChancePercent_Description" xml:space="preserve">
+    <value>The chance to apply the magic effect, for each hit target.</value>
+  </data>
+  <data name="MonsterSkill_MagicEffectDuration_Caption" xml:space="preserve">
+    <value>Magic Effect Duration</value>
+  </data>
+  <data name="MonsterSkill_MagicEffectDuration_Description" xml:space="preserve">
+    <value>The duration of the magic effect. When it is not set, the duration of the magic effect definition is used.</value>
+  </data>
+  <data name="MonsterSkill_PushDistance_Caption" xml:space="preserve">
+    <value>Push Distance</value>
+  </data>
+  <data name="MonsterSkill_PushDistance_Description" xml:space="preserve">
+    <value>The number of fields by which hit players can be pushed away from the monster.</value>
+  </data>
+  <data name="MonsterSkill_PushChancePercent_Caption" xml:space="preserve">
+    <value>Push Chance (%)</value>
+  </data>
+  <data name="MonsterSkill_PushChancePercent_Description" xml:space="preserve">
+    <value>The chance to push a hit player away.</value>
   </data>
 </root>

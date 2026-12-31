@@ -35,7 +35,7 @@ public class PlayerKillerStatePlugIn : IAttackableGotKilledPlugIn
             return;
         }
 
-        IncreaseState(killerCharacter);
+        IncreaseState(killerCharacter, killerPlayer.GameContext.Configuration.PlayerKillerStateDuration);
 
         await killerPlayer
             .ForEachWorldObserverAsync<IUpdateCharacterHeroStatePlugIn>(o => o.UpdateCharacterHeroStateAsync(killerPlayer), true)
@@ -50,70 +50,28 @@ public class PlayerKillerStatePlugIn : IAttackableGotKilledPlugIn
     /// <returns><c>true</c>, if the kill is allowed; otherwise, <c>false</c>.</returns>
     private static bool IsAllowedKill(Player killer, Player killedPlayer)
     {
-        if (killer == killedPlayer || killer.DuelRoom?.State == DuelState.DuelStarted)
+        if (killer.IsKillContextExemptFromPlayerKillPenalty(killedPlayer))
         {
             return true;
         }
 
-        if (killedPlayer.SelectedCharacter is not { } killedCharacter)
-        {
-            // The character already left the game, so there is nothing to judge.
-            return true;
-        }
-
-        if (killedCharacter.State >= HeroState.PlayerKiller1stStage)
-        {
-            // Killing outlaws is always allowed.
-            return true;
-        }
-
-        if (killedCharacter.State <= HeroState.PlayerKillWarning && killer.IsSelfDefenseActive(killedPlayer))
-        {
-            return true;
-        }
-
-        if (killer.IsExemptedFromPlayerKillPenalty(killedPlayer))
-        {
-            // e.g. a kill between the members of different gens in a battle zone.
-            return true;
-        }
-
-        if (killer.GuildStatus is { } killerGuild
-            && killedPlayer.GuildStatus is { } killedGuild
-            && killer.GameContext is IGameServerContext serverContext
-            && serverContext.AreGuildsRival(killerGuild.GuildId, killedGuild.GuildId))
-        {
-            // Killing a rival guild member is allowed without a penalty.
-            return true;
-        }
-
-        if (killedPlayer.CurrentMiniGame?.AllowPlayerKilling is true)
-        {
-            // Mini games like Chaos Castle handle kills with their own rules.
-            return true;
-        }
-
-        if (killer.GuildWarContext?.Score is { } killerScore
-            && killerScore == killedPlayer.GuildWarContext?.Score)
-        {
-            // Guild wars have their own scoring, see GuildWarKillScorePlugIn.
-            return true;
-        }
-
-        return false;
+        // Killing outlaws is always allowed. They still lose an item on death, so this is not part of
+        // the kill context exemption.
+        return killedPlayer.SelectedCharacter is { State: >= HeroState.PlayerKiller1stStage };
     }
 
     /// <summary>
     /// Increases the hero state of the killer by one step, starting at the kill warning.
     /// </summary>
     /// <param name="killerCharacter">The character of the killer.</param>
-    private static void IncreaseState(Character killerCharacter)
+    /// <param name="stateDuration">The duration of a player killer state.</param>
+    private static void IncreaseState(Character killerCharacter, TimeSpan stateDuration)
     {
         if (killerCharacter.State == HeroState.PlayerKiller2ndStage)
         {
             // Further kills as a 2nd stage outlaw can't escalate the state anymore, so they stack on
             // top of the remaining time instead.
-            killerCharacter.StateRemainingSeconds += (int)HeroStateRules.PlayerKillerStateDuration.TotalSeconds;
+            killerCharacter.StateRemainingSeconds += (int)stateDuration.TotalSeconds;
         }
         else
         {
@@ -125,7 +83,7 @@ public class PlayerKillerStatePlugIn : IAttackableGotKilledPlugIn
             // a kill can never shorten an already longer remaining time.
             killerCharacter.StateRemainingSeconds = Math.Max(
                 killerCharacter.StateRemainingSeconds,
-                (int)HeroStateRules.PlayerKillerStateDuration.TotalSeconds);
+                (int)stateDuration.TotalSeconds);
         }
 
         killerCharacter.PlayerKillCount += 1;

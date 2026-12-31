@@ -475,24 +475,6 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This update adds the jewellery cases (14/141 to 14/144), which the gens members get as monthly reward..
-        /// </summary>
-        public static string AddGensRewardItemsUpdatePlugIn_Description {
-            get {
-                return ResourceManager.GetString("AddGensRewardItemsUpdatePlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add the gens reward items.
-        /// </summary>
-        public static string AddGensRewardItemsUpdatePlugIn_Name {
-            get {
-                return ResourceManager.GetString("AddGensRewardItemsUpdatePlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to This update adds the Gladiator&apos;s Honor, which increases the experience in Vulcanus by 20 % for 30 minutes..
         /// </summary>
         public static string AddGladiatorsHonorUpdatePlugIn_Description {
@@ -655,24 +637,6 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This update adds data for the item registration attributes..
-        /// </summary>
-        public static string AddItemRegistrationAttributesUpdatePlugIn_Description {
-            get {
-                return ResourceManager.GetString("AddItemRegistrationAttributesUpdatePlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add Item Registration Attributes.
-        /// </summary>
-        public static string AddItemRegistrationAttributesUpdatePlugIn_Name {
-            get {
-                return ResourceManager.GetString("AddItemRegistrationAttributesUpdatePlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Adds the item stat profiles, which hold the item formulas (how requirements grow, what excellent and ancient items get more) as data, and gives each item the profile of its kind. The values the game computes stay the same; profiles which exist and items which have a profile are kept..
         /// </summary>
         public static string AddItemStatProfilesUpdatePlugIn_Description {
@@ -817,7 +781,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This update adds the lucky coin, which is registered or exchanged for items at the NPC Delgado in Devias, and opens his lucky coin dialog..
+        ///   Looks up a localized string similar to This update opens the lucky coin dialog at the NPC Delgado in Devias if it is not configured yet..
         /// </summary>
         public static string AddLuckyCoinUpdatePlugIn_Description {
             get {
@@ -826,7 +790,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add the lucky coin.
+        ///   Looks up a localized string similar to Fix the lucky coin dialog of Delgado.
         /// </summary>
         public static string AddLuckyCoinUpdatePlugIn_Name {
             get {
@@ -1447,6 +1411,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provides initial data for Version 0.97k.
+        /// </summary>
+        public static string DataInitialization097k_Description {
+            get {
+                return ResourceManager.GetString("DataInitialization097k_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version 0.97k Initialization.
+        /// </summary>
+        public static string DataInitialization097k_Name {
+            get {
+                return ResourceManager.GetString("DataInitialization097k_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Configures the Devil Square rewards by tiers, so that every ranked player gets a reward instead of only the ranks 1 to 4: up to six players by rank, with more players by rank percentage. The amounts of the ranks 1 to 4 are kept as the amounts of the tiers 1 to 4..
         /// </summary>
         public static string DevilSquareRewardTiersUpdatePlugIn_Description {
@@ -1911,6 +1893,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         public static string FixDuelArenaSafezoneMapUpdate_Name {
             get {
                 return ResourceManager.GetString("FixDuelArenaSafezoneMapUpdate_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Corrects elf summon skill energy requirements to match version 0.75..
+        /// </summary>
+        public static string FixElfSummonSkillRequirementsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("FixElfSummonSkillRequirementsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix elf summon skill requirements.
+        /// </summary>
+        public static string FixElfSummonSkillRequirementsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("FixElfSummonSkillRequirementsPlugIn_Name", resourceCulture);
             }
         }
         
@@ -2617,6 +2617,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Updates mount casting restrictions and adds the mount-equipped state to mount items..
+        /// </summary>
+        public static string MountCastingUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("MountCastingUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fix mount casting restrictions.
+        /// </summary>
+        public static string MountCastingUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("MountCastingUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This update moves the ports of the game servers and the chat server from 55900 – 55999 to 45900 – 45999 (e.g. 55901 to 45901 and 55980 to 45980), because the former ports are within the dynamic port range of the operating system and may already be in use. Adjust your firewall, port forwardings and docker compose files accordingly..
         /// </summary>
         public static string MoveServerPortsOutOfDynamicRangePlugInBase_Description {
@@ -2876,7 +2894,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("UpdateWingAndPetHitTollsPlugIn_Description", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Update wing and pet hit tolls.
         /// </summary>
@@ -2885,7 +2903,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("UpdateWingAndPetHitTollsPlugIn_Name", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Updates potion recovery configurations which still match their previous defaults. Customized configurations are preserved..
         /// </summary>
@@ -2894,7 +2912,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("UpdatePotionConsumeHandlerConfigurationsPlugIn_Description", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Update potion recovery configurations.
         /// </summary>
@@ -2903,7 +2921,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
                 return ResourceManager.GetString("UpdatePotionConsumeHandlerConfigurationsPlugIn_Name", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to This update adds the following skills: Wizardry Enhance, Increase Health, Increase Block, Ignore Defense..
         /// </summary>
@@ -2934,11 +2952,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         /// <summary>Gets the localized AddMossMerchantUpdatePlugIn_Name text.</summary>
         public static string AddMossMerchantUpdatePlugIn_Name => ResourceManager.GetString("AddMossMerchantUpdatePlugIn_Name", resourceCulture)!;
 
+        /// <summary>Gets the localized AddSecondClassesUpdatePlugIn095D_Name text.</summary>
+        public static string AddSecondClassesUpdatePlugIn095D_Name => ResourceManager.GetString("AddSecondClassesUpdatePlugIn095D_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddSecondClassesUpdatePlugIn095D_Description text.</summary>
+        public static string AddSecondClassesUpdatePlugIn095D_Description => ResourceManager.GetString("AddSecondClassesUpdatePlugIn095D_Description", resourceCulture)!;
+
         /// <summary>Gets the localized AddGatesOfTarkanAndIcarusPlugIn095d_Name text.</summary>
         public static string AddGatesOfTarkanAndIcarusPlugIn095d_Name => ResourceManager.GetString("AddGatesOfTarkanAndIcarusPlugIn095d_Name", resourceCulture)!;
 
         /// <summary>Gets the localized AddGatesOfTarkanAndIcarusPlugIn095d_Description text.</summary>
         public static string AddGatesOfTarkanAndIcarusPlugIn095d_Description => ResourceManager.GetString("AddGatesOfTarkanAndIcarusPlugIn095d_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddBoxesOfKundunUpdatePlugIn095D_Name text.</summary>
+        public static string AddBoxesOfKundunUpdatePlugIn095D_Name => ResourceManager.GetString("AddBoxesOfKundunUpdatePlugIn095D_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddBoxesOfKundunUpdatePlugIn095D_Description text.</summary>
+        public static string AddBoxesOfKundunUpdatePlugIn095D_Description => ResourceManager.GetString("AddBoxesOfKundunUpdatePlugIn095D_Description", resourceCulture)!;
 
         /// <summary>Gets the localized FixMasterSkillDisplayValuesPlugInSeason6_Name text.</summary>
         public static string FixMasterSkillDisplayValuesPlugInSeason6_Name => ResourceManager.GetString("FixMasterSkillDisplayValuesPlugInSeason6_Name", resourceCulture)!;
@@ -2975,5 +3005,71 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized MoveInitialItemsToConfigurationPlugIn_Description text.</summary>
         public static string MoveInitialItemsToConfigurationPlugIn_Description => ResourceManager.GetString("MoveInitialItemsToConfigurationPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized SetSummonedMonstersPlugIn_Name text.</summary>
+        public static string SetSummonedMonstersPlugIn_Name => ResourceManager.GetString("SetSummonedMonstersPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized SetSummonedMonstersPlugIn_Description text.</summary>
+        public static string SetSummonedMonstersPlugIn_Description => ResourceManager.GetString("SetSummonedMonstersPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized SetBleedingDamagePlugIn_Name text.</summary>
+        public static string SetBleedingDamagePlugIn_Name => ResourceManager.GetString("SetBleedingDamagePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized SetBleedingDamagePlugIn_Description text.</summary>
+        public static string SetBleedingDamagePlugIn_Description => ResourceManager.GetString("SetBleedingDamagePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized SetDinorantDamagePlugIn_Name text.</summary>
+        public static string SetDinorantDamagePlugIn_Name => ResourceManager.GetString("SetDinorantDamagePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized SetDinorantDamagePlugIn_Description text.</summary>
+        public static string SetDinorantDamagePlugIn_Description => ResourceManager.GetString("SetDinorantDamagePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized SetTwoHandedItemsPlugIn_Name text.</summary>
+        public static string SetTwoHandedItemsPlugIn_Name => ResourceManager.GetString("SetTwoHandedItemsPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized SetTwoHandedItemsPlugIn_Description text.</summary>
+        public static string SetTwoHandedItemsPlugIn_Description => ResourceManager.GetString("SetTwoHandedItemsPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized MoveWeaponBonusesPlugInSeasonSix_Name text.</summary>
+        public static string MoveWeaponBonusesPlugInSeasonSix_Name => ResourceManager.GetString("MoveWeaponBonusesPlugInSeasonSix_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized MoveWeaponBonusesPlugInSeasonSix_Description text.</summary>
+        public static string MoveWeaponBonusesPlugInSeasonSix_Description => ResourceManager.GetString("MoveWeaponBonusesPlugInSeasonSix_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized FixMaximumFruitPointsPlugIn_Name text.</summary>
+        public static string FixMaximumFruitPointsPlugIn_Name => ResourceManager.GetString("FixMaximumFruitPointsPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized FixMaximumFruitPointsPlugIn_Description text.</summary>
+        public static string FixMaximumFruitPointsPlugIn_Description => ResourceManager.GetString("FixMaximumFruitPointsPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddRaklionMonsterSkillsUpdatePlugIn_Name text.</summary>
+        public static string AddRaklionMonsterSkillsUpdatePlugIn_Name => ResourceManager.GetString("AddRaklionMonsterSkillsUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddRaklionMonsterSkillsUpdatePlugIn_Description text.</summary>
+        public static string AddRaklionMonsterSkillsUpdatePlugIn_Description => ResourceManager.GetString("AddRaklionMonsterSkillsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddAidaMonsterSkillsUpdatePlugIn_Name text.</summary>
+        public static string AddAidaMonsterSkillsUpdatePlugIn_Name => ResourceManager.GetString("AddAidaMonsterSkillsUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddAidaMonsterSkillsUpdatePlugIn_Description text.</summary>
+        public static string AddAidaMonsterSkillsUpdatePlugIn_Description => ResourceManager.GetString("AddAidaMonsterSkillsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddKanturuMonsterSkillsUpdatePlugIn_Name text.</summary>
+        public static string AddKanturuMonsterSkillsUpdatePlugIn_Name => ResourceManager.GetString("AddKanturuMonsterSkillsUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddKanturuMonsterSkillsUpdatePlugIn_Description text.</summary>
+        public static string AddKanturuMonsterSkillsUpdatePlugIn_Description => ResourceManager.GetString("AddKanturuMonsterSkillsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Name text.</summary>
+        public static string AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Name => ResourceManager.GetString("AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Description text.</summary>
+        public static string AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Description => ResourceManager.GetString("AddSwampOfCalmnessMonsterSkillsUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddCastleSiegeSkillRequirementsUpdatePlugIn_Name text.</summary>
+        public static string AddCastleSiegeSkillRequirementsUpdatePlugIn_Name => ResourceManager.GetString("AddCastleSiegeSkillRequirementsUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddCastleSiegeSkillRequirementsUpdatePlugIn_Description text.</summary>
+        public static string AddCastleSiegeSkillRequirementsUpdatePlugIn_Description => ResourceManager.GetString("AddCastleSiegeSkillRequirementsUpdatePlugIn_Description", resourceCulture)!;
     }
 }

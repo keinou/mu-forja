@@ -19,10 +19,10 @@ are shown.
   development* and *.NET Desktop development*), Rider, or VS Code with the C#
   extension. Plain command line with the SDK below works as well. Please keep
   your tools up to date to prevent issues.
-* [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0) (already
+* [.NET SDK 11](https://dotnet.microsoft.com/download/dotnet/11.0) (already
   included in Visual Studio 2026)
   ```powershell
-  winget install Microsoft.DotNet.SDK.10
+  winget install Microsoft.DotNet.SDK.11
   ```
   On Linux and macOS, install it through your package manager or the
   installer from the download page linked above.
@@ -121,14 +121,15 @@ and [Setup](../admin-panel/setup.md).
 If you don't want to start each server listener manually after starting the
 process, you can either
 
-* activate *Auto Start* in the admin panel at **Configuration → System**, or
+* activate *Auto Start* in the admin panel at **General and system → System
+  Configuration**, or
 * use the start parameter `-autostart`.
 
 ### IP resolving
 
 If you encounter disconnects after selecting a server, it is most likely a wrong
 setting for the IP resolver. You can change it in the admin panel at
-**Configuration → System**.
+**General and system → System Configuration**.
 
 You may also change the setting by start parameters or environment variables,
 but this is only recommended for experienced users — see

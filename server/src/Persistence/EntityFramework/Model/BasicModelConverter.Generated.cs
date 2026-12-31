@@ -140,6 +140,7 @@ internal sealed class BasicModelConverter
             MiniGameTerrainChange value => this.Convert(value),
             MonsterAttribute value => this.Convert(value),
             MonsterDefinition value => this.Convert(value),
+            MonsterSkill value => this.Convert(value),
             MonsterSpawnArea value => this.Convert(value),
             PlugInConfiguration value => this.Convert(value),
             PlugInDataInstallation value => this.Convert(value),
@@ -376,6 +377,7 @@ internal sealed class BasicModelConverter
         target.Attribute = (MUnique.OpenMU.AttributeSystem.AttributeDefinition)this.ConvertObject(source.Attribute)!;
         target.MinimumValue = source.MinimumValue;
         target.MinimumItemLevel = source.MinimumItemLevel;
+        target.Target = source.Target;
         return target;
     }
 
@@ -1185,10 +1187,12 @@ internal sealed class BasicModelConverter
         var target = new BasicModel.DuelConfiguration();
         this._converted.Add(source, target);
         target.Id = source.Id;
+        target.Variant = source.Variant;
         target.MaximumScore = source.MaximumScore;
         target.EntranceFee = source.EntranceFee;
         target.MinimumCharacterLevel = source.MinimumCharacterLevel;
         target.MaximumSpectatorsPerDuelRoom = source.MaximumSpectatorsPerDuelRoom;
+        target.ClassicPvpDamageMultiplier = source.ClassicPvpDamageMultiplier;
         target.Exit = (MUnique.OpenMU.DataModel.Configuration.ExitGate)this.ConvertObject(source.Exit)!;
         if (source.DuelAreas is { } duelAreasItems)
         {
@@ -1318,6 +1322,17 @@ internal sealed class BasicModelConverter
         target.DamagePerOneItemDurability = source.DamagePerOneItemDurability;
         target.DamagePerOnePetDurability = source.DamagePerOnePetDurability;
         target.HitsPerOneItemDurability = source.HitsPerOneItemDurability;
+        target.ExcellentDamageMultiplier = source.ExcellentDamageMultiplier;
+        target.OverrateDamageMultiplier = source.OverrateDamageMultiplier;
+        target.MinimumDamageLevelDivisor = source.MinimumDamageLevelDivisor;
+        target.MinimumHitChance = source.MinimumHitChance;
+        target.BaseMoneyDrop = source.BaseMoneyDrop;
+        target.SkillDropChancePercent = source.SkillDropChancePercent;
+        target.ItemDropLevelGap = source.ItemDropLevelGap;
+        target.HeroStateDuration = source.HeroStateDuration;
+        target.PlayerKillerStateDuration = source.PlayerKillerStateDuration;
+        target.MinimumSetPartySize = source.MinimumSetPartySize;
+        target.PersonalStoreMinimumLevel = source.PersonalStoreMinimumLevel;
         target.DuelConfiguration = (MUnique.OpenMU.DataModel.Configuration.DuelConfiguration)this.ConvertObject(source.DuelConfiguration)!;
         if (source.JewelMixes is { } jewelMixesItems)
         {
@@ -2028,6 +2043,7 @@ internal sealed class BasicModelConverter
         target.Height = source.Height;
         target.DropsFromMonsters = source.DropsFromMonsters;
         target.IsAmmunition = source.IsAmmunition;
+        target.IsTwoHanded = source.IsTwoHanded;
         target.IsBoundToCharacter = source.IsBoundToCharacter;
         target.IsQuestItem = source.IsQuestItem;
         target.StorageLimitPerCharacter = source.StorageLimitPerCharacter;
@@ -2502,6 +2518,8 @@ internal sealed class BasicModelConverter
         target.Number = source.Number;
         target.SingleJewel = (MUnique.OpenMU.DataModel.Configuration.Items.ItemDefinition)this.ConvertObject(source.SingleJewel)!;
         target.MixedJewel = (MUnique.OpenMU.DataModel.Configuration.Items.ItemDefinition)this.ConvertObject(source.MixedJewel)!;
+        target.CombineFeePerTenJewels = source.CombineFeePerTenJewels;
+        target.DismantleFee = source.DismantleFee;
         return target;
     }
 
@@ -2899,6 +2917,14 @@ internal sealed class BasicModelConverter
         target.ObjectKind = source.ObjectKind;
         target.IntelligenceTypeName = source.IntelligenceTypeName;
         target.AttackSkill = (MUnique.OpenMU.DataModel.Configuration.Skill)this.ConvertObject(source.AttackSkill)!;
+        if (source.Skills is { } skillsItems)
+        {
+            foreach (var item in skillsItems)
+            {
+                target.Skills.Add((MUnique.OpenMU.DataModel.Configuration.MonsterSkill)this.ConvertObject(item)!);
+            }
+        }
+
         target.MerchantStore = (MUnique.OpenMU.DataModel.Entities.ItemStorage)this.ConvertObject(source.MerchantStore)!;
         if (source.ItemCraftings is { } itemCraftingsItems)
         {
@@ -2940,6 +2966,28 @@ internal sealed class BasicModelConverter
             }
         }
 
+        return target;
+    }
+
+    private BasicModel.MonsterSkill Convert(MonsterSkill source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.MonsterSkill)converted;
+        }
+
+        var target = new BasicModel.MonsterSkill();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.Number = source.Number;
+        target.ChancePercent = source.ChancePercent;
+        target.Radius = source.Radius;
+        target.IsAroundMonster = source.IsAroundMonster;
+        target.MagicEffect = (MUnique.OpenMU.DataModel.Configuration.MagicEffectDefinition)this.ConvertObject(source.MagicEffect)!;
+        target.MagicEffectChancePercent = source.MagicEffectChancePercent;
+        target.MagicEffectDuration = source.MagicEffectDuration;
+        target.PushDistance = source.PushDistance;
+        target.PushChancePercent = source.PushChancePercent;
         return target;
     }
 
@@ -3305,6 +3353,7 @@ internal sealed class BasicModelConverter
         target.ElementalModifierTarget = (MUnique.OpenMU.AttributeSystem.AttributeDefinition)this.ConvertObject(source.ElementalModifierTarget)!;
         target.SkipElementalModifier = source.SkipElementalModifier;
         target.MagicEffectDef = (MUnique.OpenMU.DataModel.Configuration.MagicEffectDefinition)this.ConvertObject(source.MagicEffectDef)!;
+        target.SummonedMonster = (MUnique.OpenMU.DataModel.Configuration.MonsterDefinition)this.ConvertObject(source.SummonedMonster)!;
         if (source.QualifiedCharacters is { } qualifiedCharactersItems)
         {
             foreach (var item in qualifiedCharactersItems)
@@ -3318,6 +3367,7 @@ internal sealed class BasicModelConverter
         target.ExplosionSettings = (MUnique.OpenMU.DataModel.Configuration.SkillExplosionSettings)this.ConvertObject(source.ExplosionSettings)!;
         target.RageSettings = (MUnique.OpenMU.DataModel.Configuration.RageSkillSettings)this.ConvertObject(source.RageSettings)!;
         target.NumberOfHitsPerAttack = source.NumberOfHitsPerAttack;
+        target.IsCastableOnMount = source.IsCastableOnMount;
         target.IsActive = source.IsActive;
         target.IntroducedIn = source.IntroducedIn;
         return target;

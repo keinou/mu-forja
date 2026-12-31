@@ -681,6 +681,12 @@ public class Stats
     };
 
     /// <summary>
+    /// Gets the number of equipped one-handed swords.
+    /// </summary>
+    /// <remarks>This is different from <see cref="IsOneHandedSwordEquipped"/>, which is limited to 1.</remarks>
+    public static AttributeDefinition OneHandedSwordCount { get; } = new(new Guid("0D93D126-0565-4E1E-9664-8EDE12CD4658"), "One Handed Sword Count", "The number of equipped one-handed swords.");
+
+    /// <summary>
     /// Gets the one handed sword MST bonus base damage.
     /// </summary>
     public static AttributeDefinition OneHandedSwordBonusDamage { get; } = new(new Guid("60FA78A3-4E8C-4304-9077-5D3312EB1BE8"), "One Handed Sword Bonus Damage (MST)", string.Empty);
@@ -727,9 +733,21 @@ public class Stats
     public static AttributeDefinition SpearBonusDamage { get; } = new(new Guid("207DA941-CDDC-4231-A82C-B76A2441B77A"), "Spear Bonus Damage (MST)", string.Empty);
 
     /// <summary>
+    /// Gets the damage bonus of the equipped weapon types which can be wielded in both hands (one-handed swords, maces and gloves).
+    /// It's halved with a double wield, and then added to <see cref="MasterSkillPhysBonusDmg"/>.
+    /// </summary>
+    public static AttributeDefinition WeaponTypeBonusDamage { get; } = new(new Guid("CEC9D09E-0AD7-4ED7-93FA-54FD2665D0D6"), "Weapon Type Bonus Damage", "The damage bonus of the equipped weapon types which can be wielded in both hands. It is halved with a double wield, so that the bonuses of both weapons are averaged.");
+
+    /// <summary>
+    /// Gets the flat physical damage bonus which is added after the defense was subtracted, and before buffs and skills change the damage.
+    /// </summary>
+    /// <remarks>So far includes the strengtheners of bows, crossbows and two-handed swords.</remarks>
+    public static AttributeDefinition PhysicalDamageBonusBeforeBuffs { get; } = new(new Guid("3A85308D-F409-42E4-B6C3-27B064131D05"), "Physical Damage Bonus Before Buffs", "A flat physical damage bonus which is added after the defense was subtracted, and before buffs and skills change the damage.");
+
+    /// <summary>
     /// Gets the generic physical MST bonus damage attribute, which serves as a bucket for late stage bonus physical damage.
     /// </summary>
-    /// <remarks>So far includes the Weapon Mastery (DK, Elf, MG, DL, RF) passive skills, and the end product of Command Attack Increase (DL).</remarks>
+    /// <remarks>So far includes the Weapon Mastery (DK, Elf, MG, DL, RF) passive skills, the bonuses of the equipped weapon type, and the end product of Command Attack Increase (DL).</remarks>
     public static AttributeDefinition MasterSkillPhysBonusDmg { get; } = new(new Guid("48BD920B-9C6F-4884-A307-AD3AB58B7927"), "Master Skill Physical Bonus Damage (MST)", "A generic master tree physical damage bonus attribute, which serves as a bucket for late stage bonus physical damage.");
 
     /// <summary>
@@ -1585,9 +1603,21 @@ public class Stats
     public static AttributeDefinition IsUniriaEquipped { get; } = new(new Guid("68338496-A8C6-4884-B595-64390861E7E6"), "Is Uniria Equipped", string.Empty);
 
     /// <summary>
+    /// Gets the 'attack damage increase without skill' attribute definition, which multiplies the damage of attacks without a skill.
+    /// </summary>
+    /// <remarks>It's not applied, if it's 0.</remarks>
+    public static AttributeDefinition AttackDamageIncreaseWithoutSkill { get; } = new(new Guid("E945F84B-FAC2-40DB-9A60-72295112CDBD"), "Attack Damage Increase Without Skill", "The multiplier of the damage of attacks without a skill, e.g. of a mount. It is not applied, if it is 0.");
+
+    /// <summary>
     /// Gets the is dinorant equipped attribute definition.
     /// </summary>
     public static AttributeDefinition IsDinorantEquipped { get; } = new(new Guid("C52B5CA4-34BA-4E31-963B-E37089671C37"), "Is Dinorant Equipped", string.Empty);
+
+    /// <summary>
+    /// Gets the is mount equipped attribute definition.
+    /// </summary>
+    /// <remarks>Uniria, dinorant, horse and fenrir are mounts.</remarks>
+    public static AttributeDefinition IsMountEquipped { get; } = new(new Guid("9D7F2A5C-8E41-4B63-A2F9-1C5E8D6B3A74"), "Is Mount Equipped", string.Empty);
 
     /// <summary>
     /// Gets the is imp equipped attribute definition.
@@ -1650,6 +1680,32 @@ public class Stats
     /// This value is > 0, when the character is either a game master which used the hide-command, or when a player is spectating a duel.
     /// </summary>
     public static AttributeDefinition IsInvisible { get; } = new(new Guid("8B0721BC-7AC6-4677-B488-ED4319AE9A56"), "Is invisible", "This value is > 0, when the character is either a game master which used the hide-command, or when a player is spectating a duel.");
+
+    /// <summary>
+    /// Gets the <see cref="IsSiegeOccupant"/> attribute which defines if the player is on the castle siege map while the battle is running.
+    /// It's a requirement of the skills which can only be used there.
+    /// </summary>
+    public static AttributeDefinition IsSiegeOccupant { get; } = new(new Guid("4D8B0503-36FB-48BF-A060-A6905538996A"), "Is siege occupant", "This value is > 0, while the player is on the castle siege map and the battle is running.");
+
+    /// <summary>
+    /// Gets the <see cref="IsSiegeParticipant"/> attribute which defines if the player is on the castle siege map and belongs to a side of the siege.
+    /// </summary>
+    public static AttributeDefinition IsSiegeParticipant { get; } = new(new Guid("6FF34D12-C637-47B0-88AB-78F1C0543E04"), "Is siege participant", "This value is > 0, while the player is on the castle siege map and belongs to a side of the siege.");
+
+    /// <summary>
+    /// Gets the <see cref="IsGuildMaster"/> attribute which defines if the player is the master of a guild.
+    /// </summary>
+    public static AttributeDefinition IsGuildMaster { get; } = new(new Guid("89F1365A-CD13-4CAE-9699-B0C8C1B0FDC6"), "Is guild master", "This value is > 0, while the player is the master of a guild.");
+
+    /// <summary>
+    /// Gets the <see cref="IsGuildCommander"/> attribute which defines if the player is the master or the assistant master of a guild.
+    /// </summary>
+    public static AttributeDefinition IsGuildCommander { get; } = new(new Guid("292C3D24-A31A-4EA2-AEFE-350B4070E246"), "Is guild commander", "This value is > 0, while the player is the master or the assistant master of a guild.");
+
+    /// <summary>
+    /// Gets the <see cref="IsGuildBattleMaster"/> attribute which defines if the player is a battle master of a guild.
+    /// </summary>
+    public static AttributeDefinition IsGuildBattleMaster { get; } = new(new Guid("570B5D1F-E0C3-4AE7-9D67-3D04E70C0BE6"), "Is guild battle master", "This value is > 0, while the player is a battle master of a guild.");
 
     /// <summary>
     /// Gets the <see cref="NearbyPartyMemberCount"/> attribute which defines how many party members are nearby.

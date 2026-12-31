@@ -5,7 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 
 using System.Runtime.InteropServices;
-using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.World;
@@ -19,17 +18,6 @@ using MUnique.OpenMU.PlugIns;
 [Guid("eb2949fb-5ed2-407e-a4e8-e3015ed5692b")]
 public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
 {
-    private static readonly Dictionary<short, short> SummonSkillToMonsterMapping = new()
-    {
-        { 30, 26 }, // Goblin
-        { 31, 32 }, // Stone Golem
-        { 32, 21 }, // Assassin
-        { 33, 20 }, // Elite Yeti
-        { 34, 10 }, // Dark Knight
-        { 35, 150 }, // Bali
-        { 36, 151 }, // Soldier
-    };
-
     /// <inheritdoc/>
     public override short Key => 0;
 
@@ -114,7 +102,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
 
         if (skill.MovesToTarget)
         {
-            await player.MoveAsync(target.Position).ConfigureAwait(false);
+            await player.MoveBySkillAsync(target, skill).ConfigureAwait(false);
         }
 
         if (skill.MovesTarget)
@@ -125,10 +113,13 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
         (bool Success, Skill Skill, IAttackable Target) appliedSkill = (false, skill, target);
         if (skill.SkillType == SkillType.SummonMonster)
         {
-            if (SummonSkillToMonsterMapping.TryGetValue(skill.Number, out var monsterNumber)
-                && player.GameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber) is { } monsterDefinition)
+            if (skill.SummonedMonster is { } monsterDefinition)
             {
                 await player.CreateSummonedMonsterAsync(monsterDefinition).ConfigureAwait(false);
+            }
+            else
+            {
+                player.Logger.LogWarning("The skill {SkillName} ({SkillNumber}) has no summoned monster configured.", skill.Name, skill.Number);
             }
         }
         else
