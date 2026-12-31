@@ -1,4 +1,4 @@
-﻿// <copyright file="MonsterAttributeHolder.cs" company="MUnique">
+// <copyright file="MonsterAttributeHolder.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -24,7 +24,7 @@ public class MonsterAttributeHolder : IAttributeSystem
             { Stats.MovementSpeedFactor, m => 1.0f },
             // Monsters must not bypass SD: in Season 6 the shield absorbs its share of PvM hits too.
             // With 1.0 every monster hit landed entirely on HP, so players died far too easily.
-            { Stats.ShieldBypassChance, m => 0.0f },
+            { Stats.ShieldBypassChance, m => 1.0f },
             { Stats.DefenseDecrement, m => 1.0f - m.Attributes.GetValueOfAttribute(Stats.InnovationDefDecrement) },
         };
 
