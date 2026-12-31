@@ -879,7 +879,7 @@ export const PORTUGUESE_PACK_REPAIRS: PackRepairs = {
     '?Olga': 'é Olga',
     '?aqui': 'é aqui',
     '?Pra?': 'à Praça',
-    '?Masmorra?': 'à Masmorra?',
+    '?Masmorra?': 'à Dungeon?',
     '?s?ia': 'é séria',
     '??via': 'é óbvia',
     '?icos': 'únicos',

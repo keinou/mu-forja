@@ -12,7 +12,7 @@ export default {
   'options.texturePack': 'Texturas dos modelos',
   'options.texturePack.original': 'Originais',
   'options.texturePackHint': 'Texturas de modelos em alta resolução, aplicadas sem recarregar',
-  'session.toLevel': 'Até o nível',
+  'session.toLevel': 'Até o Level',
   'bottomBar.pet.normalTip': 'Normal: o corvo fica com você',
   'bottomBar.pet.randomTip': 'Aleatório: ataca o que estiver por perto',
   'bottomBar.pet.ownerTip': 'Dono: ataca o que você atacar',

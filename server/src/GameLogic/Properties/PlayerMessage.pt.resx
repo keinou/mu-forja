@@ -169,10 +169,10 @@
     <value>O MU Helper já está em execução.</value>
   </data>
   <data name="MuHelperMinimumLevel" xml:space="preserve">
-    <value>O MU Helper pode ser usado a partir do nível {0}.</value>
+    <value>O MU Helper pode ser usado a partir do Level {0}.</value>
   </data>
   <data name="MuHelperMaximumLevel" xml:space="preserve">
-    <value>O MU Helper não pode ser usado depois do nível {0}.</value>
+    <value>O MU Helper não pode ser usado depois do Level {0}.</value>
   </data>
   <data name="MuHelperRequiresMoney" xml:space="preserve">
     <value>O MU Helper requer {0} zen.</value>
@@ -199,7 +199,7 @@
     <value>Você não pode iniciar um duelo com um Player Killer.</value>
   </data>
   <data name="NoDuelDuringGuildWar" xml:space="preserve">
-    <value>Você não pode iniciar um duelo durante uma guerra de guilds.</value>
+    <value>Você não pode iniciar um duelo durante uma guerra de Guilds.</value>
   </data>
   <data name="NoDuelDuringSelfDefense" xml:space="preserve">
     <value>Você não pode iniciar um duelo com a legítima defesa ativa.</value>
@@ -208,7 +208,7 @@
     <value>Você não pode iniciar um duelo com uma janela de NPC aberta.</value>
   </data>
   <data name="DuelFailedByTooLowLevel" xml:space="preserve">
-    <value>Você não pode iniciar o duelo porque o nível de um dos jogadores é muito baixo.</value>
+    <value>Você não pode iniciar o duelo porque o Level de um dos jogadores é muito baixo.</value>
   </data>
   <data name="DuelFailedByNotEnoughMoney" xml:space="preserve">
     <value>Você não pode iniciar o duelo porque um dos jogadores não tem zen suficiente.</value>
@@ -289,7 +289,7 @@
     <value>[{0}] {1} foi desconectado.</value>
   </data>
   <data name="LevelInformation" xml:space="preserve">
-    <value>Nível de '{0}': {1}.</value>
+    <value>Level de '{0}': {1}.</value>
   </data>
   <data name="LevelUpPointsInfo" xml:space="preserve">
     <value>Pontos de level up de '{0}': {1}.</value>
@@ -328,7 +328,7 @@
     <value>{0} {1} não existe.</value>
   </data>
   <data name="ItemLevelExceeded" xml:space="preserve">
-    <value>O nível não pode ser maior que {0}.</value>
+    <value>O Level não pode ser maior que {0}.</value>
   </data>
   <data name="MonsterNotFoundById" xml:space="preserve">
     <value>Monstro com id {0} não encontrado.</value>
@@ -346,7 +346,7 @@
     <value>Nenhum NPC de baú encontrado</value>
   </data>
   <data name="PlayerKillLevelRangeError" xml:space="preserve">
-    <value>O nível de PK deve estar entre {0} e {1}.</value>
+    <value>O Level de PK deve estar entre {0} e {1}.</value>
   </data>
   <data name="PlayerKillCountMustBePositive" xml:space="preserve">
     <value>A contagem de PK deve ser maior que zero.</value>
@@ -367,10 +367,10 @@
     <value>NPC com id {0} removido.</value>
   </data>
   <data name="InvalidCharacterLevel" xml:space="preserve">
-    <value>Nível inválido: deve estar entre 1 e {0}.</value>
+    <value>Level inválido: deve estar entre 1 e {0}.</value>
   </data>
   <data name="SetLevelResult" xml:space="preserve">
-    <value>Nível definido para {0}.</value>
+    <value>Level definido para {0}.</value>
   </data>
   <data name="InvalidLevelUpPoints" xml:space="preserve">
     <value>Pontos de level up inválidos: devem ser maiores ou iguais a 0.</value>
@@ -418,7 +418,7 @@
     <value>[{0}] A conta de {1} foi desbanida.</value>
   </data>
   <data name="KanturuMayaRises" xml:space="preserve">
-    <value>Maya se ergue das profundezas da Refinery Tower!</value>
+    <value>Maya se ergue das profundezas da Kanturu Refinery!</value>
   </data>
   <data name="KanturuPhase1Start" xml:space="preserve">
     <value>Fase 1: derrote os monstros para liberar o poder de Maya!</value>
@@ -454,25 +454,25 @@
     <value>O NIGHTMARE apareceu! Derrote-o para conquistar a vitória!</value>
   </data>
   <data name="KanturuNightmareTeleport2" xml:space="preserve">
-    <value>O Nightmare se teletransportou! Não o deixe escapar!</value>
+    <value>O Nightmare se teleportou! Não o deixe escapar!</value>
   </data>
   <data name="KanturuNightmareTeleport3" xml:space="preserve">
-    <value>O Nightmare se teletransportou de novo! Continue atacando!</value>
+    <value>O Nightmare se teleportou de novo! Continue atacando!</value>
   </data>
   <data name="KanturuNightmareTeleport4" xml:space="preserve">
     <value>O Nightmare está no último fôlego! Acabe com ele!</value>
   </data>
   <data name="KanturuVictory" xml:space="preserve">
-    <value>O Nightmare foi derrotado! A Kanturu Refinery Tower é sua!</value>
+    <value>O Nightmare foi derrotado! A Kanturu Refinery é sua!</value>
   </data>
   <data name="KanturuRequiredItemDestroyed" xml:space="preserve">
-    <value>Seu {0} foi destruído! Você está sendo expulso da Kanturu Refinery Tower.</value>
+    <value>Seu {0} foi destruído! Você está sendo expulso da Kanturu Refinery.</value>
   </data>
   <data name="KanturuBarrierOpening" xml:space="preserve">
     <value>A barreira se abre — a torre espera por você!</value>
   </data>
   <data name="KanturuTowerConquered" xml:space="preserve">
-    <value>A Kanturu Refinery Tower foi conquistada! A torre agora está aberta.</value>
+    <value>A Kanturu Refinery foi conquistada! A torre agora está aberta.</value>
   </data>
   <data name="KanturuTowerClosingWarning" xml:space="preserve">
     <value>A Kanturu Tower fecha em 5 minutos!</value>
@@ -514,22 +514,22 @@
     <value>Não há tempo de espera para pular. O evento já está em andamento.</value>
   </data>
   <data name="TestRunNotPossibleNow" xml:space="preserve">
-    <value>Você não pode entrar em um teste agora. Saia primeiro do seu evento atual ou da guerra de guildas.</value>
+    <value>Você não pode entrar em um teste agora. Saia primeiro do seu evento atual ou da guerra de Guilds.</value>
   </data>
   <data name="TestRunLevelNotFoundFormat" xml:space="preserve">
-    <value>{0} não tem um nível {1} disponível.</value>
+    <value>{0} não tem um Level {1} disponível.</value>
   </data>
   <data name="TestRunNoMatchingLevelFormat" xml:space="preserve">
-    <value>Nenhum nível de {0} corresponde ao nível do seu personagem {1}. Adicione o nível do evento ao comando, por exemplo /testevent ds 2 1.</value>
+    <value>Nenhum Level de {0} corresponde ao Level do seu personagem {1}. Adicione o Level do evento ao comando, por exemplo /testevent ds 2 1.</value>
   </data>
   <data name="TestRunStillRunningFormat" xml:space="preserve">
     <value>Seu teste anterior de {0} ainda não terminou. Tente novamente quando acabar.</value>
   </data>
   <data name="TestRunEnteredFormat" xml:space="preserve">
-    <value>Teste de {0}: faixa de nível {1}-{2}. Começa em {3} min.</value>
+    <value>Teste de {0}: faixa de Level {1}-{2}. Começa em {3} min.</value>
   </data>
   <data name="TestRunEnteredMasterClassFormat" xml:space="preserve">
-    <value>Teste de {0}: faixa de nível {1}-{2}, somente classe mestre. Começa em {3} min.</value>
+    <value>Teste de {0}: faixa de Level {1}-{2}, somente classe mestre. Começa em {3} min.</value>
   </data>
   <data name="TestRunUnknownEventFormat" xml:space="preserve">
     <value>Evento desconhecido '{0}'. Use um destes: {1}.</value>
@@ -559,7 +559,7 @@
     <value>Já existe um personagem com esse nome.</value>
   </data>
   <data name="CantDeleteGuildMember" xml:space="preserve">
-    <value>Não é possível excluir um membro de guild. Remova o personagem da guild primeiro.</value>
+    <value>Não é possível excluir um membro de Guild. Remova o personagem da Guild primeiro.</value>
   </data>
   <data name="NotEnoughLevelUpPointsAvailable" xml:space="preserve">
     <value>Pontos de level up insuficientes.</value>
@@ -652,16 +652,16 @@
     <value>O MU Helper não consegue lidar com o status: {0}</value>
   </data>
   <data name="PartyNotPossibleDuringEvent" xml:space="preserve">
-    <value>Não é possível formar party durante este evento.</value>
+    <value>Não é possível formar grupo durante este evento.</value>
   </data>
   <data name="PlayerIsAlreadyInParty" xml:space="preserve">
-    <value>{0} já está em uma party.</value>
+    <value>{0} já está em um grupo.</value>
   </data>
   <data name="YouAreNotPartyMaster" xml:space="preserve">
-    <value>Você não é o líder da party.</value>
+    <value>Você não é o líder do grupo.</value>
   </data>
   <data name="RequestedPlayerForParty" xml:space="preserve">
-    <value>Convite de party enviado para {0}.</value>
+    <value>Convite de grupo enviado para {0}.</value>
   </data>
   <data name="SellerInventoryFull" xml:space="preserve">
     <value>O inventário do vendedor está cheio.</value>
@@ -679,7 +679,7 @@
     <value>Falta um requisito para entrar no mapa: {0}</value>
   </data>
   <data name="MissingWarpRequirement" xml:space="preserve">
-    <value>Falta um requisito para este warp: {0}</value>
+    <value>Falta um requisito para este teleporte: {0}</value>
   </data>
   <data name="UnexpectedErrorDuringClosingTrade" xml:space="preserve">
     <value>Ocorreu um erro inesperado ao concluir a troca.</value>
@@ -688,7 +688,7 @@
     <value>Desmarque primeiro o botão de aceitar a troca</value>
   </data>
   <data name="LevelTooLowToEnterMap" xml:space="preserve">
-    <value>Seu nível é baixo demais para entrar neste mapa.</value>
+    <value>Seu Level é baixo demais para entrar neste mapa.</value>
   </data>
   <data name="HappyHourEventHasBeenStarted" xml:space="preserve">
     <value>O evento Happy Hour começou!</value>
@@ -712,13 +712,13 @@
     <value>O reset não está configurado.</value>
   </data>
   <data name="NextResetInfoCompactWithItem" xml:space="preserve">
-    <value>Reset #{0}: requer nível {1}, zen {2}, {3} x {4}; concede {5} pontos, {6} no total</value>
+    <value>Reset #{0}: requer Level {1}, zen {2}, {3} x {4}; concede {5} pontos, {6} no total</value>
   </data>
   <data name="NextResetInfoCompactNoItem" xml:space="preserve">
-    <value>Reset #{0}: requer nível {1}, zen {2}; concede {3} pontos, {4} no total</value>
+    <value>Reset #{0}: requer Level {1}, zen {2}; concede {3} pontos, {4} no total</value>
   </data>
   <data name="RequiredLevelForReset" xml:space="preserve">
-    <value>O nível necessário para o reset é {0}.</value>
+    <value>O Level necessário para o reset é {0}.</value>
   </data>
   <data name="MaximumResetsReached" xml:space="preserve">
     <value>Máximo de {0} resets atingido.</value>
@@ -745,10 +745,10 @@
     <value>Parceiro de troca não encontrado.</value>
   </data>
   <data name="UnknownWarpIndex" xml:space="preserve">
-    <value>Índice de warp desconhecido {0}</value>
+    <value>Índice de teleporte desconhecido {0}</value>
   </data>
   <data name="LevelUpCongrats" xml:space="preserve">
-    <value>Parabéns, agora você está no nível {0}.</value>
+    <value>Parabéns, agora você está no Level {0}.</value>
   </data>
   <data name="MasterLevelUpCongrats" xml:space="preserve">
     <value>Parabéns, agora você está no Master Level {0}.</value>
@@ -817,7 +817,7 @@
     <value>O reset de atributos não está configurado.</value>
   </data>
   <data name="RequiredLevelForStatReset" xml:space="preserve">
-    <value>O nível necessário para o reset de atributos é {0}.</value>
+    <value>O Level necessário para o reset de atributos é {0}.</value>
   </data>
   <data name="NotEnoughMoneyForStatReset" xml:space="preserve">
     <value>Você não tem zen suficiente para o reset de atributos, requer {0} zen.</value>
@@ -895,10 +895,10 @@
     <value>{0} minuto(s)</value>
   </data>
   <data name="ImperialGuardianLevelTooLow" xml:space="preserve">
-    <value>Você precisa de pelo menos nível {0} para entrar na Fortress of Imperial Guardian.</value>
+    <value>Você precisa de pelo menos Level {0} para entrar na Fortress of Imperial Guardian.</value>
   </data>
   <data name="GensBattleZoneMembersOnly" xml:space="preserve">
-    <value>Apenas membros de uma gens podem entrar na zona de batalha.</value>
+    <value>Apenas membros de uma Gens podem entrar na zona de batalha.</value>
   </data>
   <data name="GensContributionGainedFormat" xml:space="preserve">
     <value>Você ganhou {0} pontos de contribuição.</value>
@@ -913,16 +913,16 @@
     <value>Você matou {0} vezes demais recentemente, então não recebe pontos de contribuição por isso.</value>
   </data>
   <data name="GensNoPartyWithOtherGens" xml:space="preserve">
-    <value>Você não pode formar party com um membro da gens rival.</value>
+    <value>Você não pode formar grupo com um membro da Gens rival.</value>
   </data>
   <data name="GensNoPartyInBattleZone" xml:space="preserve">
-    <value>Você não pode formar party dentro de uma zona de batalha.</value>
+    <value>Você não pode formar grupo dentro de uma zona de batalha.</value>
   </data>
   <data name="GensPartyLeftInBattleZone" xml:space="preserve">
-    <value>Parties não funcionam dentro de uma zona de batalha, então você saiu da sua party.</value>
+    <value>Não é possível usar grupo dentro de uma zona de batalha, então você saiu do seu grupo.</value>
   </data>
   <data name="GensRequiredToCreateGuild" xml:space="preserve">
-    <value>Você precisa ser membro de uma gens para criar uma guild.</value>
+    <value>Você precisa ser membro de uma Gens para criar uma Guild.</value>
   </data>
   <data name="EquipmentHasChangedMessage" xml:space="preserve">
     <value>O equipamento foi alterado.</value>
@@ -1037,7 +1037,7 @@ Extensões de inventário: {18}</value>
     <value>Você precisa estar sobre o altar ({0}) do lobo sagrado para firmar o contrato.</value>
   </data>
   <data name="CrywolfContractRequirement" xml:space="preserve">
-    <value>Firmar contrato com um altar requer uma Muse de nível {0} ou superior.</value>
+    <value>Firmar contrato com um altar requer uma Muse de Level {0} ou superior.</value>
   </data>
   <data name="CrywolfBarrierCreated" xml:space="preserve">
     <value>A barreira da estátua do lobo sagrado foi criada.</value>
@@ -1127,7 +1127,7 @@ Extensões de inventário: {18}</value>
     <value>Não há item na posição {0} da sua loja.</value>
   </data>
   <data name="PlayerShopPriceLevelTooLow" xml:space="preserve">
-    <value>O nível do seu personagem é baixo demais para vender itens em uma loja pessoal.</value>
+    <value>O Level do seu personagem é baixo demais para vender itens em uma loja pessoal.</value>
   </data>
   <data name="PlayerShopIsEmpty" xml:space="preserve">
     <value>Sua loja está vazia.</value>
@@ -1139,7 +1139,7 @@ Extensões de inventário: {18}</value>
     <value>#{0} {1} - sem preço</value>
   </data>
   <data name="ItemBoxRequiresLevel" xml:space="preserve">
-    <value>Você precisa estar no nível {0} para abrir esta caixa.</value>
+    <value>Você precisa estar no Level {0} para abrir esta caixa.</value>
   </data>
   <data name="DiscordLinkCode" xml:space="preserve">
     <value>Seu código para vincular o Discord é {0}. No Discord, escolha o comando /link do bot na lista e informe o código em até {1} minutos.</value>
@@ -1157,7 +1157,7 @@ Extensões de inventário: {18}</value>
     <value>[Mundo] {0}: {1}</value>
   </data>
   <data name="GuildChatMirrored" xml:space="preserve">
-    <value>O chat da sua guild é espelhado no Discord. Membros que vincularam o usuário do Discord podem ler e escrever lá.</value>
+    <value>O chat da sua Guild é espelhado no Discord. Membros que vincularam o usuário do Discord podem ler e escrever lá.</value>
   </data>
   <data name="AllianceChatMirrored" xml:space="preserve">
     <value>O chat da sua aliança é espelhado no Discord. Membros que vincularam o usuário do Discord podem ler e escrever lá.</value>
@@ -1184,10 +1184,10 @@ Extensões de inventário: {18}</value>
     <value>Uma nova relíquia sagrada apareceu!</value>
   </data>
   <data name="MiniGameCharacterLevelTooHighFormat" xml:space="preserve">
-    <value>Seu nível é alto demais. Você precisa estar no máximo no nível {0} para entrar neste evento.</value>
+    <value>Seu Level é alto demais. Você precisa estar no máximo no Level {0} para entrar neste evento.</value>
   </data>
   <data name="MiniGameCharacterLevelTooLowFormat" xml:space="preserve">
-    <value>Seu nível é baixo demais. Você precisa estar pelo menos no nível {0} para entrar neste evento.</value>
+    <value>Seu Level é baixo demais. Você precisa estar pelo menos no Level {0} para entrar neste evento.</value>
   </data>
   <data name="MiniGameEnterFailed" xml:space="preserve">
     <value>Você não pode entrar neste evento.</value>
@@ -1199,7 +1199,7 @@ Extensões de inventário: {18}</value>
     <value>Este evento não está configurado neste servidor e não pode ser iniciado.</value>
   </data>
   <data name="MiniGameNotDuringGuildWar" xml:space="preserve">
-    <value>Você não pode entrar neste evento durante uma guerra de guilds.</value>
+    <value>Você não pode entrar neste evento durante uma guerra de Guilds.</value>
   </data>
   <data name="MiniGameNotOpenFormat" xml:space="preserve">
     <value>{0} não está aberto no momento.</value>
@@ -1211,7 +1211,7 @@ Extensões de inventário: {18}</value>
     <value>Você precisa de um ingresso para entrar neste evento.</value>
   </data>
   <data name="WarpOnlyForGameMasters" xml:space="preserve">
-    <value>Este warp está disponível apenas para game masters.</value>
+    <value>Este teleporte está disponível apenas para game masters.</value>
   </data>
   <data name="ItemCantBeUsedOnThisMap" xml:space="preserve">
     <value>Este item não pode ser usado neste mapa.</value>
@@ -1307,7 +1307,7 @@ Extensões de inventário: {18}</value>
     <value>Você não pode se teleportar para o mapa do cerco durante a batalha.</value>
   </data>
   <data name="LordsMixOnlyForCastleOwner" xml:space="preserve">
-    <value>Somente o mestre da guilda dona do castelo pode usar o Lord's Mix.</value>
+    <value>Somente o mestre da Guild dona do castelo pode usar o Lord's Mix.</value>
   </data>
   <data name="LordsMixLimitReached" xml:space="preserve">
     <value>O limite do Lord's Mix foi atingido; ele pode ser usado novamente no próximo período.</value>
@@ -1328,13 +1328,13 @@ Extensões de inventário: {18}</value>
     <value>{0} ganhou um item raro de Moss, o Apostador!</value>
   </data>
   <data name="NotEnoughMoneyToWarp" xml:space="preserve">
-    <value>Você precisa de {0} zen para usar este warp.</value>
+    <value>Você precisa de {0} zen para usar este teleporte.</value>
   </data>
   <data name="LevelTooLowToWarp" xml:space="preserve">
-    <value>Você precisa ser nível {0} para usar este warp.</value>
+    <value>Você precisa ser Level {0} para usar este teleporte.</value>
   </data>
   <data name="WarpTargetNotInitialized" xml:space="preserve">
-    <value>O destino do warp não está inicializado.</value>
+    <value>O destino do teleporte não está inicializado.</value>
   </data>
   <data name="ItemRegistrationItemMissing" xml:space="preserve">
     <value>Você não tem o item necessário no seu inventário.</value>
@@ -1355,25 +1355,25 @@ Extensões de inventário: {18}</value>
     <value>O registro com este NPC ainda não está disponível.</value>
   </data>
   <data name="NpcHasNoQuests" xml:space="preserve">
-    <value>Não tenho quests para você.</value>
+    <value>Não tenho missões para você.</value>
   </data>
   <data name="NpcQuestLevelTooLow" xml:space="preserve">
     <value>Não tenho nada para você. Volte quando estiver mais forte.</value>
   </data>
   <data name="NpcQuestsAllSolved" xml:space="preserve">
-    <value>Não tenho nada para você. Você já concluiu todas as minhas quests.</value>
+    <value>Não tenho nada para você. Você já concluiu todas as minhas missões.</value>
   </data>
   <data name="GuildMasterLevelTooLow" xml:space="preserve">
-    <value>Seu nível deve ser pelo menos {0}</value>
+    <value>Seu Level deve ser pelo menos {0}</value>
   </data>
   <data name="AlreadyInGuild" xml:space="preserve">
-    <value>Você já pertence a uma guild</value>
+    <value>Você já pertence a uma Guild</value>
   </data>
   <data name="CastleSiegeStartsInMinutes" xml:space="preserve">
     <value>Castle Siege começa em {0} minuto(s).</value>
   </data>
   <data name="CastleSiegeGuildRegistrationOpen" xml:space="preserve">
-    <value>O registro de guilds para o Castle Siege está aberto.</value>
+    <value>O registro de Guilds para o Castle Siege está aberto.</value>
   </data>
   <data name="CastleSiegeMarkRegistrationOpen" xml:space="preserve">
     <value>O registro de marcas para o Castle Siege está aberto.</value>

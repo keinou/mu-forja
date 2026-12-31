@@ -216,7 +216,7 @@
 				<div class="sell-split">
 					<div class="sell-bag-col">
 						<div class="sell-col-head">
-							<span class="gold">Mochila do Personagem</span>
+							<span class="gold">Inventário do Personagem</span>
 							<span class="spacer"></span>
 							<span class="dim">{{bag_count_label}}</span>
 						</div>
@@ -267,7 +267,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="hint">Selecione o item na mochila, ajuste moeda e preço e clique em Anunciar no Mercado (sem precisar digitar /sell).</div>
+				<div class="hint">Selecione o item no inventário, ajuste moeda e preço e clique em Anunciar no Mercado (sem precisar digitar /sell).</div>
 			</div>
 		</div>
 

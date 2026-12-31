@@ -786,7 +786,7 @@
             "id": "Digunakan dalam menggabungkan Cape of Lord & Warrior's Cloak",
             "ja": "君主のマント合成時に使用",
             "pl": "Używany do łączenia Peleryny Lorda i Płaszcza Wojownika",
-            "pt": "Usado na combinação da Capa do Senhor e da Capa do Guerreiro",
+            "pt": "Usado na combinação da Cape of Lord e do Manto do Guerreiro",
             "ru": "Используется для объединения накидки лорда и плаща воина.",
             "tl": "Ginagamit sa pagsasama-sama ng Cape of Lord at Warrior's Cloak",
             "uk": "Використовується для поєднання накидки лорда та плаща воїна",
@@ -866,7 +866,7 @@
             "id": "{stat} Meningkatkan 1~3 poin stat",
             "ja": "{stat} ステータス1～3ポイント生成",
             "pl": "{stat} Zwiększa 1-3 punkty statystyk",
-            "pt": "{stat} Aumenta 1~3 pontos de estatísticas",
+            "pt": "{stat} Aumenta 1~3 pontos de atributos",
             "ru": "{stat} Увеличивает 1~3 очка характеристик.",
             "tl": "{stat} Tumataas ng 1~3 stat point",
             "uk": "{stat} Збільшує 1–3 очки статистики",
@@ -883,7 +883,7 @@
             "id": "{stat} Kemungkinan untuk menurunkan stat 1~9 poin",
             "ja": "{stat} 減少ステータス1～9ポイント可能",
             "pl": "{stat} Możliwe zmniejszenie statystyki o 1~9 punktów",
-            "pt": "{stat} Possível diminuir estatísticas de 1 a 9 pontos",
+            "pt": "{stat} Possível diminuir atributos de 1 a 9 pontos",
             "ru": "{stat} Возможно понижение показателя с 1 по 9.",
             "tl": "{stat} Posibleng bawasan ang stat 1~9 point",
             "uk": "{stat} Можливе зниження характеристики на 1~9 балів",
@@ -918,7 +918,7 @@
             "id": "Dapat dilengkapi dengan Pangeran Kegelapan",
             "ja": "ダークロード使用可能",
             "pl": "Może być używany przez: Dark Lord",
-            "pt": "Pode ser equipado por Senhor das Trevas",
+            "pt": "Pode ser equipado por Dark Lord",
             "ru": "Может быть оснащен Темный Лорд.",
             "tl": "Maaaring gamitan ng Dark Lord",
             "uk": "Може бути оснащений Темний Лорд",
@@ -1123,7 +1123,7 @@
             "id": "Digunakan saat memasuki Blood Castle",
             "ja": "ブラッドキャッスルに入る時に使われます。",
             "pl": "Używane podczas wchodzenia do Blood Castle",
-            "pt": "Usado ao entrar no Castelo de Sangue",
+            "pt": "Usado ao entrar no Blood Castle",
             "ru": "Используется при входе в Кровавый Замок.",
             "tl": "Ginagamit kapag pumapasok sa Blood Castle",
             "uk": "Використовується при вході в Кривавий замок",
@@ -1391,7 +1391,7 @@
             "id": "Keberuntungan (tingkat keberhasilan Permata Jiwa +25%)",
             "ja": "幸運 (霊魂の宝石　成功確率 +25%)",
             "pl": "Szczęście (wskaźnik sukcesu Klejnotu Duszy +25%)",
-            "pt": "Sorte (taxa de sucesso da Jóia da Alma +25%)",
+            "pt": "Sorte (taxa de sucesso da Joia da Alma +25%)",
             "ru": "Удача (шанс успеха «Драгоценности души» +25%)",
             "tl": "Suwerte (rate ng tagumpay ng Jewel of Soul +25%)",
             "uk": "Удача (швидкість успіху Jewel of Soul +25%)",
@@ -1441,7 +1441,7 @@
             "id": "Meningkatkan Dmg Sihir +level/20",
             "ja": "魔力増加 +レベル/20",
             "pl": "Zwiększa obrażenia czarodziejstwa +poziom/20",
-            "pt": "Aumenta Dano de Magia +nível/20",
+            "pt": "Aumenta Dano de Magia +Level/20",
             "ru": "Увеличение магического урона +уровень/20",
             "tl": "Taasan ang Wizardry Dmg +level/20",
             "uk": "Збільшити Wizardry Dmg +level/20",
@@ -1555,7 +1555,7 @@
             "id": "Tingkat Kerusakan Luar Biasa +10%",
             "ja": "エクセレントダメージ確率 +10%",
             "pl": "Doskonały współczynnik obrażeń +10%",
-            "pt": "Excelente taxa de dano +10%",
+            "pt": "Taxa de dano Excellent +10%",
             "ru": "Отличный урон +10%",
             "tl": "Napakahusay na Damage rate +10%",
             "uk": "Відмінний рівень шкоди +10%",
@@ -1699,7 +1699,7 @@
             "id": "Dapat dijatuhkan setelah level 40",
             "ja": "レベル40以上なら落とすことが可能",
             "pl": "Można upuścić po poziomie 40",
-            "pt": "Pode ser descartado após o nível 40",
+            "pt": "Pode ser descartado após o Level 40",
             "ru": "Можно выбросить после уровня 40.",
             "tl": "Maaaring i-drop pagkatapos ng level 40",
             "uk": "Можна викинути після рівня 40",
@@ -1715,7 +1715,7 @@
             "id": "Dapat dijatuhkan setelah level 80",
             "ja": "レベル80以上なら落とすことが可能",
             "pl": "Można upuścić po poziomie 80",
-            "pt": "Pode ser descartado após o nível 80",
+            "pt": "Pode ser descartado após o Level 80",
             "ru": "Можно выбросить после уровня 80.",
             "tl": "Maaaring i-drop pagkatapos ng level 80",
             "uk": "Можна викинути після рівня 80",
@@ -2097,7 +2097,7 @@
         "de": "Umhang des Lords",
         "es": "Capa de Señor",
         "pl": "Peleryna Lorda",
-        "pt": "Capa do Lorde"
+        "pt": "Capa do Dark Lord"
       },
       "tags": ["cape", "valuable"],
       "options": ["capeOfLord", "luck", "capeOfLordOption"],
@@ -2610,7 +2610,7 @@
             "id": "PENGENAL. dari Kepala Ilmuwan Kantur. Anda bisa memasuki Menara Kilang.",
             "ja": "カントルの首席研究員たちの入出許可証。精製の塔へ入ることが出来ます。",
             "pl": "Identyfikator głównego naukowca Kantur. Pozwala wejść do Refinery Tower.",
-            "pt": "EU IA. do Cientista Chefe Kantur. Você pode entrar na Torre da Refinaria.",
+            "pt": "Identificação do Cientista-Chefe de Kanturu. Você pode entrar na Kanturu Refinery.",
             "ru": "ИДЕНТИФИКАТОР. главного научного сотрудника Кантура. Вы можете войти в Башню нефтеперерабатывающего завода.",
             "tl": "I.D. ng Kantur Chief Scientist. Maaari kang pumasok sa Refinery Tower.",
             "uk": "І.Д. головного наукового співробітника Кантур. Ви можете увійти до вежі нафтопереробного заводу.",
@@ -3190,7 +3190,7 @@
         "de": "Devil-Square-Ticket",
         "es": "Boleto de la Plaza del Diablo",
         "pl": "Bilet do Devil Square",
-        "pt": "Bilhete da Praça do Diabo"
+        "pt": "Bilhete da Devil Square"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3202,7 +3202,7 @@
             "id": "Memungkinkan masuk ke Lapangan Setan.",
             "ja": "デビルスクエア 入場時、決まった回数だけ使えます。",
             "pl": "Umożliwia wejście do Devil Square.",
-            "pt": "Permite a entrada em Praça do Diabo.",
+            "pt": "Permite a entrada em Devil Square.",
             "ru": "Позволяет войти в Площадь Дьявола.",
             "tl": "Pinapagana ang pagpasok sa Devil Square.",
             "uk": "Дозволяє вхід у Площа диявола.",
@@ -3248,7 +3248,7 @@
         "de": "Blutburg-Ticket",
         "es": "Boleto al Castillo Sangriento",
         "pl": "Bilet do Blood Castle",
-        "pt": "Bilhete do Castelo de Sangue"
+        "pt": "Bilhete do Blood Castle"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3260,7 +3260,7 @@
             "id": "Memungkinkan masuk ke Kastil Darah.",
             "ja": "ブラッドキャッスル 入場時、決まった回数だけ使えます。",
             "pl": "Umożliwia wejście do Blood Castle.",
-            "pt": "Permite a entrada em Castelo de Sangue.",
+            "pt": "Permite a entrada em Blood Castle.",
             "ru": "Позволяет войти в Кровавый Замок.",
             "tl": "Pinapagana ang pagpasok sa Kastilyo ng Dugo.",
             "uk": "Дозволяє вхід у Кривавий замок.",
@@ -3796,7 +3796,7 @@
         "de": "Illusionstempel-Ticket",
         "es": "Boleto al Templo de Ilusión",
         "pl": "Bilet do Illusion Temple",
-        "pt": "Bilhete do Templo da Ilusão"
+        "pt": "Bilhete do Illusion Temple"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3808,7 +3808,7 @@
             "id": "Memungkinkan masuk ke Kuil Ilusi.",
             "ja": "テンプル 入場時、決まった回数だけ使えます。",
             "pl": "Umożliwia wejście do Illusion Temple.",
-            "pt": "Permite a entrada em Templo da Ilusão.",
+            "pt": "Permite a entrada em Illusion Temple.",
             "ru": "Позволяет войти в Храм иллюзий.",
             "tl": "Pinapagana ang pagpasok sa Templo ng Ilusyon.",
             "uk": "Дозволяє вхід у Храм ілюзій.",
@@ -3949,7 +3949,7 @@
             "id": "Tingkat penurunan item meningkat {addOptionValue1}%",
             "ja": "アイテム獲得量 {addOptionValue1}%に上昇",
             "pl": "Drop przedmiotów zwiększony o {addOptionValue1}%",
-            "pt": "A taxa de queda de itens aumentou {addOptionValue1}%",
+            "pt": "A taxa de Drop de itens aumentou {addOptionValue1}%",
             "ru": "Шанс выпадения предметов увеличен {addOptionValue1}%",
             "tl": "Ang rate ng pagbaba ng item ay tumaas {addOptionValue1}%",
             "uk": "Швидкість випадання предметів збільшена {addOptionValue1}%",
@@ -4206,7 +4206,7 @@
         "de": "Haustier Rudolf",
         "es": "Mascota Rudolf",
         "pl": "Zwierzak Rudolf",
-        "pt": "Animal de estimação Rodolfo"
+        "pt": "Pet Rodolfo"
       },
       "description": [
         {
@@ -4654,7 +4654,7 @@
         "de": "Haustier Panda",
         "es": "Mascota Panda",
         "pl": "Zwierzak Panda",
-        "pt": "Animal de estimação Panda"
+        "pt": "Pet Panda"
       },
       "tags": ["pandaOrSkeleton", "valuable"],
       "description": [
@@ -4670,7 +4670,7 @@
             "id": "Tingkat EXP 50% imeningkat",
             "ja": "経験値50%向上",
             "pl": "EXP +50%",
-            "pt": "Taxa de EXP 50% inaumento",
+            "pt": "Taxa de EXP +50%",
             "ru": "Скорость опыта 50% increase",
             "tl": "EXP rate 50% inadagdagan",
             "uk": "Швидкість досвіду збільшується на 50% in",
@@ -4843,7 +4843,7 @@
             "id": "Hanya berlaku untuk item yang dapat dipasang selain hewan peliharaan.",
             "ja": "ペットを除いた装着型アイテムにのみ適用されます。",
             "pl": "Dotyczy tylko wierzchowców (bez zwierzaków).",
-            "pt": "Aplicável apenas a itens montáveis ​​além de animais de estimação.",
+            "pt": "Aplicável apenas a itens montáveis ​​além de Pets.",
             "ru": "Применимо только к монтируемым предметам, кроме питомца.",
             "tl": "Naaangkop sa mga naka-mount na item lamang bukod sa alagang hayop.",
             "uk": "Застосовується лише для встановлюваних елементів, крім домашніх тварин.",
@@ -4955,7 +4955,7 @@
         "de": "Talisman der Elfenflügel",
         "es": "Talismán de Alas de Elfo",
         "pl": "Talizman Skrzydeł Elfa",
-        "pt": "Talismã das Asas do Elfo"
+        "pt": "Talismã das Asas de Elf"
       },
       "description": [
         {
@@ -5407,7 +5407,7 @@
         "de": "Charakterkarte: Dunkler Lord",
         "es": "Tarjeta de Personaje del Señor Oscuro",
         "pl": "Karta postaci: Dark Lord",
-        "pt": "Carta de Personagem - Lorde Sombrio"
+        "pt": "Carta de Personagem - Dark Lord"
       },
       "groundLabels": [{"style": "cashShopService"}],
       "tradable": false,
@@ -5493,7 +5493,7 @@
             "id": "Tingkatkan Maks. AG + Tingkat",
             "ja": "最大AG増加 + レベル",
             "pl": "Zwiększa maks. AG + poziom",
-            "pt": "Aumentar Máx. AG + Nível",
+            "pt": "Aumentar Máx. AG + Level",
             "ru": "Увеличить Макс. АГ + Уровень",
             "tl": "Dagdagan ang Max. AG + Level",
             "uk": "Збільшити Макс. AG + рівень",
@@ -5538,7 +5538,7 @@
             "id": "Tingkatkan Maks. SD+Levelx10",
             "ja": "最大SD増加 + レベルx10",
             "pl": "Zwiększa maks. SD + poziom×10",
-            "pt": "Aumentar Máx. SD + Nívelx10",
+            "pt": "Aumentar Máx. SD + Level x10",
             "ru": "Увеличить Макс. СД + Уровеньx10",
             "tl": "Dagdagan ang Max. SD + Levelx10",
             "uk": "Збільшити Макс. SD + Рівеньx10",
@@ -5897,7 +5897,7 @@
             "id": "Tingkat Kerusakan Luar Biasa +10%",
             "ja": "エクセレントダメージ確率 +10%",
             "pl": "Szansa na obrażenia doskonałe +10%",
-            "pt": "Excelente taxa de dano +10%",
+            "pt": "Taxa de dano Excellent +10%",
             "ru": "Отличный урон +10%",
             "tl": "Napakahusay na Damage rate +10%",
             "uk": "Відмінний рівень шкоди +10%",
@@ -6032,7 +6032,7 @@
             "id": "Meningkatkan tingkat penurunan item.",
             "ja": "アイテム獲得量を上昇させる効果があります。",
             "pl": "Zwiększa częstotliwość wypadania przedmiotów.",
-            "pt": "Aumenta a taxa de queda de itens.",
+            "pt": "Aumenta a taxa de Drop de itens.",
             "ru": "Увеличивает шанс выпадения предметов.",
             "tl": "Pinapalakas ang rate ng pagbagsak ng item.",
             "uk": "Збільшує швидкість випадання предметів.",
@@ -6163,7 +6163,7 @@
             "id": "Memungkinkan masuk ke Kastil Kekacauan.",
             "ja": "カオスキャッスル 入場時、決まった回数だけ使えます。",
             "pl": "Umożliwia wejście do Chaos Castle.",
-            "pt": "Permite a entrada em Castelo do Caos.",
+            "pt": "Permite a entrada em Chaos Castle.",
             "ru": "Позволяет войти в Замок Хаоса.",
             "tl": "Pinapagana ang pagpasok sa Chaos Castle.",
             "uk": "Дозволяє вхід у Замок Хаосу.",
@@ -6262,7 +6262,7 @@
             "id": "Dilengkapi dengan Pet Skeleton",
             "ja": "スケルトンパージドラゴンと同時に装備すると",
             "pl": "Założony razem ze Zwierzakiem Szkieletem",
-            "pt": "Equipando com um esqueleto de animal de estimação",
+            "pt": "Equipando com um esqueleto de Pet",
             "ru": "Экипировка вместе со скелетом питомца",
             "tl": "Equipping kasama ng Pet Skeleton",
             "uk": "Екіпірування разом зі скелетом домашньої тварини",
@@ -6332,7 +6332,7 @@
         "de": "Haustier Skelett",
         "es": "Mascota Esqueleto",
         "pl": "Zwierzak Szkielet",
-        "pt": "Mascote esqueleto"
+        "pt": "Pet esqueleto"
       },
       "tags": ["pandaOrSkeleton", "valuable"],
       "description": [
@@ -6525,7 +6525,7 @@
             "id": "Memungkinkan masuk ke kembaran.",
             "ja": "次元の狭間 入場時、決まった回数だけ使えます。",
             "pl": "Umożliwia wejście do Doppelganger.",
-            "pt": "Permite a entrada em Sósia.",
+            "pt": "Permite a entrada em Doppelganger.",
             "ru": "Позволяет войти в двойник.",
             "tl": "Pinapagana ang pagpasok sa Doppelganger.",
             "uk": "Дозволяє вхід у Двійник.",

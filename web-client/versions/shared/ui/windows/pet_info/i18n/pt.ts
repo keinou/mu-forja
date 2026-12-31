@@ -3,12 +3,12 @@
 import type en from './en';
 
 export default {
-  'petInfo.title': 'Mascote',
+  'petInfo.title': 'Pet',
   'petInfo.darkHorse': 'Dark Horse',
   'petInfo.darkRaven': 'Dark Raven',
   'petInfo.notEquipped': '{pet} não está equipado.',
-  'petInfo.waiting': 'Aguardando os dados do mascote...',
-  'petInfo.level': 'Nível {level}',
+  'petInfo.waiting': 'Aguardando os dados do Pet...',
+  'petInfo.level': 'Level {level}',
   'petInfo.life': 'Vida {current} / {max}',
   'petInfo.exp': 'Exp {current} / {next}',
   'petInfo.damage': 'Dano {min}~{max} (Taxa {rate})',

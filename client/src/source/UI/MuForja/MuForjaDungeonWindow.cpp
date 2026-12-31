@@ -346,7 +346,7 @@ void CMuForjaDungeonWindow::ApplyDungeon(const std::string& body)
     const int tier = m.tier;
     std::string tName = DgTierName(tier);
     std::string rec = tier >= 5 ? "5+ Resets" : "Lv 150+";
-    std::string boss = "Lorde Gorgon";
+    std::string boss = "Lord Gorgon";
     int waves = 3;
     int minutes = 10;
     std::vector<Rml::String> mechanics;
@@ -516,7 +516,7 @@ void CMuForjaDungeonWindow::BindModel(Rml::DataModelConstructor& c, Model& model
         const int t = std::max(1, std::min(5, m.tier));
         // Server syntax: /dungeon enter <1..5> [party]
         SendCommand(party ? ("/dungeon enter " + std::to_string(t) + " party") : ("/dungeon enter " + std::to_string(t)));
-        m.status = party ? "Entrando em Party..." : "Entrando Solo...";
+        m.status = party ? "Entrando em grupo..." : "Entrando Solo...";
         m_View.MarkDirty("status");
         Show(false);
     });

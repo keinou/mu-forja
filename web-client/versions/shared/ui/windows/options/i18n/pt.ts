@@ -57,7 +57,7 @@ export default {
   'options.lootJewels': 'Joias',
   'options.lootExcellent': 'Excellent',
   'options.lootAncient': 'Ancient',
-  'options.lootHighLevel': 'Nível +7 ou mais',
+  'options.lootHighLevel': 'Level +7 ou mais',
   'options.lootOther': 'Todos os outros itens',
   'options.lootZen': 'Montes de Zen a partir de',
   'options.quickItemActions': 'Ctrl-clique move os itens',
@@ -297,7 +297,7 @@ export default {
   'options.help.itemEffects':
     'Como brilham os itens aprimorados e excellent: o brilho original, um halo moderno com luz, ou ambos.',
   'options.help.effectLevel':
-    'Até que nível do item o brilho aparece. 13 mostra todos; 5 também oculta o brilho excellent.',
+    'Até que Level do item o brilho aparece. 13 mostra todos; 5 também oculta o brilho Excellent.',
   'options.help.propBatching':
     'Desenha o cenário repetido em lotes, para uma taxa de quadros bem maior. Alterar esta opção recarrega o cenário.',
   'options.help.postProcessing':
@@ -360,7 +360,7 @@ export default {
   'options.help.stepsVolume': 'Seus próprios passos.',
   'options.help.dropVolume': 'O som que itens e Zen fazem ao cair no chão.',
   'options.help.uiVolume':
-    'Cliques, sons de janelas, itens coletados, subida de nível, reparos e sussurros.',
+    'Cliques, sons de janelas, itens coletados, subida de Level, reparos e sussurros.',
   'options.help.instrumentsVolume': 'Instrumentos tocados por você e por outros jogadores.',
   'options.help.hearInstruments':
     'Deixa você ouvir os instrumentos dos outros jogadores. Se desativar, você os vê tocar, mas só ouve o seu.',
@@ -408,9 +408,9 @@ export default {
     'Os efeitos das habilidades de outros jogadores. Os seus e os dos monstros sempre aparecem. Desligado alivia lugares lotados.',
   'options.otherGearEffects': 'Efeitos do equipamento de outros jogadores',
   'options.help.otherGearEffects': 'O brilho, a aura e a luz dos itens de outros jogadores.',
-  'options.otherPets': 'Mascotes de outros jogadores',
+  'options.otherPets': 'Pets de outros jogadores',
   'options.help.otherPets':
-    'Os mascotes e o Dark Raven de outros jogadores. A montaria que alguém monta fica.',
+    'Os Pets e o Dark Raven de outros jogadores. A montaria que alguém monta fica.',
   'options.otherPlayerAnimations': 'Animações de outros jogadores',
   'options.help.otherPlayerAnimations':
     'Desligado, os outros jogadores ficam parados ao ficar de pé ou andar; golpes e mortes continuam. Alivia lugares lotados.',

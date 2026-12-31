@@ -20,7 +20,7 @@
     <value>Duas Mãos</value>
   </data>
   <data name="Level" xml:space="preserve">
-    <value>Nível</value>
+    <value>Level</value>
   </data>
   <data name="Slot" xml:space="preserve">
     <value>Slot</value>
@@ -68,7 +68,7 @@
     <value>Req Força</value>
   </data>
   <data name="Req Dexterity" xml:space="preserve">
-    <value>Req Destreza</value>
+    <value>Req Agilidade</value>
   </data>
   <data name="Req Energy" xml:space="preserve">
     <value>Req Energia</value>
@@ -80,7 +80,7 @@
     <value>Req Liderança</value>
   </data>
   <data name="Req Level" xml:space="preserve">
-    <value>Req Nível</value>
+    <value>Req Level</value>
   </data>
   <data name="Sell Value" xml:space="preserve">
     <value>Valor de Venda</value>

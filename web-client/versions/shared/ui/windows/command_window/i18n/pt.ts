@@ -4,8 +4,8 @@ import type en from './en';
 
 export default {
   'command.title': 'Comandos',
-  'command.guild': 'Guilda',
-  'command.guildUnion': 'União de guildas',
+  'command.guild': 'Guild',
+  'command.guildUnion': 'União de Guilds',
   'command.rival': 'Rival',
   'command.rivalOff': 'Tirar rival',
   'command.addFriend': 'Adicionar amigo',

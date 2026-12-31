@@ -168,7 +168,7 @@ namespace mu::ui::window
             Rml::String bagCountLabel = "0 itens";
             int sellSlot = -1;
             Rml::String sellItemTitle = "Selecione um item à esquerda";
-            Rml::String sellItemMeta = "Clique em um item da mochila para escolher moeda e preço.";
+            Rml::String sellItemMeta = "Clique em um item do inventário para escolher moeda e preço.";
             int sellCurrency = 1; // 0=zen, 1=bless, 2=soul, 3=chaos, 4=life, 5=creation
             long long sellPrice = 0;
             Rml::String sellPriceText = "0 Bless";

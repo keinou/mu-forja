@@ -361,7 +361,7 @@
         "de": "Lordzepter",
         "es": "Cetro del Señor",
         "pl": "Berło Lorda",
-        "pt": "Cetro do Lorde"
+        "pt": "Cetro do Dark Lord"
       },
       "tags": ["sceptre"],
       "options": ["luck", "physicalDamageOption", "excellentPhysicalAttack"],
@@ -393,7 +393,7 @@
         "de": "Großartiges Lordzepter",
         "es": "Gran Cetro del Señor",
         "pl": "Berło Wielkiego Lorda",
-        "pt": "Grande cetro do Lorde"
+        "pt": "Grande cetro do Dark Lord"
       },
       "tags": ["sceptre"],
       "options": ["luck", "physicalDamageOption", "excellentPhysicalAttack"],

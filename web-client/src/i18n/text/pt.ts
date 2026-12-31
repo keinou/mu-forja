@@ -13,7 +13,7 @@ export default {
   'common.sending': 'Enviando...',
   'common.loading': 'Carregando...',
   'common.warning': 'Atenção',
-  'common.level': 'Nível',
+  'common.level': 'Level',
   'common.offline': 'Offline',
   'common.off': 'Não',
   'common.zen': 'Zen',

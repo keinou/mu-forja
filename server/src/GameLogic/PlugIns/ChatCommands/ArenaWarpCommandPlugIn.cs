@@ -35,7 +35,7 @@ internal static class ArenaWarp
         var level = (int)(player.Attributes?[Stats.Level] ?? 0);
         if (level < MinimumLevel && player.SelectedCharacter.CharacterStatus != CharacterStatus.GameMaster)
         {
-            await player.ShowBlueMessageAsync("[Arena] Você precisa ser level " + MinimumLevel + " para usar " + command + ".").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("[Arena] Você precisa ser Level " + MinimumLevel + " para usar " + command + ".").ConfigureAwait(false);
             return;
         }
 

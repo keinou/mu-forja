@@ -8,7 +8,7 @@ export default {
   'shop.priceTaxed': 'Preço: {taxed} ({base})',
   'shop.sellPrice': 'Preço de venda: {amount}',
   'shop.repairCost': 'Reparo: {amount}',
-  'petInfo.tipLevel': 'Nível : {level}',
+  'petInfo.tipLevel': 'Level : {level}',
   'petInfo.tipExperience': 'Experiência : {value}',
   'petInfo.tipLife': 'Vida : {current} / {max}',
   'item.equipped': 'Equipado',

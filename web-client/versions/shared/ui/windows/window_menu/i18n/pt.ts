@@ -5,7 +5,7 @@ import type en from './en';
 export default {
   'windowMenu.system': 'Sistema (Esc)',
   'windowMenu.help': 'Ajuda (F1)',
-  'windowMenu.guild': 'Guilda (G)',
+  'windowMenu.guild': 'Guild (G)',
   'windowMenu.move': 'Mover (M)',
   'windowMenu.map': 'Mapa (Tab)',
   'windowMenu.gens': 'Info Gens (B)',

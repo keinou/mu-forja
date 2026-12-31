@@ -7,7 +7,7 @@ export default {
   'skills.tooltip.class': 'Sua classe não pode usá-la',
   'skills.tooltip.weapon': 'Precisa da arma que a carrega',
   'skills.tooltip.cooldown': 'Ainda não está pronta',
-  'skills.tooltip.level': 'Exige o nível {level}',
+  'skills.tooltip.level': 'Exige o Level {level}',
   'skills.tooltip.energy': 'Exige energia {energy}',
   'skills.tooltip.mana': 'Mana insuficiente ({mana})',
   'skills.tooltip.ag': 'AG insuficiente ({ag})',

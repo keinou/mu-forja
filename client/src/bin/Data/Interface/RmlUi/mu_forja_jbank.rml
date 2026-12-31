@@ -77,7 +77,7 @@
 		</div>
 		<span id="status">{{status}}</span>
 
-		<span class="jb-wide-btn" id="btn_deposit_all" data-event-click="jbank_deposit_all" data-hint="Deposita Bless, Soul, Chaos, Life e Creation da mochila">Depositar Tudo</span>
+		<span class="jb-wide-btn" id="btn_deposit_all" data-event-click="jbank_deposit_all" data-hint="Deposita Bless, Soul, Chaos, Life e Creation do inventário">Depositar Tudo</span>
 		<span class="jb-wide-btn" id="btn_refresh" data-event-click="jbank_refresh" data-hint="Atualiza o saldo do banco">Atualizar</span>
 
 		<img id="jb_item_view" class="jb-item-view"/>

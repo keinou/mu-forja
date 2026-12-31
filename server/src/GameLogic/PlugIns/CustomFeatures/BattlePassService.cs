@@ -172,11 +172,11 @@ internal static class BattlePassService
                 var claimedPremium = reader.GetInt32(4);
                 return
                 [
-                    $"Passe da Forja — Temporada {Season}: nível {level}/{MaxLevel}, {xp} XP.",
+                    $"Passe da Forja — Temporada {Season}: Level {level}/{MaxLevel}, {xp} XP.",
                     $"Trilha: {(premium ? "Premium" : "Gratuita")}. Resgatado grátis até {claimedFree}, premium até {claimedPremium}.",
                     $"Diárias: {reader.GetInt32(5)}/{DailyKillGoal} kills (+{DailyKillBonusXp} XP), dungeon {Math.Min(1, reader.GetInt32(10))}/1 (+{DailyDungeonBonusXp} XP), evento BC/DS/CC {Math.Min(1, reader.GetInt32(9))}/1 (+{DailyEventBonusXp} XP).",
                     $"Semanais: {reader.GetInt32(6)}/{WeeklyKillGoal} kills (+{WeeklyKillBonusXp} XP), dourados/chefes {reader.GetInt32(7)}/{GoldenKillGoal} (+{GoldenBonusXp} XP), resets {reader.GetInt32(8)}/{WeeklyResetGoal} (+{WeeklyResetBonusXp} XP).",
-                    $"XP de kills hoje: {reader.GetInt32(11)}/{DailyKillXpCap} (1 XP a cada {KillsPerXp} kills). {XpPerLevel} XP por nível. Use /pass claim.",
+                    $"XP de kills hoje: {reader.GetInt32(11)}/{DailyKillXpCap} (1 XP a cada {KillsPerXp} kills). {XpPerLevel} XP por Level. Use /pass claim.",
                 ];
             }
         }
@@ -248,7 +248,7 @@ internal static class BattlePassService
                     }
 
                     await RecordClaimAsync(connection, character.Id, next, "free", reward.Value.Label, reward.Value.Zen).ConfigureAwait(false);
-                    lines.Add($"Trilha Gratuita nível {next}: {reward.Value.Label}" + (reward.Value.Zen > 0 ? $" (+{reward.Value.Zen} Zen entregue)" : string.Empty));
+                    lines.Add($"Trilha Gratuita Level {next}: {reward.Value.Label}" + (reward.Value.Zen > 0 ? $" (+{reward.Value.Zen} Zen entregue)" : string.Empty));
                     granted++;
                 }
 
@@ -263,7 +263,7 @@ internal static class BattlePassService
                         }
 
                         await RecordClaimAsync(connection, character.Id, next, "premium", reward.Value.Label, 0).ConfigureAwait(false);
-                        lines.Add($"Trilha Premium nível {next}: {reward.Value.Label} (cosmético/QoL, registrado).");
+                        lines.Add($"Trilha Premium Level {next}: {reward.Value.Label} (cosmético/QoL, registrado).");
                         granted++;
                     }
                 }

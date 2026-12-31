@@ -565,7 +565,7 @@ void CMuForjaWindow::ApplyPass(const std::string& body)
     claimedPremium = static_cast<int>(Num(progress, "claimed_premium_level"));
 
     const int inLevel = xpPerLevel > 0 ? xp % xpPerLevel : 0;
-    m.passLevel = "Nível " + std::to_string(level) + " / " + std::to_string(maxLevel);
+    m.passLevel = "Level " + std::to_string(level) + " / " + std::to_string(maxLevel);
     m.passXp = FormatIntWithDots(xp) + " XP  (" + std::to_string(inLevel) + " / " + std::to_string(xpPerLevel) + " p/ próx.)";
     m.passPercent = Fmt("%.1f", xpPerLevel > 0 ? std::min(100.0, 100.0 * inLevel / xpPerLevel) : 0.0) + "%";
     if (level >= maxLevel)
@@ -786,7 +786,7 @@ void CMuForjaWindow::ApplyMarket(const std::string& body)
     {
         m.sellSlot = -1;
         m.sellItemTitle = "Selecione um item à esquerda";
-        m.sellItemMeta = "Clique em um item da mochila para escolher moeda e preço.";
+        m.sellItemMeta = "Clique em um item do inventário para escolher moeda e preço.";
     }
 
     m.marketTipVisible = false;
@@ -855,7 +855,7 @@ void CMuForjaWindow::ApplyDungeon(const std::string& body)
             const int pSize = static_cast<int>(Num(r, "partySize", 1));
             const std::string rMode = Str(r, "mode");
             if (rMode == "party" || (rMode.empty() && pSize > 1))
-                row.mode = "Party (" + std::to_string(std::max(1, pSize)) + ")";
+                row.mode = "Grupo (" + std::to_string(std::max(1, pSize)) + ")";
             else if (rMode == "solo" || rMode.empty())
                 row.mode = "Solo";
             else
@@ -1257,7 +1257,7 @@ void CMuForjaWindow::BindModel(Rml::DataModelConstructor& c, Model& model)
             m.sellSlot = -1;
             m.sellPrice = 0;
             m.sellItemTitle = "Selecione um item à esquerda";
-            m.sellItemMeta = "Clique em um item da mochila para escolher moeda e preço.";
+            m.sellItemMeta = "Clique em um item do inventário para escolher moeda e preço.";
             m_View.MarkDirty("status");
             m_View.MarkDirty("sell_slot");
             m_View.MarkDirty("sell_item_title");

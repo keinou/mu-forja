@@ -14,7 +14,7 @@ export default {
   'sign.shop': 'Loja',
   'sign.guardhouse': 'Casa da Guarda',
   'sign.church': 'Igreja',
-  'sign.guild': 'Guilda',
+  'sign.guild': 'Guild',
   'sign.northCastle': 'Castelo do Norte',
   'sign.southCastle': 'Castelo do Sul',
 } satisfies Partial<Record<keyof typeof en, string>>;

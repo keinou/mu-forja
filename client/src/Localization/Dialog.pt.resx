@@ -16,13 +16,13 @@
     <value>Olá! Eu sou Pasi o Mago. Hahaha! Hmmm... O movimento das estrelas não parece muito certo. Seu futuro... Hmm... Também não consigo ver seu futuro... Por quê será...?</value>
   </data>
   <data name="Text_2" xml:space="preserve">
-    <value>Olá! Meu nome é Baz e cuido dos cofres. Posso ajudá-lo seja onde estiver. Não hesite em deixar seus pertences comigo.</value>
+    <value>Olá! Meu nome é Baz e cuido dos baús. Posso ajudá-lo seja onde estiver. Não hesite em deixar seus pertences comigo.</value>
   </data>
   <data name="Text_3" xml:space="preserve">
     <value>Muitos aventureiros me disseram que o som da harpa é confortante e acaba com sua fadiga. Precisa da minha ajuda?</value>
   </data>
   <data name="Text_4" xml:space="preserve">
-    <value>Olá! Meu nome é Baz e cuido dos cofres. Posso ajudá-lo seja onde estiver. Não hesite em deixar seus pertences comigo.</value>
+    <value>Olá! Meu nome é Baz e cuido dos baús. Posso ajudá-lo seja onde estiver. Não hesite em deixar seus pertences comigo.</value>
   </data>
   <data name="Text_5" xml:space="preserve">
     <value>Você trouxe dinheiro suficiente? Sem ele, não posso combinar os itens porque preciso de dinheiro para continuar minha pesquisa. Entendeu? Quer saber quanto dinheiro precisa?</value>
@@ -34,25 +34,25 @@
     <value>É a primeira vez que vem a Lorencia? Vá para a saída sudeste na frente da fonte e tente caçar Dragões lentos ou Aranhas. Os Esqueletos a noroeste são muito perigosos.</value>
   </data>
   <data name="Text_8" xml:space="preserve">
-    <value>Boas-vindas a Noria. Se for sua primeira visita, passe pelo guarda dos cofres e vá para a saída sul. Tente caçar monstros de nível baixo, como Escorpiões ou Goblins.</value>
+    <value>Boas-vindas a Noria. Se for sua primeira visita, passe pelo guarda dos baús e vá para a saída sul. Tente caçar monstros de Level baixo, como Escorpiões ou Goblins.</value>
   </data>
   <data name="Text_9" xml:space="preserve">
     <value>Se precisar de um guia detalhado do continente de Mu, visite http://muonline.webzen.net</value>
   </data>
   <data name="Text_50" xml:space="preserve">
-    <value>Dizem que o 'Pergaminho do Imperador', que fala de Muren, o primeiro imperador de MU, foi visto nos arredores da Torre Perdida, de Atlans e da Masmorra.</value>
+    <value>Dizem que o 'Pergaminho do Imperador', que fala de Muren, o primeiro imperador de MU, foi visto nos arredores da Lost Tower, de Atlans e da Dungeon.</value>
   </data>
   <data name="Answer_50_Slot_0" xml:space="preserve">
     <value>Eu não sabia que tal coisa existia...</value>
   </data>
   <data name="Text_51" xml:space="preserve">
-    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 1.000.000 de Zens.</value>
+    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 1.000.000 de Zen.</value>
   </data>
   <data name="Answer_51_Slot_0" xml:space="preserve">
-    <value>Voltarei com 1.000.000 de Zens.</value>
+    <value>Voltarei com 1.000.000 de Zen.</value>
   </data>
   <data name="Text_52" xml:space="preserve">
-    <value>Dizem que o 'Pergaminho do Imperador', que fala de Muren, o primeiro imperador de MU, foi visto nos arredores da Torre Perdida, de Atlans e da Masmorra.</value>
+    <value>Dizem que o 'Pergaminho do Imperador', que fala de Muren, o primeiro imperador de MU, foi visto nos arredores da Lost Tower, de Atlans e da Dungeon.</value>
   </data>
   <data name="Answer_52_Slot_0" xml:space="preserve">
     <value>Conte-me mais.</value>
@@ -115,7 +115,7 @@
     <value>Foi isso o que aconteceu...</value>
   </data>
   <data name="Text_60" xml:space="preserve">
-    <value>Se você leu o 'Pergaminho do Imperador', procure pela 'Espada quebrada' que os antigos cavaleiros negros usaram na comemoração da paz. Pelo que ouvi dizer, alguns cavaleiros negros a encontraram em Atlans, na Torre Perdida e Tarkan.</value>
+    <value>Se você leu o 'Pergaminho do Imperador', procure pela 'Espada quebrada' que os antigos cavaleiros negros usaram na comemoração da paz. Pelo que ouvi dizer, alguns cavaleiros negros a encontraram em Atlans, na Lost Tower e Tarkan.</value>
   </data>
   <data name="Answer_60_Slot_0" xml:space="preserve">
     <value>Vou encontrá-la.</value>
@@ -124,7 +124,7 @@
     <value>Eu desisto.</value>
   </data>
   <data name="Text_61" xml:space="preserve">
-    <value>O?perigo espreita em cada canto desses lugares e a 'Espada quebrada' não é vista facilmente. Mas se encontrá-la, novo poder será derramado sobre você! Volte aqui depois que encontrar a 'Espada quebrada'.</value>
+    <value>O perigo espreita em cada canto desses lugares e a 'Espada quebrada' não é vista facilmente. Mas se encontrá-la, novo poder será derramado sobre você! Volte aqui depois que encontrar a 'Espada quebrada'.</value>
   </data>
   <data name="Answer_61_Slot_0" xml:space="preserve">
     <value>Vou encontrá-la e retornar com ela.</value>
@@ -184,10 +184,10 @@
     <value>Agora sou um mestre da alma!</value>
   </data>
   <data name="Text_71" xml:space="preserve">
-    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 2.000.000 de Zens.</value>
+    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 2.000.000 de Zen.</value>
   </data>
   <data name="Answer_71_Slot_0" xml:space="preserve">
-    <value>Voltarei com 2.000.000 de Zens.</value>
+    <value>Voltarei com 2.000.000 de Zen.</value>
   </data>
   <data name="Text_72" xml:space="preserve">
     <value>Novo poder foi conferido a você como resultado de sua força e de sua vontade. Que a graça de Lugard esteja sempre com você.</value>
@@ -220,7 +220,7 @@
     <value>Conte-me mais.</value>
   </data>
   <data name="Text_77" xml:space="preserve">
-    <value>Alguns dos elfos aventureiros disse que eles foram vistos na Torre Perdida, Atlans e Tarkan.</value>
+    <value>Alguns dos elfos aventureiros disse que eles foram vistos na Lost Tower, Atlans e Tarkan.</value>
   </data>
   <data name="Answer_77_Slot_0" xml:space="preserve">
     <value>Vou procurá-lo!</value>
@@ -229,10 +229,10 @@
     <value>Não quero ir para tal lugar.</value>
   </data>
   <data name="Text_78" xml:space="preserve">
-    <value>Ela é chamada de 'Lágrima do Elfo' e o elfo que encontrar esta pedra se tornará um elfo inspirado, capaz de conjurar o poder das ?Deusas élficas.</value>
+    <value>Ela é chamada de 'Lágrima do Elfo' e o elfo que encontrar esta pedra se tornará um Muse Elf, capaz de conjurar o poder das Deusas élficas.</value>
   </data>
   <data name="Answer_78_Slot_0" xml:space="preserve">
-    <value>Eu me tornei um elfo inspirado!</value>
+    <value>Eu me tornei um Muse Elf!</value>
   </data>
   <data name="Text_79" xml:space="preserve">
     <value>Como você encontrou o 'Pergaminho do Imperador' e a 'Espada quebrada', a partir de agora será chamado de cavaleiro da espada.</value>
@@ -259,7 +259,7 @@
     <value>Continue.</value>
   </data>
   <data name="Text_82" xml:space="preserve">
-    <value>Vá encontrar a 'Alma do Mago'. De acordo com os antigos magos negros, ela foi vista pela última vez na Torre Perdida, Atlans e Tarkan.</value>
+    <value>Vá encontrar a 'Alma do Mago'. De acordo com os antigos magos negros, ela foi vista pela última vez na Lost Tower, Atlans e Tarkan.</value>
   </data>
   <data name="Answer_82_Slot_0" xml:space="preserve">
     <value>Vou procurá-la.</value>
@@ -283,7 +283,7 @@
     <value>Negar o pedido</value>
   </data>
   <data name="Text_92" xml:space="preserve">
-    <value>Ouvi dizer que o Abismo do Olho foi encontrado nos arredores de Atlance, Torre Perdida e Tarkan. Volte com o Abismo do Olho assim que encontrá-lo.</value>
+    <value>Ouvi dizer que o Abismo do Olho foi encontrado nos arredores de Atlance, Lost Tower e Tarkan. Volte com o Abismo do Olho assim que encontrá-lo.</value>
   </data>
   <data name="Answer_92_Slot_0" xml:space="preserve">
     <value>Termine de contar a história</value>
@@ -295,25 +295,25 @@
     <value>Continuar ouvindo.</value>
   </data>
   <data name="Text_94" xml:space="preserve">
-    <value>O?Abismo do Olho detém um significado especial para mim, pois supervisiono e me comunico por meio das dimensões deste mundo. Se trouxer o Abismo do Olho, eu lhe darei o título de Invocador sanguinário para Semeden, o supervisor de sua dimensão.</value>
+    <value>O Abismo do Olho detém um significado especial para mim, pois supervisiono e me comunico por meio das dimensões deste mundo. Se trouxer o Abismo do Olho, eu lhe darei o título de Invocador sanguinário para Semeden, o supervisor de sua dimensão.</value>
   </data>
   <data name="Answer_94_Slot_0" xml:space="preserve">
     <value>Imposição como Invocador sanguinário</value>
   </data>
   <data name="Text_100" xml:space="preserve">
-    <value>O?tesouro lendário chamado 'Anel da Glória' é necessário para adquirir a bênção e a força de Muren. Ele manifestou sua presença mais uma vez dentro de nossas terras. Mas você não está pronto. Espere até que seja mais experiente.</value>
+    <value>O tesouro lendário chamado 'Anel da Glória' é necessário para adquirir a bênção e a força de Muren. Ele manifestou sua presença mais uma vez dentro de nossas terras. Mas você não está pronto. Espere até que seja mais experiente.</value>
   </data>
   <data name="Answer_100_Slot_0" xml:space="preserve">
     <value>Então o que preciso fazer?</value>
   </data>
   <data name="Text_101" xml:space="preserve">
-    <value>É necessário maior experiência para sobreviver essa Aventura. Retorne quando tiver alcançado o nível de acordo com esse desafio.</value>
+    <value>É necessário maior experiência para sobreviver essa Aventura. Retorne quando tiver alcançado o Level de acordo com esse desafio.</value>
   </data>
   <data name="Answer_101_Slot_0" xml:space="preserve">
     <value>Retornarei quando for minha hora.</value>
   </data>
   <data name="Text_102" xml:space="preserve">
-    <value>O?tesouro lendário chamado 'Anel da Glória' é necessário para adquirir a bênção e a força de Muren. Ele manifestou sua presença mais uma vez dentro de nossas terras.</value>
+    <value>O tesouro lendário chamado 'Anel da Glória' é necessário para adquirir a bênção e a força de Muren. Ele manifestou sua presença mais uma vez dentro de nossas terras.</value>
   </data>
   <data name="Answer_102_Slot_0" xml:space="preserve">
     <value>Gostaria de ouvir mais.</value>
@@ -403,16 +403,16 @@
     <value>Retornarei quando estiver pronto.</value>
   </data>
   <data name="Text_118" xml:space="preserve">
-    <value>Você precisa oferecer 3.000.000 de zens para os Deuses para santificar esta missão. Seu zen não é suficiente</value>
+    <value>Você precisa oferecer 3.000.000 de Zen para os Deuses para santificar esta missão. Seu zen não é suficiente</value>
   </data>
   <data name="Answer_118_Slot_0" xml:space="preserve">
-    <value>Voltarei com 3.000.000 de Zens.</value>
+    <value>Voltarei com 3.000.000 de Zen.</value>
   </data>
   <data name="Text_119" xml:space="preserve">
-    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 2.000.000 de Zens.</value>
+    <value>Sua oferenda para o Deus não é suficiente. Eu lhe contarei sobre o oráculo se fizer uma oferenda de 2.000.000 de Zen.</value>
   </data>
   <data name="Answer_119_Slot_0" xml:space="preserve">
-    <value>Voltarei com 2.000.000 de Zens.</value>
+    <value>Voltarei com 2.000.000 de Zen.</value>
   </data>
   <data name="Text_130" xml:space="preserve">
     <value>Este é mesmo o 'Anel da Glória'. Ele brilha com uma aura mística, mais forte do que eu imaginava. Este anel possui uma lenda que você nem pode imaginar. É uma verdadeira bênção em suas mãos.</value>
@@ -517,7 +517,7 @@
     <value>Voltarei quando a tiver terminado.</value>
   </data>
   <data name="Text_146" xml:space="preserve">
-    <value>Você não tem Zens suficientes. Você pode pedir esta missão oferecendo 5.000.000 de Zens para Lugard.</value>
+    <value>Você não tem Zen suficiente. Você pode pedir esta missão oferecendo 5.000.000 de Zen para Lugard.</value>
   </data>
   <data name="Answer_146_Slot_0" xml:space="preserve">
     <value>Voltarei quando estiver pronto.</value>
@@ -535,7 +535,7 @@
     <value>Continuar ouvindo.</value>
   </data>
   <data name="Text_149" xml:space="preserve">
-    <value>Entendemos que um exército de Balgass está se aproximando do Continente de MU através da Fortaleza do Uivo do Lobo, mas ainda não houve uma interpretação exata da história completa.</value>
+    <value>Entendemos que um exército de Balgass está se aproximando do Continente de MU através da Crywolf Fortress, mas ainda não houve uma interpretação exata da história completa.</value>
   </data>
   <data name="Answer_149_Slot_0" xml:space="preserve">
     <value>Continuar ouvindo.</value>
@@ -589,7 +589,7 @@
     <value>Termine de contar a história</value>
   </data>
   <data name="Text_157" xml:space="preserve">
-    <value>Você não tem dinheiro suficiente. Ofereça 7.000.000 de Zens a Lugard para pedir esta missão.</value>
+    <value>Você não tem dinheiro suficiente. Ofereça 7.000.000 de Zen a Lugard para pedir esta missão.</value>
   </data>
   <data name="Answer_157_Slot_0" xml:space="preserve">
     <value>Voltarei quando estiver pronto.</value>
@@ -625,7 +625,7 @@
     <value>Negar o pedido</value>
   </data>
   <data name="Text_162" xml:space="preserve">
-    <value>Vá para o cemitério ao norte da área Uivo do Lobo e encontre o refúgio dos soldados do Quartel de Balgass. A bênção de Lugar permitiu que tenham inteligência. Ele chama a si mesmo de Guarda Lobisomem.</value>
+    <value>Vá para o cemitério ao norte da área Crywolf e encontre o refúgio dos soldados do Quartel de Balgass. A bênção de Lugar permitiu que tenham inteligência. Ele chama a si mesmo de Guarda Lobisomem.</value>
   </data>
   <data name="Answer_162_Slot_0" xml:space="preserve">
     <value>Continuar ouvindo.</value>
@@ -643,7 +643,7 @@
     <value>Continue falando.</value>
   </data>
   <data name="Text_165" xml:space="preserve">
-    <value>Você trouxe grande ajuda para a construção da paz do Continente de MU e Uivo do Lobo com as informações e todos os monstros destruídos.</value>
+    <value>Você trouxe grande ajuda para a construção da paz do Continente de MU e Crywolf com as informações e todos os monstros destruídos.</value>
   </data>
   <data name="Answer_165_Slot_0" xml:space="preserve">
     <value>Termine de contar a história</value>
@@ -655,7 +655,7 @@
     <value>Termine a história.</value>
   </data>
   <data name="Text_167" xml:space="preserve">
-    <value>Você não tem dinheiro suficiente. Ofereça 10.000.000 de Zens a Lugard para pedir esta missão.</value>
+    <value>Você não tem dinheiro suficiente. Ofereça 10.000.000 de Zen a Lugard para pedir esta missão.</value>
   </data>
   <data name="Answer_167_Slot_0" xml:space="preserve">
     <value>Voltarei quando estiver pronto.</value>
@@ -703,7 +703,7 @@
     <value>Continuar ouvindo.</value>
   </data>
   <data name="Text_174" xml:space="preserve">
-    <value>Seu trabalho duro ajudou a manter a paz no Continente de MU e Uivo do Lobo contra a nova ameaça de Balgass. Agradeço muito sua ajuda.</value>
+    <value>Seu trabalho duro ajudou a manter a paz no Continente de MU e Crywolf contra a nova ameaça de Balgass. Agradeço muito sua ajuda.</value>
   </data>
   <data name="Answer_174_Slot_0" xml:space="preserve">
     <value>Termine de contar a história</value>

@@ -9,7 +9,7 @@
         "de": "Elfenflügel",
         "es": "Alas de Elfa",
         "pl": "Skrzydła Elfa",
-        "pt": "Asas do elfo"
+        "pt": "Asas de Elf"
       },
       "openMu": {"id": "00000083-c000-0000-0000-000000000000", "name": "Wings of Elf Options"},
       "server": {"addsRandomly": true, "addChance": 0.25, "maximumOptionsPerItem": 1},
@@ -175,7 +175,7 @@
         "de": "Umhang des Lords",
         "es": "Capa de Señor",
         "pl": "Peleryna Lorda",
-        "pt": "Capa do Lorde"
+        "pt": "Capa do Dark Lord"
       },
       "openMu": {"id": "00000083-d01e-0000-0000-000000000000", "name": "Cape of Lord Options"},
       "server": {"addsRandomly": true, "addChance": 0.25, "maximumOptionsPerItem": 1},

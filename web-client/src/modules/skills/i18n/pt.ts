@@ -10,14 +10,14 @@ export default {
   'skills.needMore':
     '{label} {required} para aprender {name} (faltam {more})',
 
-  'master.nextLevel': 'Próximo nível:',
+  'master.nextLevel': 'Próximo Level:',
   'master.requirements': 'Requisitos:',
-  'master.maxed': 'Você não pode subir mais níveis.',
+  'master.maxed': 'Você não pode subir mais Levels.',
   'master.unmet': 'Você precisa cumprir todos os requisitos.',
   'master.equipment':
     'Você precisa usar o equipamento exigido para subir esta habilidade.',
-  'master.masterLevel': 'Nível de mestre: %d',
-  'master.levelPoints': 'Pontos de nível: %d',
+  'master.masterLevel': 'Master Level: %d',
+  'master.levelPoints': 'Pontos de Level: %d',
   'master.expPercent': 'EXP: %6.2f%%',
   'master.expTip': 'EXP:%I64d / %I64d',
   'master.category.peace': 'Paz',

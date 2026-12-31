@@ -17,7 +17,7 @@
         "id": "Kontrak dapat dibuat untuk waktu %d.",
         "ja": "契約可能な回数は%d回です。",
         "pl": "Kontrakt można zawrzeć %d razy.",
-        "pt": "O contrato pode ser feito para horários %d.",
+        "pt": "O contrato pode ser feito %d vezes.",
         "ru": "Контракт может быть заключен на %d раз.",
         "tl": "Maaaring gawin ang kontrata para sa %d beses.",
         "uk": "Контракт можна укласти на %d разів.",
@@ -2435,7 +2435,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 1", "es": "Castillo del Caos 1", "pt": "Castelo do Caos 1"},
+      "name": {"en": "Chaos Castle 1", "es": "Castillo del Caos 1", "pt": "Chaos Castle 1"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2456,7 +2456,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 2", "es": "Castillo del Caos 2", "pt": "Castelo do Caos 2"},
+      "name": {"en": "Chaos Castle 2", "es": "Castillo del Caos 2", "pt": "Chaos Castle 2"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -2476,7 +2476,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 3", "es": "Castillo del Caos 3", "pt": "Castelo do Caos 3"},
+      "name": {"en": "Chaos Castle 3", "es": "Castillo del Caos 3", "pt": "Chaos Castle 3"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2497,7 +2497,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 4", "es": "Castillo del Caos 4", "pt": "Castelo do Caos 4"},
+      "name": {"en": "Chaos Castle 4", "es": "Castillo del Caos 4", "pt": "Chaos Castle 4"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 5", "es": "Castillo del Caos 5", "pt": "Castelo do Caos 5"},
+      "name": {"en": "Chaos Castle 5", "es": "Castillo del Caos 5", "pt": "Chaos Castle 5"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2538,7 +2538,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 6", "es": "Castillo del Caos 6", "pt": "Castelo do Caos 6"},
+      "name": {"en": "Chaos Castle 6", "es": "Castillo del Caos 6", "pt": "Chaos Castle 6"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -2558,7 +2558,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 7", "es": "Castillo del Caos 7", "pt": "Castelo do Caos 7"},
+      "name": {"en": "Chaos Castle 7", "es": "Castillo del Caos 7", "pt": "Chaos Castle 7"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2579,7 +2579,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 8", "es": "Castillo del Caos 8", "pt": "Castelo do Caos 8"},
+      "name": {"en": "Chaos Castle 8", "es": "Castillo del Caos 8", "pt": "Chaos Castle 8"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -2599,7 +2599,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 9", "es": "Castillo del Caos 9", "pt": "Castelo do Caos 9"},
+      "name": {"en": "Chaos Castle 9", "es": "Castillo del Caos 9", "pt": "Chaos Castle 9"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2620,7 +2620,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 10", "es": "Castillo del Caos 10", "pt": "Castelo do Caos 10"},
+      "name": {"en": "Chaos Castle 10", "es": "Castillo del Caos 10", "pt": "Chaos Castle 10"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -2640,7 +2640,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 11", "es": "Castillo del Caos 11", "pt": "Castelo do Caos 11"},
+      "name": {"en": "Chaos Castle 11", "es": "Castillo del Caos 11", "pt": "Chaos Castle 11"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -2661,7 +2661,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle 12", "es": "Castillo del Caos 12", "pt": "Castelo do Caos 12"},
+      "name": {"en": "Chaos Castle 12", "es": "Castillo del Caos 12", "pt": "Chaos Castle 12"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -3093,7 +3093,7 @@
           "id": "Hanya level di atas %d yang dapat melakukan Kombinasi Chaos.",
           "ja": "レベル %d以上からカオス合成が可能です。",
           "pl": "Kombinację Chaos mogą wykonać tylko postacie powyżej poziomu %d.",
-          "pt": "Somente níveis acima de %d podem fazer a Combinação do Caos.",
+          "pt": "Somente Levels acima de %d podem fazer a Combinação do Caos.",
           "ru": "Только уровень выше %d может выполнить Комбинацию Хаоса.",
           "tl": "Ang antas lamang sa itaas ng %d ang makakagawa ng Chaos Combination.",
           "uk": "Тільки рівень вище %d може виконувати комбінацію хаосу.",
@@ -3946,7 +3946,7 @@
       ]
     },
     {
-      "name": {"en": "Dark Elf", "es": "Elfo Oscuro", "pt": "Elfo negro"},
+      "name": {"en": "Dark Elf", "es": "Elfo Oscuro", "pt": "Dark Elf"},
       "kind": "monster",
       "model": "MONSTER_MODEL_DARK_ELF_1",
       "attacks": {
@@ -4731,7 +4731,7 @@
       ]
     },
     {
-      "name": {"en": "Alliance Sacred Item Storage", "es": "Almacén Alianza Ítems Sagrados", "pt": "Armaz. Item Sagr. da Aliança"},
+      "name": {"en": "Alliance Sacred Item Storage", "es": "Almacén Alianza Ítems Sagrados", "pt": "Baú de Item Sagrado da Aliança"},
       "kind": "npc",
       "model": "MODEL_CURSEDTEMPLE_ALLIED_BASKET",
       "scale": 1.8,
@@ -4747,7 +4747,7 @@
       ]
     },
     {
-      "name": {"en": "Illusion Castle Sacred Item Storage", "es": "Alm. Ít. Sagrado Cast. Ilusión", "pt": "Armaz. It. Sagr. Cast. Ilusão"},
+      "name": {"en": "Illusion Castle Sacred Item Storage", "es": "Alm. Ít. Sagrado Cast. Ilusión", "pt": "Baú de Item Sagrado do Illusion Temple"},
       "kind": "npc",
       "model": "MODEL_CURSEDTEMPLE_ILLUSION__BASKET",
       "scale": 1.5,
@@ -5091,7 +5091,7 @@
       ]
     },
     {
-      "name": {"en": "Dark Elf (Trainee Soldier)", "es": "Elfo Oscuro (Soldado Recluta)", "pt": "Elfo Negro (Trein.)"},
+      "name": {"en": "Dark Elf (Trainee Soldier)", "es": "Elfo Oscuro (Soldado Recluta)", "pt": "Dark Elf (Trein.)"},
       "kind": "monster",
       "model": "MONSTER_MODEL_DARK_ELF",
       "attacks": {
@@ -5291,7 +5291,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle13", "es": "Castillo del Caos13", "pt": "Castelo do Caos13"},
+      "name": {"en": "Chaos Castle13", "es": "Castillo del Caos13", "pt": "Chaos Castle 13"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_KNIGHT",
       "soundSet": "Chaos Castle",
@@ -5312,7 +5312,7 @@
       ]
     },
     {
-      "name": {"en": "Chaos Castle14", "es": "Castillo del Caos14", "pt": "Castelo do Caos14"},
+      "name": {"en": "Chaos Castle14", "es": "Castillo del Caos14", "pt": "Chaos Castle 14"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CHAOSCASTLE_ELF",
       "soundSet": "Chaos Castle",
@@ -6737,7 +6737,7 @@
       ]
     },
     {
-      "name": {"en": "Doppelganger Dark Lord", "es": "Señor Oscuro Doppelganger", "pt": "Lorde negro Doppelganger"},
+      "name": {"en": "Doppelganger Dark Lord", "es": "Señor Oscuro Doppelganger", "pt": "Dark Lord Doppelganger"},
       "kind": "monster",
       "model": "player",
       "scale": 1,
@@ -7151,7 +7151,7 @@
       ]
     },
     {
-      "name": {"en": "Mercenary Guild Manager Tercia", "es": "Tercia de Encargados del Gremio Mercenario", "pt": "Administrador da Guilda Mercenária Tercia"},
+      "name": {"en": "Mercenary Guild Manager Tercia", "es": "Tercia de Encargados del Gremio Mercenario", "pt": "Administrador da Guild Mercenária Tercia"},
       "kind": "npc",
       "model": "MODEL_TERSIA",
       "scale": 0.93,

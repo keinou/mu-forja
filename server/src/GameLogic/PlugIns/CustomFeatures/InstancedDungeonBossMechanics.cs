@@ -14,7 +14,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 
 /// <summary>
-/// Unified <c>Lorde Gorgon</c> encounter of the Cripta da Forja: tier stat scaling,
+/// Unified <c>Lord Gorgon</c> encounter of the Cripta da Forja: tier stat scaling,
 /// progressive MMO boss mechanics and the <c>@@DG|</c> protocol for the desktop client.
 /// </summary>
 public static partial class InstancedDungeonService
@@ -214,7 +214,7 @@ public static partial class InstancedDungeonService
         var lastBar = -10_000L;
         fight.NextAoeId = 1;
 
-        await BroadcastAsync(session, "[Boss] Lorde Gorgon desperta! Observe o chao: saia dos circulos vermelhos e corra para o circulo dourado.").ConfigureAwait(false);
+        await BroadcastAsync(session, "[Boss] Lord Gorgon desperta! Observe o chão: saia dos círculos vermelhos e corra para o círculo dourado.").ConfigureAwait(false);
 
         while (!ct.IsCancellationRequested && !fight.Finished && !session.IsDisposed && fight.Boss.IsAlive)
         {
@@ -236,7 +236,7 @@ public static partial class InstancedDungeonService
                 {
                     fight.ShieldActive = false;
                     fight.ClearShieldTerrain();
-                    await BroadcastAsync(session, "[Boss] Escudo quebrado! Ataquem o Lorde Gorgon!").ConfigureAwait(false);
+                    await BroadcastAsync(session, "[Boss] Escudo quebrado! Ataquem o Lord Gorgon!").ConfigureAwait(false);
                 }
                 else if (now >= nextShieldNotice)
                 {
@@ -272,7 +272,7 @@ public static partial class InstancedDungeonService
                     {
                         var heal = (int)(maxHp * 0.12 * aliveGuards);
                         boss.Health = Math.Min(maxHp, boss.Health + heal);
-                        await BroadcastAsync(session, "[Boss] Os Guardas curaram o Lorde Gorgon!").ConfigureAwait(false);
+                        await BroadcastAsync(session, "[Boss] Os Guardas curaram o Lord Gorgon!").ConfigureAwait(false);
                     }
                 }
 
@@ -299,7 +299,7 @@ public static partial class InstancedDungeonService
                     fight.Enraged = true;
                     MultiplyAttribute(boss, Stats.MinimumPhysBaseDmg, 1.35);
                     MultiplyAttribute(boss, Stats.MaximumPhysBaseDmg, 1.35);
-                    await BroadcastAsync(session, "[Boss] Lorde Gorgon entrou em FURIA DA FORJA! (+35% dano e ataques mais rapidos!)").ConfigureAwait(false);
+                    await BroadcastAsync(session, "[Boss] Lord Gorgon entrou em FÚRIA DA FORJA! (+35% de dano e ataques mais rápidos!)").ConfigureAwait(false);
                 }
             }
 
@@ -401,7 +401,7 @@ public static partial class InstancedDungeonService
         });
 
         await BroadcastDungeonProtocolAsync(fight.Session, $"@@DG|AOE|{id}|danger|{bx}|{by}|4|3000").ConfigureAwait(false);
-        await BroadcastAsync(fight.Session, "[Boss] Lorde Gorgon prepara Fenda Sismica! Afaste-se do Boss em 3s!").ConfigureAwait(false);
+        await BroadcastAsync(fight.Session, "[Boss] Lord Gorgon prepara Fenda Sísmica! Afaste-se do Boss em 3s!").ConfigureAwait(false);
     }
 
     private static async Task StartPocasAsync(BossFight fight, long now)
@@ -472,7 +472,7 @@ public static partial class InstancedDungeonService
         });
 
         await BroadcastDungeonProtocolAsync(fight.Session, $"@@DG|AOE|{id}|safe|{spot.X}|{spot.Y}|3|3500").ConfigureAwait(false);
-        await BroadcastAsync(fight.Session, "[Boss] COLAPSO DA FORJA! Corra para o circulo DOURADO em 3.5s!").ConfigureAwait(false);
+        await BroadcastAsync(fight.Session, "[Boss] COLAPSO DA FORJA! Corra para o círculo DOURADO em 3.5s!").ConfigureAwait(false);
     }
 
     private static double TileDistance(int x1, int y1, int x2, int y2)

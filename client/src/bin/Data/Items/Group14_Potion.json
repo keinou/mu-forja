@@ -383,7 +383,7 @@
             "id": "Warp ke area yang sesuai setelah 3 detik",
             "ja": "3秒後該当地域に移動",
             "pl": "Teleportacja do wybranego obszaru za 3 sekundy",
-            "pt": "Warp para a área correspondente após 3 segundos",
+            "pt": "Teleporte para a área correspondente após 3 segundos",
             "ru": "Переместитесь в соответствующую область через 3 секунд.",
             "tl": "Warp sa kaukulang lugar pagkatapos ng 3 segundo",
             "uk": "Деформація до відповідної області через 3 секунд",
@@ -432,7 +432,7 @@
             "id": "[Rena/Zen/Permata/Barang]",
             "ja": "レナ・ゼン・宝石・アイテム",
             "pl": "[Rena/Zen/Klejnot/Przedmiot]",
-            "pt": "[Rena/Zen/Jóia/Item]",
+            "pt": "[Rena/Zen/Joia/Item]",
             "ru": "[Рена/Дзен/Драгоценный камень/Предмет]",
             "tl": "[Rena/Zen/Jewel/Item]",
             "uk": "[Rena/Zen/Jewel/Item]",
@@ -697,7 +697,7 @@
             "id": "Hati Pangeran Kegelapan",
             "ja": "英雄のマーク",
             "pl": "Serce Dark Lorda",
-            "pt": "Coração do Lorde das Trevas",
+            "pt": "Coração do Dark Lord",
             "ru": "Сердце Темного Лорда",
             "tl": "Puso ng Dark Lord",
             "uk": "Серце Темного Лорда",
@@ -845,7 +845,7 @@
             "id": "Ini digunakan untuk meningkatkan level item Anda hingga 6",
             "ja": "アイテムレベル6にUP時に使用",
             "pl": "Służy do podniesienia poziomu przedmiotu do 6",
-            "pt": "É usado para aumentar o nível do seu item até 6",
+            "pt": "É usado para aumentar o Level do seu item até 6",
             "ru": "Используется для повышения уровня вашего предмета до 6.",
             "tl": "Ginagamit ito upang taasan ang antas ng iyong item hanggang 6",
             "uk": "Він використовується для підвищення рівня вашого предмета до 6",
@@ -885,7 +885,7 @@
             "id": "Ini digunakan untuk meningkatkan level item Anda hingga 7,8,9",
             "ja": "アイテムレベル7、8、9にUP時使用",
             "pl": "Służy do podniesienia poziomu przedmiotu do 7,8,9",
-            "pt": "É usado para aumentar o nível do seu item até 7,8,9",
+            "pt": "É usado para aumentar o Level do seu item até 7,8,9",
             "ru": "Используется для повышения уровня вашего предмета до 7,8,9.",
             "tl": "Ginagamit ito upang mapataas ang antas ng iyong item hanggang 7,8,9",
             "uk": "Використовується для підвищення рівня вашого предмета до 7,8,9",
@@ -939,7 +939,7 @@
             "id": "Meningkatkan opsi item sebanyak 1 level",
             "ja": "アイテム追加オプションが一段階増加",
             "pl": "Zwiększa opcję przedmiotu o 1 poziom",
-            "pt": "Aumenta a opção de item em 1 nível",
+            "pt": "Aumenta a opção de item em 1 Level",
             "ru": "Увеличивает выбор предмета на 1 уровень.",
             "tl": "Pinapataas ng 1 level ang opsyon sa item",
             "uk": "Збільшує опцію предмета на 1 рівень",
@@ -1203,7 +1203,7 @@
             "id": "Digunakan untuk membuat buah yang meningkatkan statistik",
             "ja": "ステータスを上げる果実を作るときに使用",
             "pl": "Służy do tworzenia owoców zwiększających statystyki",
-            "pt": "Usado para criar frutas que aumentam as estatísticas",
+            "pt": "Usado para criar frutas que aumentam os atributos",
             "ru": "Используется для создания фруктов, повышающих характеристики.",
             "tl": "Ginagamit upang lumikha ng mga prutas na nagpapataas ng mga istatistika",
             "uk": "Використовується для створення фруктів, які підвищують характеристики",
@@ -1352,7 +1352,7 @@
         "de": "Träne der Elfe",
         "es": "Lágrima de Elfa",
         "pl": "Łza Elfa",
-        "pt": "Lágrima do elfo"
+        "pt": "Lágrima de Elf"
       },
       "nameForms": {
         "pl": {
@@ -3303,7 +3303,7 @@
             "es": "Sólo para uso del Señor Oscuro.",
             "id": "Penggunaan Pangeran Kegelapan saja.",
             "pl": "Tylko do użytku Dark Lorda.",
-            "pt": "Lorde das Trevas apenas para uso.",
+            "pt": "Uso exclusivo do Dark Lord.",
             "ru": "Используйте только Темного Лорда.",
             "tl": "Dark Lord gamitin lang.",
             "uk": "Темний Лорд використовувати тільки.",
@@ -3716,7 +3716,7 @@
             "id": "Minimal +10 - +15 peningkatan item level",
             "ja": "+10～+15レベル以上のアイテムアップグレード時",
             "pl": "Przy ulepszaniu przedmiotu na +10 – +15",
-            "pt": "Atualização mínima de item de nível +10 - +15",
+            "pt": "Atualização mínima de item de Level +10 - +15",
             "ru": "Минимум +10–+15 повышение уровня предмета.",
             "tl": "Pinakamababang +10 - +15 na antas ng pag-upgrade ng item",
             "uk": "Мінімальне підвищення рівня +10 - +15",
@@ -3748,7 +3748,7 @@
             "id": "+10~+15 Saat meningkatkan item level, harap letakkan di jendela kombinasi.",
             "ja": "+10~+15レベルアイテムのアップグレード時に合成ウィンドウに入れて使用",
             "pl": "+10~+15 Podczas ulepszania przedmiotu na poziomie proszę umieścić go w oknie kombinacji.",
-            "pt": "+10~+15 Ao atualizar o item de nível, coloque-o na janela de combinação.",
+            "pt": "+10~+15 Ao atualizar o item de Level, coloque-o na janela de combinação.",
             "ru": "+10~+15 При обновлении предмета уровня поместите его в окно комбинации.",
             "tl": "+10~+15 Kapag nag-a-upgrade ng item sa antas, mangyaring ilagay ito sa window ng kumbinasyon.",
             "uk": "+10~+15 Під час підвищення рівня предмета, будь ласка, помістіть його у вікно комбінацій.",
@@ -3828,7 +3828,7 @@
             "id": "Meningkatkan Kerusakan Luar Biasa sebesar 20%",
             "ja": "エクセレントダメージ20%上昇効果",
             "pl": "Zwiększa obrażenia doskonałe o 20%",
-            "pt": "Aumenta o Dano Excelente em 20%",
+            "pt": "Aumenta o Dano Excellent em 20%",
             "ru": "Увеличивает отличный урон на 20%",
             "tl": "Pinapataas ng 20% ang Napakahusay na Pinsala",
             "uk": "Збільшує чудову шкоду на 20%",
@@ -5423,7 +5423,7 @@
         "de": "Juwel der Erweiterung",
         "es": "Joya de Extensión",
         "pl": "Klejnot Rozszerzenia",
-        "pt": "Jóia de Extensão"
+        "pt": "Joia de Extensão"
       },
       "description": [
         {
@@ -5462,7 +5462,7 @@
         "de": "Juwel der Erhebung",
         "es": "Joya de Elevación",
         "pl": "Klejnot Wyniesienia",
-        "pt": "Jóia de Elevação"
+        "pt": "Joia de Elevação"
       },
       "description": [
         {
@@ -5488,7 +5488,7 @@
         "de": "Magischer Rucksack",
         "es": "Morral Mágico",
         "pl": "Magiczny plecak",
-        "pt": "Mochila Mágica"
+        "pt": "Inventário Mágico"
       },
       "width": 1,
       "height": 1,
@@ -5501,7 +5501,7 @@
         "de": "Tresorerweiterungs-Zertifikat",
         "es": "Certificado de Expansión de Bóveda",
         "pl": "Certyfikat powiększenia skrytki",
-        "pt": "Certificado de Expansão de Cofre"
+        "pt": "Certificado de Expansão de Baú"
       },
       "width": 1,
       "height": 1,

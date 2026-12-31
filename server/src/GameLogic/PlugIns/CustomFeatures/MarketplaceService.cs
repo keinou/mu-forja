@@ -72,7 +72,7 @@ internal static class MarketplaceService
                 {
                     if (player.Money <= 0)
                     {
-                        return ["Você não tem Zen na mochila."];
+                        return ["Você não tem Zen no inventário."];
                     }
 
                     quantity = player.Money;
@@ -88,7 +88,7 @@ internal static class MarketplaceService
                         && i.ItemSlot < InventoryConstants.FirstStoreItemSlotIndex);
                     if (count <= 0)
                     {
-                        return [$"Você não tem {currency} na mochila."];
+                        return [$"Você não tem {currency} no inventário."];
                     }
 
                     quantity = count;
@@ -143,24 +143,24 @@ internal static class MarketplaceService
 
         if (bagSlot is < 1 or > 64)
         {
-            return ["Slot inválido. Use o slot da mochila de 1 a 64 (itens equipados não podem ser vendidos)."];
+            return ["Slot inválido. Use o slot do inventário de 1 a 64 (itens equipados não podem ser vendidos)."];
         }
 
         var inventorySlot = (byte)(InventoryConstants.LastEquippableItemSlotIndex + bagSlot);
         var item = player.Inventory.GetItem(inventorySlot);
         if (item?.Definition is null)
         {
-            return [$"Não há item no slot {bagSlot} da mochila."];
+            return [$"Não há item no slot {bagSlot} do inventário."];
         }
 
         if (item.Definition.IsQuestItem)
         {
-            return ["Itens de quest não podem ser vendidos no mercado."];
+            return ["Itens de missão não podem ser vendidos no mercado."];
         }
 
         if (!item.Definition.IsTradable)
         {
-            return ["Este item não pode ser negociado."];
+            return ["Este item não pode ser vendido."];
         }
 
         var snapshot = MarketplaceItemCodec.Capture(item);
@@ -227,7 +227,7 @@ internal static class MarketplaceService
                 await transaction.RollbackAsync().ConfigureAwait(false);
                 await player.Inventory.AddItemAsync(inventorySlot, item).ConfigureAwait(false);
                 await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
-                return ["Não foi possível anunciar o item. Ele continua na sua mochila."];
+                return ["Não foi possível anunciar o item. Ele continua no seu inventário."];
             }
         }
 
@@ -368,7 +368,7 @@ internal static class MarketplaceService
         var inventory = player.Inventory!;
         if (currency == "zen" && (quantity > int.MaxValue || player.Money < quantity))
         {
-            return [$"Você não tem {quantity.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))} Zen na mochila."];
+            return [$"Você não tem {quantity.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))} Zen no inventário."];
         }
 
         var jewels = new List<Item>();
@@ -385,7 +385,7 @@ internal static class MarketplaceService
                 .ToList();
             if (quantity > int.MaxValue || jewels.Count < quantity)
             {
-                return [$"Você tem {jewels.Count} {currency} na mochila, mas pediu {quantity}."];
+                return [$"Você tem {jewels.Count} {currency} no inventário, mas pediu {quantity}."];
             }
         }
 
@@ -474,7 +474,7 @@ internal static class MarketplaceService
                 if (quantity > int.MaxValue || (long)player.Money + quantity > max)
                 {
                     await transaction.RollbackAsync().ConfigureAwait(false);
-                    return [$"O Zen ultrapassaria o limite da mochila ({max.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))})."];
+                    return [$"O Zen ultrapassaria o limite do inventário ({max.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))})."];
                 }
 
                 player.TryAddMoney((int)quantity);
@@ -504,7 +504,7 @@ internal static class MarketplaceService
                     if (!await inventory.AddItemAsync(item).ConfigureAwait(false))
                     {
                         await transaction.RollbackAsync().ConfigureAwait(false);
-                        return ["Espaço insuficiente na mochila."];
+                        return ["Espaço insuficiente no inventário."];
                     }
 
                     await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
@@ -708,7 +708,7 @@ internal static class MarketplaceService
             await InsertDeliveryAsync(connection, transaction, buyerAccountId, listingId, "purchase", itemName, itemJson).ConfigureAwait(false);
             await transaction.CommitAsync().ConfigureAwait(false);
             var label = itemLevel > 0 ? $"{itemName} +{itemLevel}" : itemName;
-            return [$"Compra concluída: {label} por {FormatPrice(price, currency)}.", "Use /market claim para receber o item na mochila."];
+            return [$"Compra concluída: {label} por {FormatPrice(price, currency)}.", "Use /market claim para receber o item no inventário."];
         }
     }
 
@@ -780,7 +780,7 @@ internal static class MarketplaceService
     {
         if (player.Inventory is null)
         {
-            return ["Mochila indisponível."];
+            return ["Inventário indisponível."];
         }
 
         var connection = await CustomDbHelper.TryOpenAsync(player.Logger).ConfigureAwait(false);
@@ -827,7 +827,7 @@ internal static class MarketplaceService
                 if (player.Inventory.CheckInvSpace(item) is not { } slot)
                 {
                     await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
-                    lines.Add($"Sem espaço na mochila para {delivery.Name}. Libere espaço e use /market claim de novo.");
+                    lines.Add($"Sem espaço no inventário para {delivery.Name}. Libere espaço e use /market claim de novo.");
                     break;
                 }
 
@@ -835,7 +835,7 @@ internal static class MarketplaceService
                 if (!await player.Inventory.AddItemAsync(slot, item).ConfigureAwait(false))
                 {
                     await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
-                    lines.Add($"Sem espaço na mochila para {delivery.Name}.");
+                    lines.Add($"Sem espaço no inventário para {delivery.Name}.");
                     break;
                 }
 

@@ -329,7 +329,7 @@ void CMuForjaJewelBankWindow::BindModel(Rml::DataModelConstructor& c, Model& mod
             for (const char* cur : {"bless", "soul", "chaos", "life", "creation"})
                 SendCommand(std::string("/jbank deposit ") + cur + " all");
             Model& m = m_View.GetModel();
-            m.status = "Depositando todas as joias da mochila...";
+            m.status = "Depositando todas as joias do inventário...";
             m_View.MarkDirty("status");
             StartFetch(900);
         });

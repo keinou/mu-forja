@@ -217,7 +217,7 @@ const std::vector<RecipeSpec>& GetRecipeCatalog()
             "Forja Asa Nv. 2 aleatória para classes clássicas e Summoner.", "",
             5000000, "", "Variavel (max. 90%)", true,
             {
-                AnyOf("Asa Nv. 1 (qualquer nível)", kFirstWings, 1, 0, 15, false),
+                AnyOf("Asa Nv. 1 (qualquer Level)", kFirstWings, 1, 0, 15, false),
                 Exact("Loch's Feather", 13, 14, 1, false, 0, 0),
                 Exact("Jewel of Chaos", 12, 15, 1),
                 AnyEquip("Item Excellent +4+ (opc.)", 0, 4, 15, false, true, false),
@@ -229,7 +229,7 @@ const std::vector<RecipeSpec>& GetRecipeCatalog()
             "Forja Cape of Lord (DL) ou Cape of Fighter (RF).", "",
             5000000, "", "Variavel (max. 90%)", true,
             {
-                AnyOf("Asa Nv. 1 (qualquer nível)", kFirstWings, 1, 0, 15, false),
+                AnyOf("Asa Nv. 1 (qualquer Level)", kFirstWings, 1, 0, 15, false),
                 Exact("Crest of Monarch", 13, 14, 1, false, 1, 1),
                 Exact("Jewel of Chaos", 12, 15, 1),
                 AnyEquip("Item Excellent +4+ (opc.)", 0, 4, 15, false, true, false),
@@ -323,7 +323,7 @@ const std::vector<RecipeSpec>& GetRecipeCatalog()
         // ==================== EVENTOS ====================
         {
             8, "Eventos", "Convite Blood Castle", "80%",
-            "Cria Invisibility Cloak (+1 a +8) usando Scroll e Bone do mesmo nivel.", "",
+            "Cria Invisibility Cloak (+1 a +8) usando Scroll e Bone do mesmo Level.", "",
             50000, "50k a 1.05M Zen", "Base: 80%", true,
             {
                 Exact("Scroll of Archangel", 13, 16, 1),
@@ -333,7 +333,7 @@ const std::vector<RecipeSpec>& GetRecipeCatalog()
         },
         {
             2, "Eventos", "Convite Devil Square", "60~80%",
-            "Cria Devil's Invitation (+1 a +7) usando Eye e Key do mesmo nivel.", "",
+            "Cria Devil's Invitation (+1 a +7) usando Eye e Key do mesmo Level.", "",
             100000, "100k a 2M Zen", "Base: 60% a 80%", true,
             {
                 Exact("Devil's Eye", 14, 17, 1),

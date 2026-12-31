@@ -21,6 +21,7 @@ O monorepo fica em `D:\dev\mu-forja` (KarczevskiPC) e é versionado em `https://
 ### Idioma
 
 - Interface, mensagens in-game, site e documentação: **Português (PT-BR)** com acentuação correta (`Só craftáveis`, `Poção`, `Opção`, `Inventário`, `Baús`).
+- Vocabulário PT-BR: seguir [docs/glossario-ptbr.md](./docs/glossario-ptbr.md). Menu, nunca Cardápio. Grupo, nunca Festa. Guild, Level, Excellent e os nomes de eventos e mapas de MU ficam em inglês. O mapa clássico é Dungeon.
 - Arquivos de texto, RML/RCSS, scripts e Markdown devem ser salvos em **UTF-8 sem BOM**. Sempre conferir o encoding depois de editar (acentos virando `Ã§`, `?` ou sumindo indicam encoding errado).
 
 ---

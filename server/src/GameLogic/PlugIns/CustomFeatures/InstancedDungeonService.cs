@@ -39,7 +39,7 @@ public static partial class InstancedDungeonService
 
     /// <summary>The single boss of the Cripta da Forja on every tier.</summary>
     private const ushort UnifiedBossNumber = 18; // Gorgon
-    private const string UnifiedBossName = "Lorde Gorgon";
+    private const string UnifiedBossName = "Lord Gorgon";
 
     /// <summary>
     /// The same three crypt waves on every tier: skeletons, hounds/bulls/knights, death gorgons and cursed casters.
@@ -55,11 +55,11 @@ public static partial class InstancedDungeonService
     // the boss uses an absolute BossHealth. Damage/Defense/Rate multipliers apply to both.
     private static readonly DungeonTierSpec[] Tiers =
     [
-        new(1, "Normal", "3–5+ Resets (Solo) · Lv 350+ (Party)", 3.5, 450_000, 6.0, 8.0, 2.0, 8, UnifiedBossNumber, UnifiedBossName),
-        new(2, "Veterano", "8–10+ Resets (Solo) · 5+ Resets (Party)", 8.0, 1_200_000, 13.2, 17.6, 2.6, 10, UnifiedBossNumber, UnifiedBossName),
-        new(3, "Pesadelo", "15+ Resets (Solo) · 10+ Resets (Party)", 16.0, 2_800_000, 21.0, 28.0, 3.4, 12, UnifiedBossNumber, UnifiedBossName),
-        new(4, "Inferno", "22+ Resets (Solo) · 15+ Resets (Party)", 30.0, 6_000_000, 30.0, 40.0, 4.4, 14, UnifiedBossNumber, UnifiedBossName),
-        new(5, "Mítico", "28–30 Resets (Quase Full) · 22+ Resets (Party)", 55.0, 12_000_000, 42.0, 56.0, 5.5, 15, UnifiedBossNumber, UnifiedBossName),
+        new(1, "Normal", "3–5+ Resets (Solo) · Lv 350+ (Grupo)", 3.5, 450_000, 6.0, 8.0, 2.0, 8, UnifiedBossNumber, UnifiedBossName),
+        new(2, "Veterano", "8–10+ Resets (Solo) · 5+ Resets (Grupo)", 8.0, 1_200_000, 13.2, 17.6, 2.6, 10, UnifiedBossNumber, UnifiedBossName),
+        new(3, "Pesadelo", "15+ Resets (Solo) · 10+ Resets (Grupo)", 16.0, 2_800_000, 21.0, 28.0, 3.4, 12, UnifiedBossNumber, UnifiedBossName),
+        new(4, "Inferno", "22+ Resets (Solo) · 15+ Resets (Grupo)", 30.0, 6_000_000, 30.0, 40.0, 4.4, 14, UnifiedBossNumber, UnifiedBossName),
+        new(5, "Mítico", "28–30 Resets (Quase Full) · 22+ Resets (Grupo)", 55.0, 12_000_000, 42.0, 56.0, 5.5, 15, UnifiedBossNumber, UnifiedBossName),
     ];
 
     /// <summary>
@@ -102,7 +102,7 @@ public static partial class InstancedDungeonService
 
         if (PlayerSessions.ContainsKey(leader.SelectedCharacter.GetId()))
         {
-            await leader.ShowBlueMessageAsync("[Dungeon] Você já está em uma dungeon. Use /dungeon leave para sair.").ConfigureAwait(false);
+            await leader.ShowBlueMessageAsync("[Dungeon] Você já está em uma Dungeon. Use /dungeon leave para sair.").ConfigureAwait(false);
             return;
         }
 
@@ -181,7 +181,7 @@ public static partial class InstancedDungeonService
             Y2 = 100,
         };
 
-        var modeLabel = participants.Count > 1 ? $"Party ({participants.Count})" : "Solo";
+        var modeLabel = participants.Count > 1 ? $"Grupo ({participants.Count})" : "Solo";
         foreach (var p in participants)
         {
             try
@@ -340,12 +340,12 @@ public static partial class InstancedDungeonService
             {
                 var text = runEnds
                     ? "[Dungeon] Você morreu — a run foi encerrada."
-                    : "[Dungeon] Você morreu e foi removido da dungeon. O restante da party continua a run.";
+                    : "[Dungeon] Você morreu e foi removido da Dungeon. O restante do grupo continua a run.";
                 await player.ShowBlueMessageAsync(text).ConfigureAwait(false);
             }
             else
             {
-                await player.ShowBlueMessageAsync("[Dungeon] Você saiu do mapa da dungeon — sua participação na run foi encerrada.").ConfigureAwait(false);
+                await player.ShowBlueMessageAsync("[Dungeon] Você saiu do mapa da Dungeon — sua participação na run foi encerrada.").ConfigureAwait(false);
             }
         }
 
@@ -366,7 +366,7 @@ public static partial class InstancedDungeonService
             await SendDungeonProtocolAsync(p, "@@DG|CLEAR").ConfigureAwait(false);
             if (!p.PlayerState.CurrentState.IsDisconnectedOrFinished())
             {
-                await p.ShowBlueMessageAsync("[Dungeon] Não restam jogadores vivos na dungeon — a run foi encerrada.").ConfigureAwait(false);
+                await p.ShowBlueMessageAsync("[Dungeon] Não restam jogadores vivos na Dungeon — a run foi encerrada.").ConfigureAwait(false);
             }
         }
 
@@ -392,7 +392,7 @@ public static partial class InstancedDungeonService
         {
             if (warpToLorencia)
             {
-                await player.ShowBlueMessageAsync("[Dungeon] Você não está em nenhuma dungeon no momento.").ConfigureAwait(false);
+                await player.ShowBlueMessageAsync("[Dungeon] Você não está em nenhuma Dungeon no momento.").ConfigureAwait(false);
             }
 
             return;
@@ -1217,7 +1217,7 @@ public static partial class InstancedDungeonService
                     OwnerOnly = true,
                 };
                 await player.CurrentMap.AddAsync(dropped).ConfigureAwait(false);
-                await player.ShowBlueMessageAsync($"[Dungeon] Mochila cheia: {DescribeDropped(item)} foi deixado no chão aos seus pés.").ConfigureAwait(false);
+                await player.ShowBlueMessageAsync($"[Dungeon] Inventário cheio: {DescribeDropped(item)} foi deixado no chão aos seus pés.").ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -1283,14 +1283,14 @@ public static partial class InstancedDungeonService
         if (roll.WingMaterial is not null)
         {
             var stored = await GiveOrQueueDropAsync(player, roll.WingMaterial).ConfigureAwait(false);
-            var where = stored ? "foi para sua mochila" : "irá para o chão em Lorencia (mochila cheia)";
+            var where = stored ? "foi para o seu inventário" : "irá para o chão em Lorencia (inventário cheio)";
             await ShowGoldenAsync(player, $"[Dungeon] DROP RARO: {roll.WingMaterialLabel} {where}!").ConfigureAwait(false);
         }
 
         if (roll.Excellent is not null)
         {
             var stored = await GiveOrQueueDropAsync(player, roll.Excellent).ConfigureAwait(false);
-            var where = stored ? "foi para sua mochila" : "irá para o chão em Lorencia (mochila cheia)";
+            var where = stored ? "foi para o seu inventário" : "irá para o chão em Lorencia (inventário cheio)";
             await ShowGoldenAsync(player, $"[Dungeon] DROP RARO: {roll.ExcellentLabel} {where}!").ConfigureAwait(false);
         }
     }

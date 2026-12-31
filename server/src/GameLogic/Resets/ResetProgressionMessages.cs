@@ -38,7 +38,7 @@ internal static class ResetProgressionMessages
     {
         var vip = vipDiscount > 0 ? $" (VIP -{(vipDiscount * 100).ToString("0", CultureInfo.InvariantCulture)}%)" : string.Empty;
         var limit = resetLimit is > 0 ? $"/{resetLimit}" : string.Empty;
-        return $"Próximo reset #{progression.NextResetCount}{limit}: custo {progression.RequiredZen.ToString("N0", PtBr)} Zen{vip}, nivel {progression.RequiredLevel}, concede {progression.PointsForReset.ToString("N0", PtBr)} pontos ({progression.TotalPointsAfterReset.ToString("N0", PtBr)} acumulados). Atual: {DescribeBracket(currentResets)}.";
+        return $"Próximo reset #{progression.NextResetCount}{limit}: custo {progression.RequiredZen.ToString("N0", PtBr)} Zen{vip}, Level {progression.RequiredLevel}, concede {progression.PointsForReset.ToString("N0", PtBr)} pontos ({progression.TotalPointsAfterReset.ToString("N0", PtBr)} acumulados). Atual: {DescribeBracket(currentResets)}.";
     }
 
     /// <summary>

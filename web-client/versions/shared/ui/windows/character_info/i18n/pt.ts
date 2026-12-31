@@ -35,6 +35,6 @@ export default {
   'characterInfo.title': 'Personagem',
   'characterInfo.close': 'Fechar (C)',
   'characterInfo.quest': 'Missão (T)',
-  'characterInfo.pet': 'Mascote',
+  'characterInfo.pet': 'Pet',
   'characterInfo.masterTree': 'Árvore de mestre (A)',
 } satisfies Partial<Record<keyof typeof en, string>>;
