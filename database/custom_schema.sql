@@ -567,3 +567,51 @@ ALTER TABLE ONLY custom.character_bestiary
 
 \unrestrict aFpALNVX3SQRrV8V4PyZR9nDqtrKMaK5t7U86C9wbBC7sx4BwOoQAIU0w5iCEL7
 
+-- Árvore Passiva da Forja (PoE-style passive skill tree)
+CREATE TABLE IF NOT EXISTS custom.passive_tree_node (
+  node_id      smallint PRIMARY KEY,
+  code         text NOT NULL UNIQUE,
+  kind         text NOT NULL CHECK (kind IN ('start','small','notable','keystone','socket')),
+  name         text NOT NULL,
+  region       text NOT NULL,
+  class_start  text NULL,
+  x            real NOT NULL,
+  y            real NOT NULL,
+  description  text NOT NULL DEFAULT '',
+  enabled      boolean NOT NULL DEFAULT true,
+  tree_version int  NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS custom.passive_tree_edge (
+  node_a smallint NOT NULL REFERENCES custom.passive_tree_node(node_id) ON DELETE CASCADE,
+  node_b smallint NOT NULL REFERENCES custom.passive_tree_node(node_id) ON DELETE CASCADE,
+  PRIMARY KEY (node_a, node_b)
+);
+
+CREATE TABLE IF NOT EXISTS custom.passive_tree_effect (
+  node_id    smallint NOT NULL REFERENCES custom.passive_tree_node(node_id) ON DELETE CASCADE,
+  stat_key   text NOT NULL,
+  value      real NOT NULL,
+  aggregate  text NOT NULL CHECK (aggregate IN ('AddRaw','Multiplicate')),
+  pvp_factor real NOT NULL DEFAULT 0.5,
+  PRIMARY KEY (node_id, stat_key)
+);
+
+CREATE TABLE IF NOT EXISTS custom.character_passive_node (
+  character_id uuid NOT NULL,
+  node_id      smallint NOT NULL REFERENCES custom.passive_tree_node(node_id) ON DELETE CASCADE,
+  allocated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (character_id, node_id)
+);
+
+CREATE TABLE IF NOT EXISTS custom.character_passive_state (
+  character_id       uuid PRIMARY KEY,
+  full_respecs       int NOT NULL DEFAULT 0,
+  respecs_today      int NOT NULL DEFAULT 0,
+  respec_day         date NULL,
+  launch_refund_used boolean NOT NULL DEFAULT false,
+  last_change_at     timestamptz NULL,
+  tree_version       int NOT NULL DEFAULT 1
+);
+
+CREATE INDEX IF NOT EXISTS idx_character_passive_node_char ON custom.character_passive_node(character_id);

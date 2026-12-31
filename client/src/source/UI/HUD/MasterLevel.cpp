@@ -545,6 +545,11 @@ void mu::ui::window::CMasterLevel::BindRmlModel(Rml::DataModelConstructor& c, Ma
                         });
     c.BindEventCallback("master_close", [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                         { g_pNewUISystem->Hide(mu::ui::window::INTERFACE_MASTER_LEVEL); });
+    c.BindEventCallback("master_open_forja_tree", [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
+                        {
+                            g_pNewUISystem->Hide(mu::ui::window::INTERFACE_MASTER_LEVEL);
+                            g_pNewUISystem->Show(mu::ui::window::INTERFACE_MUFORJA_PASSIVE_TREE);
+                        });
 }
 
 void mu::ui::window::CMasterLevel::BuildRmlUi()

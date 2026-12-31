@@ -37,6 +37,12 @@ public class DamageReflectionPlugIn : IAttackableGotHitPlugIn
         var attackableAttacker = attacker is AttackerSurrogate surrogate ? surrogate.Owner : (IAttackable)attacker;
 
         var reflectPercentage = attributes[Stats.DamageReflection];
+        var defenderTree = defender is Player defPlayer ? MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeService.GetCombatProfile(defPlayer) : null;
+        if (attackableAttacker is Player && defenderTree is not null && defenderTree.ReflectPvm > defenderTree.ReflectPvp)
+        {
+            reflectPercentage = Math.Max(0f, reflectPercentage - (defenderTree.ReflectPvm - defenderTree.ReflectPvp));
+        }
+
         if (reflectPercentage > 0)
         {
             HitReflector.ReflectAfterDelay(defender, attackableAttacker, hitInfo.TotalDamage * reflectPercentage);
@@ -46,6 +52,10 @@ public class DamageReflectionPlugIn : IAttackableGotHitPlugIn
         {
             // Raven does not cause full reflect.
             var fullReflectChance = attributes[Stats.FullyReflectDamageAfterHitChance];
+            if (attackableAttacker is Player && defenderTree is not null && defenderTree.FullReflectPvm > defenderTree.FullReflectPvp)
+            {
+                fullReflectChance = Math.Max(0f, fullReflectChance - (defenderTree.FullReflectPvm - defenderTree.FullReflectPvp));
+            }
             if (fullReflectChance > 0 && Rand.NextRandomBool(fullReflectChance))
             {
                 var reflectedDamage = attackableAttacker is Player

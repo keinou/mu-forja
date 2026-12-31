@@ -1,0 +1,74 @@
+<rml>
+<head>
+	<title>ÁRVORE PASSIVA DA FORJA</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="mu_forja_passive_tree.rcss"/>
+</head>
+<body>
+	<div id="panel" data-model="mu_forja_passive_tree">
+		<div class="mf-frame mf-frame-back"></div>
+		<div class="mf-frame mf-frame-top"></div>
+		<div class="mf-frame mf-frame-middle"></div>
+		<div class="mf-frame mf-frame-bottom"></div>
+		<div class="mf-frame mf-frame-titlebar"></div>
+		<div class="mf-title">ÁRVORE PASSIVA DA FORJA</div>
+		<div class="mf-close" data-event-click="pt_close()"></div>
+
+		<div class="pt-header">
+			<span class="gold-lg">Classe: {{class_code}}</span>
+			<span class="pt-pill">Pontos: <span class="gold">{{points_text}}</span></span>
+			<span class="pt-pill">Restantes: <span class="amber">{{remaining_text}}</span></span>
+			<span class="dim">{{sources_text}}</span>
+			<span class="spacer"></span>
+			<span class="mf-btn small" data-event-click="pt_zoom_in()">+</span>
+			<span class="mf-btn small" data-event-click="pt_zoom_out()">-</span>
+			<span class="mf-btn small" data-event-click="pt_center()">Início</span>
+			<span class="mf-btn small" data-event-click="pt_fit()">Tudo</span>
+		</div>
+
+		<div class="pt-body">
+			<div id="pt-viewport"
+				data-event-mousedown="pt_vp_down"
+				data-event-mousemove="pt_vp_move"
+				data-event-mouseup="pt_vp_up"
+				data-event-mouseout="pt_vp_up"
+				data-event-mousescroll="pt_vp_wheel">
+				<div data-for="e : edges" data-attr-class="e.cls" data-attr-style="e.style"></div>
+				<div data-for="n : nodes"
+					data-attr-class="n.cls"
+					data-attr-style="n.style"
+					data-event-mouseover="pt_node_hover(n.id)"
+					data-event-click="pt_node_click(n.id)">{{n.label}}</div>
+			</div>
+
+			<div class="pt-side">
+				<div class="pt-card">
+					<div class="pt-card-title">{{sel_name}}</div>
+					<div class="pt-card-sub">{{sel_kind}}</div>
+					<div class="pt-card-desc">{{sel_desc}}</div>
+					<div class="pt-card-act">{{sel_action}}</div>
+					<div class="pt-btn-row">
+						<span class="mf-btn" data-class-hidden="!sel_can_alloc" data-event-click="pt_alloc_sel()">Alocar (1 pt)</span>
+						<span class="mf-btn danger" data-class-hidden="!sel_can_remove" data-event-click="pt_remove_sel()">{{remove_cost_text}}</span>
+					</div>
+				</div>
+
+				<div class="pt-legend">
+					<div class="pt-leg-title">Legenda</div>
+					<div class="pt-leg-row">Dourado: Alocado / Início</div>
+					<div class="pt-leg-row">Âmbar tracejado: Disponível</div>
+					<div class="pt-leg-row">Carmesim: Keystone (troca real)</div>
+					<div class="pt-leg-row">Losango: Engaste (fase 4)</div>
+					<div class="pt-leg-row dim">PvP: bônus ofensivos pela metade</div>
+				</div>
+
+				<div class="pt-respec-box">
+					<span class="mf-btn danger full" data-event-click="pt_full_respec()">{{full_respec_text}}</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="pt-footer" data-class-warn="status_warn">{{status_text}}</div>
+	</div>
+</body>
+</rml>

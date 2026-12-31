@@ -252,6 +252,12 @@ bool mu::ui::window::CHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
+    else if (mu::ui::window::IsPress(VK_OEM_4))
+    {
+        g_pNewUISystem->Toggle(mu::ui::window::INTERFACE_MUFORJA_PASSIVE_TREE);
+        PlayBuffer(SOUND_CLICK01);
+        return false;
+    }
     else if (gMapManager.InChaosCastle() == false && mu::ui::window::IsPress('D'))
     {
         // MU FORJA: D toggles the standalone Dungeon Finder window (reached only past the same text-input / chat-focus guards as J, I, C).

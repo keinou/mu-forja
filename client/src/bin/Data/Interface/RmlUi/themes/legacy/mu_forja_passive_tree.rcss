@@ -1,0 +1,192 @@
+/* MU FORJA - Árvore Passiva da Forja (tecla [ ou botão na janela Master).
+   Paleta MU Online autêntica: obsidiana, bronze, dourado (#ffd257), creme (#e8dcc0),
+   âmbar (#f5a623), carmesim (#d85a44). ZERO texto verde. */
+body { pointer-events: none; font-family: "token(font-body)"; }
+
+#panel {
+	position: absolute;
+	left: 50%;
+	top: 12dp;
+	width: 780dp;
+	height: 446dp;
+	margin-left: -390dp;
+	pointer-events: auto;
+	color: #e8dcc0;
+	font-size: 10dp;
+	display: flex;
+	flex-direction: column;
+	padding: 46dp 22dp 36dp 22dp;
+	box-sizing: border-box;
+}
+
+@spritesheet mf-cap-top-sheet    { src: "../../../newui_msgbox_top.tga";    mf-cap-top:    0px 0px 230px 67px; mf-cap-top-inner:    12px 12px 206px 43px; }
+@spritesheet mf-cap-middle-sheet { src: "../../../newui_msgbox_middle.tga"; mf-cap-middle: 0px 0px 230px 15px; mf-cap-middle-inner: 12px  4px 206px  7px; }
+@spritesheet mf-cap-bottom-sheet { src: "../../../newui_msgbox_bottom.tga"; mf-cap-bottom: 0px 0px 230px 50px; mf-cap-bottom-inner: 12px 12px 206px 26px; }
+@spritesheet mf-back-sheet       { src: "../../../newui_msgbox_back.jpg";   mf-back:       0px 0px 222px 250px; }
+@spritesheet mf-titlebar-sheet   { src: "../../../newui_Message_03.tga";    mf-titlebar:   0px 0px 230px 67px; mf-titlebar-inner:   12px 12px 206px 43px; }
+@spritesheet mf-exit-sheet       { src: "../../../newui_exit_00.tga";       mf-exit:       0px 0px 36px 29px; }
+
+.mf-frame { position: absolute; pointer-events: none; z-index: -1; }
+.mf-frame-back     { left: 4dp; right: 4dp; top: 5dp; bottom: 5dp; decorator: image(mf-back repeat left top); }
+.mf-frame-top      { left: 0; right: 0; top: 0; height: 67dp; decorator: ninepatch(mf-cap-top, mf-cap-top-inner); }
+.mf-frame-middle   { left: 0; right: 0; top: 67dp; bottom: 50dp; decorator: ninepatch(mf-cap-middle, mf-cap-middle-inner); }
+.mf-frame-bottom   { left: 0; right: 0; bottom: 0; height: 50dp; decorator: ninepatch(mf-cap-bottom, mf-cap-bottom-inner); }
+.mf-frame-titlebar { left: 0; right: 0; top: 0; height: 67dp; decorator: ninepatch(mf-titlebar, mf-titlebar-inner); }
+
+.mf-title {
+	position: absolute;
+	left: 0; right: 0; top: 13dp;
+	text-align: center;
+	font-weight: bold;
+	font-size: 13dp;
+	color: #f4efe4;
+	pointer-events: none;
+}
+
+.mf-close {
+	position: absolute;
+	left: 20dp; bottom: 8dp;
+	width: 36dp; height: 29dp;
+	cursor: pointer;
+	decorator: image(mf-exit);
+}
+
+.pt-header {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 8dp;
+	margin-bottom: 6dp;
+	padding-bottom: 4dp;
+	border-bottom: 1dp #5c4c33;
+}
+
+.gold-lg { color: #ffd257; font-weight: bold; font-size: 11dp; }
+.gold { color: #ffd257; font-weight: bold; }
+.amber { color: #f5a623; font-weight: bold; }
+.dim { color: #a89980; }
+.spacer { flex: 1; }
+
+.pt-pill {
+	display: inline-block;
+	background-color: #18130d;
+	border: 1dp #5c4c33;
+	padding: 2dp 6dp;
+	color: #e8dcc0;
+}
+
+.mf-btn {
+	display: inline-block;
+	background-color: #2b2114;
+	border: 1dp #8c7040;
+	color: #ffd257;
+	padding: 3dp 8dp;
+	font-weight: bold;
+	cursor: pointer;
+	text-align: center;
+}
+.mf-btn:hover { background-color: #3d2e1b; border-color: #ffd257; }
+.mf-btn.small { padding: 2dp 6dp; font-size: 9dp; }
+.mf-btn.danger { background-color: #2e1512; border-color: #9e3d2c; color: #f0b090; }
+.mf-btn.danger:hover { background-color: #451e19; border-color: #d85a44; }
+.mf-btn.full { display: block; width: 100%; box-sizing: border-box; }
+.hidden { display: none; }
+
+.pt-body {
+	display: flex;
+	flex-direction: row;
+	gap: 10dp;
+	flex: 1;
+}
+
+#pt-viewport {
+	position: relative;
+	width: 496dp;
+	height: 316dp;
+	background-color: #0d0a07;
+	border: 1dp #6e5735;
+	overflow: hidden;
+	cursor: move;
+}
+
+.pt-edge {
+	position: absolute;
+	height: 2dp;
+	background-color: #4d3c27;
+	transform-origin: 0% 50%;
+	pointer-events: none;
+}
+.pt-edge.on {
+	height: 3dp;
+	background-color: #e8c670;
+}
+
+.pt-node {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	font-size: 8dp;
+	font-weight: bold;
+	color: #140f09;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.pt-node.k-small { background-color: #6b522e; border: 1dp #2a2014; }
+.pt-node.k-notable { background-color: #8c6628; border: 2dp #c8963e; }
+.pt-node.k-keystone { background-color: #5c2219; border: 2dp #b5432f; }
+.pt-node.k-socket { background-color: #2b2318; border: 2dp #9e8a66; border-radius: 2dp; transform: rotate(45deg); }
+.pt-node.k-start { background-color: #3d301d; border: 2dp #7a623c; color: #a89980; }
+.pt-node.k-start.my-start { background-color: #ffd257; border: 2dp #fff2c2; color: #140f09; }
+
+.pt-node.avail { border-color: #f5a623; }
+.pt-node.on { background-color: #ffd257; border-color: #fff2c2; }
+.pt-node.k-keystone.on { background-color: #d85a44; border-color: #ffd257; }
+.pt-node.k-socket.on { background-color: #d9c7a0; border-color: #ffd257; }
+.pt-node.sel { border-color: #ffffff; }
+
+.pt-side {
+	display: flex;
+	flex-direction: column;
+	gap: 8dp;
+	width: 224dp;
+}
+
+.pt-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4dp;
+	background-color: #15100b;
+	border: 1dp #6e5735;
+	padding: 8dp;
+	min-height: 148dp;
+}
+.pt-card-title { display: block; color: #ffd257; font-weight: bold; font-size: 11dp; }
+.pt-card-sub { display: block; color: #a89980; font-size: 9dp; }
+.pt-card-desc { display: block; color: #e8dcc0; font-size: 10dp; margin-top: 2dp; }
+.pt-card-act { display: block; color: #f5a623; font-size: 9dp; margin-top: 4dp; }
+.pt-btn-row { display: flex; flex-direction: row; gap: 6dp; margin-top: 6dp; }
+
+.pt-legend {
+	display: flex;
+	flex-direction: column;
+	gap: 2dp;
+	background-color: #120e09;
+	border: 1dp #4d3c27;
+	padding: 6dp 8dp;
+}
+.pt-leg-title { display: block; color: #e8c670; font-weight: bold; font-size: 9dp; margin-bottom: 2dp; }
+.pt-leg-row { display: block; color: #c7bba4; font-size: 8.5dp; }
+
+.pt-respec-box { display: block; margin-top: auto; }
+
+.pt-footer {
+	display: block;
+	margin-top: 5dp;
+	padding-left: 44dp;
+	color: #c7bba4;
+	font-size: 9dp;
+}
+.pt-footer.warn { color: #e0704f; font-weight: bold; }

@@ -1,4 +1,4 @@
-﻿// <copyright file="Player.cs" company="MUnique">
+// <copyright file="Player.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -1211,14 +1211,28 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return false;
         }
 
-        if (skill.ConsumeRequirements.Any(r => this.GetRequiredValue(r, skillEntry) > this.Attributes![r.Attribute]))
+        var bloodPact = MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeService.HasKeystone(this, MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.BloodPact);
+        foreach (var requirement in skill.ConsumeRequirements)
         {
-            return false;
+            var cost = this.GetRequiredValue(requirement, skillEntry);
+            if (bloodPact && requirement.Attribute == Stats.CurrentMana)
+            {
+                if (cost + 1 >= this.Attributes![Stats.CurrentHealth])
+                {
+                    return false;
+                }
+            }
+            else if (cost > this.Attributes![requirement.Attribute])
+            {
+                return false;
+            }
         }
 
         foreach (var requirement in skill.ConsumeRequirements)
         {
-            this.Attributes![requirement.Attribute] -= this.GetRequiredValue(requirement, skillEntry);
+            var cost = this.GetRequiredValue(requirement, skillEntry);
+            var targetAttr = bloodPact && requirement.Attribute == Stats.CurrentMana ? Stats.CurrentHealth : requirement.Attribute;
+            this.Attributes![targetAttr] -= cost;
         }
 
         return true;

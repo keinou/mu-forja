@@ -120,3 +120,17 @@
 .node.rank-8 { top: 342px; }
 .node.rank-9 { top: 383px; }
 .node.rank-10 { top: 424px; }
+
+#forja_tree_btn {
+	position: absolute;
+	left: 510px;
+	top: 8px;
+	padding: 2px 6px;
+	background-color: #2b2114;
+	border: 1px #8c7040;
+	color: #ffd257;
+	font-size: 8px;
+	font-weight: bold;
+	cursor: pointer;
+}
+#forja_tree_btn:hover { background-color: #3d2e1b; border-color: #ffd257; }

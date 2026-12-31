@@ -344,6 +344,11 @@ bool CSystem::LoadMainSceneInterface()
     {
         return false;
     }
+    m_pMuForjaPassiveTreeWindow = new CMuForjaPassiveTreeWindow;
+    if (m_pMuForjaPassiveTreeWindow->Create(m_pNewUIMng) == false)
+    {
+        return false;
+    }
 
     m_pNewKanturuInfoWindow = new CKanturuInfoWindow;
     if (m_pNewKanturuInfoWindow->Create(m_pNewUIMng) == false)
@@ -670,6 +675,7 @@ void CSystem::UnloadMainSceneInterface()
     SAFE_DELETE(m_pMuForjaJewelBankWindow);
     SAFE_DELETE(m_pChaosRecipeBookWindow);
     SAFE_DELETE(m_pMuForjaDungeonWindow);
+    SAFE_DELETE(m_pMuForjaPassiveTreeWindow);
     SAFE_DELETE(m_pNewCharacterInfoWindow);
     SAFE_DELETE(m_pNewPurchaseShopInventory);
     SAFE_DELETE(m_pNewMyShopInventory);

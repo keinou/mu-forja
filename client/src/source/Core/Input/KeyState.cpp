@@ -64,6 +64,7 @@ SDL_Scancode VkToScancode(int vk)
             case VK_F12:     return SDL_SCANCODE_F12;
             case VK_SNAPSHOT: return SDL_SCANCODE_PRINTSCREEN;
             case VK_MENU:    return SDL_SCANCODE_LALT;
+            case VK_OEM_4:   return SDL_SCANCODE_LEFTBRACKET;
             default:         return SDL_SCANCODE_UNKNOWN;
             }
     // clang-format on

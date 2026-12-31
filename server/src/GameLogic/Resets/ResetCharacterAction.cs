@@ -94,6 +94,7 @@ public class ResetCharacterAction
 
         this._player.Attributes[Stats.Resets] = resetProgression.NextResetCount;
         await BattlePassService.RecordResetAsync(this._player).ConfigureAwait(false);
+        await PassiveTreeService.SendStateAsync(this._player).ConfigureAwait(false);
         this._player.Attributes[Stats.Level] = configuration.LevelAfterReset;
         this._player.SelectedCharacter.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
         this.UpdateStats(configuration, resetProgression);

@@ -39,6 +39,7 @@
 				<span class="text node-level counter-scaled" data-style-font-size="text_px + 'px'">{{node.level_text}}</span>
 			</div>
 
+			<div id="forja_tree_btn" data-event-click="master_open_forja_tree">Árvore da Forja [[]</div>
 			<div id="close" data-event-click="master_close" data-attr-data-hint="close_hint"></div>
 
 			<span id="class_name" class="text head-text counter-scaled" data-style-font-size="text_px + 'px'">{{class_name_text}}</span>

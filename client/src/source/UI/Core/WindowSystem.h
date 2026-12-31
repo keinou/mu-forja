@@ -31,6 +31,7 @@
 #include "UI/MuForja/MuForjaJewelBankWindow.h"
 #include "UI/MuForja/ChaosRecipeBookWindow.h"
 #include "UI/MuForja/MuForjaDungeonWindow.h"
+#include "UI/MuForja/MuForjaPassiveTreeWindow.h"
 #include "UI/Party/PartyInfoWindow.h"
 #include "UI/Party/PartyListWindow.h"
 #include "UI/Quests/NPCQuest.h"
@@ -178,6 +179,7 @@ namespace mu::ui::window
         CMuForjaJewelBankWindow* m_pMuForjaJewelBankWindow = nullptr;
         CChaosRecipeBookWindow* m_pChaosRecipeBookWindow = nullptr;
         CMuForjaDungeonWindow* m_pMuForjaDungeonWindow = nullptr;
+        CMuForjaPassiveTreeWindow* m_pMuForjaPassiveTreeWindow = nullptr;
         CPartyInfoWindow* m_pNewPartyInfoWindow;
         CPartyListWindow* m_pNewPartyListWindow;
         CNPCQuest* m_pNewNPCQuest;

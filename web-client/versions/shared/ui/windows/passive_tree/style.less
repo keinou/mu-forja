@@ -1,0 +1,484 @@
+/* MU FORJA — Árvore Passiva da Forja (obsidian / bronze / gold — ZERO green text) */
+.pt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(6, 5, 4, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e8dcc0;
+  pointer-events: auto;
+}
+
+.pt-window {
+  width: min(1240px, 95vw);
+  height: min(780px, 92vh);
+  background: linear-gradient(180deg, #1b140d 0%, #100c08 100%);
+  border: 2px solid #8c7040;
+  box-shadow: 0 0 0 1px #2b2013 inset, 0 24px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #2a1f13 0%, #19120b 100%);
+  border-bottom: 1px solid #6e5530;
+  gap: 14px;
+}
+
+.pt-title-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pt-crest {
+  color: #ffd257;
+  font-size: 20px;
+}
+
+.pt-title {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 1.2px;
+  color: #ffd257;
+  font-weight: 700;
+}
+
+.pt-subtitle {
+  font-size: 11px;
+  color: #b8a484;
+  margin-top: 2px;
+}
+
+.pt-points-box {
+  text-align: right;
+  margin-left: auto;
+  padding: 4px 12px;
+  background: #140f0a;
+  border: 1px solid #6e5530;
+}
+
+.pt-points-avail {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pt-points-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffd257;
+}
+
+.pt-points-lbl {
+  font-size: 11px;
+  color: #e8c670;
+  text-transform: uppercase;
+}
+
+.pt-points-meta {
+  font-size: 11px;
+  color: #b8a484;
+}
+
+.pt-close-btn {
+  background: #2b1d12;
+  border: 1px solid #8c7040;
+  color: #ffd257;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pt-close-btn:hover {
+  background: #472916;
+  border-color: #ffd257;
+}
+
+.pt-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #140f0a;
+  border-bottom: 1px solid #4a3a24;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pt-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: #1e160e;
+  border: 1px solid #59452a;
+  color: #d6c5a3;
+  font-size: 11px;
+  cursor: pointer;
+}
+.pt-pill.active,
+.pt-pill:hover {
+  background: #332515;
+  border-color: #ffd257;
+  color: #ffd257;
+}
+
+.pt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pt-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-search {
+  width: 210px;
+  padding: 4px 8px;
+  background: #0d0a07;
+  border: 1px solid #6e5530;
+  color: #f0e4c8;
+  font-size: 12px;
+}
+.pt-search::placeholder {
+  color: #7d6b52;
+}
+
+.pt-zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pt-zoom-val {
+  min-width: 40px;
+  text-align: center;
+  font-size: 11px;
+  color: #e8c670;
+}
+
+.pt-btn-sm {
+  padding: 4px 8px;
+  background: #241a10;
+  border: 1px solid #6e5530;
+  color: #e8dcc0;
+  font-size: 11px;
+  cursor: pointer;
+}
+.pt-btn-sm:hover {
+  background: #382817;
+  border-color: #ffd257;
+  color: #ffd257;
+}
+
+.pt-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.pt-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #0b0806;
+}
+
+.pt-svg {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+}
+.pt-svg:active {
+  cursor: grabbing;
+}
+
+.pt-node {
+  cursor: pointer;
+}
+
+.pt-node-lbl {
+  font-size: 10px;
+  fill: #e8dcc0;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #090705;
+  stroke-width: 3px;
+}
+.pt-node-lbl.keystone {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #ffd257;
+}
+.pt-node-lbl.start {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #f5a623;
+}
+
+.pt-tooltip {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  max-width: 300px;
+  padding: 10px 12px;
+  background: rgba(16, 12, 8, 0.96);
+  border: 1px solid #c89b3c;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+}
+
+.pt-tt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pt-tt-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd257;
+}
+
+.pt-tt-kind {
+  font-size: 10px;
+  color: #b8a484;
+  text-transform: uppercase;
+}
+
+.pt-tt-eff {
+  font-size: 12px;
+  color: #f0e4c8;
+  margin-bottom: 2px;
+}
+
+.pt-tt-desc {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #c2ae8c;
+  font-style: italic;
+}
+
+.pt-legend {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  display: flex;
+  gap: 14px;
+  padding: 4px 10px;
+  background: rgba(16, 12, 8, 0.85);
+  border: 1px solid #4a3a24;
+  font-size: 11px;
+  color: #b8a484;
+  pointer-events: none;
+}
+
+.pt-inspector {
+  width: 300px;
+  background: #140f0a;
+  border-left: 1px solid #6e5530;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.pt-ins-card,
+.pt-respec-card {
+  background: #1c150e;
+  border: 1px solid #59452a;
+  padding: 12px;
+}
+
+.pt-ins-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.pt-ins-kind {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 2px 6px;
+  background: #2b2013;
+  border: 1px solid #8c7040;
+  color: #ffd257;
+}
+.pt-ins-kind.keystone {
+  background: #3d1812;
+  border-color: #d85a44;
+  color: #ffb89e;
+}
+
+.pt-ins-branch {
+  font-size: 11px;
+  color: #b8a484;
+}
+
+.pt-ins-name {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #ffd257;
+}
+
+.pt-ins-state {
+  font-size: 11px;
+  color: #e8c670;
+  margin-bottom: 10px;
+}
+
+.pt-ins-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: #120d09;
+  border: 1px solid #3d2f1d;
+  margin-bottom: 10px;
+}
+
+.pt-ins-eff-row {
+  font-size: 12px;
+  color: #f5ebd6;
+}
+.pt-ins-eff-row.muted {
+  color: #968468;
+}
+
+.pt-ins-desc {
+  margin: 0 0 12px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #c7b494;
+}
+
+.pt-ins-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pt-btn-primary,
+.pt-btn-warn,
+.pt-btn-danger {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #8c7040;
+}
+
+.pt-btn-primary {
+  background: linear-gradient(180deg, #59411b 0%, #3b2a11 100%);
+  color: #ffd257;
+  border-color: #c89b3c;
+}
+.pt-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #735423 0%, #4d3716 100%);
+}
+
+.pt-btn-warn {
+  background: #332212;
+  color: #f5a623;
+  border-color: #a86c25;
+}
+
+.pt-btn-danger {
+  background: #3b1712;
+  color: #ffb89e;
+  border-color: #a63d2d;
+}
+.pt-btn-danger:hover:not(:disabled) {
+  background: #542018;
+}
+
+.pt-btn-primary:disabled,
+.pt-btn-warn:disabled,
+.pt-btn-danger:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pt-respec-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e8c670;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.pt-respec-info {
+  font-size: 11.5px;
+  color: #f0e4c8;
+  margin-bottom: 4px;
+}
+
+.pt-respec-meta {
+  font-size: 11px;
+  color: #a69274;
+  margin-bottom: 8px;
+}
+
+.pt-confirm-row {
+  display: flex;
+  gap: 6px;
+}
+
+.pt-status {
+  padding: 8px 10px;
+  font-size: 11.5px;
+  border: 1px solid #6e5530;
+  background: #1a140d;
+  color: #ffd257;
+}
+.pt-status.err {
+  border-color: #a63d2d;
+  background: #2b120e;
+  color: #ffb89e;
+}
+
+/* Master window shortcut button */
+.master-forja-tree-btn {
+  position: absolute;
+  left: 585px;
+  top: 10px;
+  padding: 4px 10px;
+  background: linear-gradient(180deg, #3d2c15 0%, #24190c 100%);
+  border: 1px solid #c89b3c;
+  color: #ffd257;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 5;
+}
+.master-forja-tree-btn:hover {
+  background: linear-gradient(180deg, #573f1e 0%, #332411 100%);
+  border-color: #ffd257;
+}

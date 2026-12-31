@@ -1,0 +1,7839 @@
+{
+  "version": 1,
+  "maxPoints": 127,
+  "nodes": [
+    {
+      "id": 1,
+      "code": "S_DW",
+      "kind": "start",
+      "name": "DW · Dark Wizard",
+      "region": "Início",
+      "classStart": "DW",
+      "x": 1000,
+      "y": 120,
+      "desc": "Ponto inicial da classe Dark Wizard (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 2,
+      "code": "G_DW0",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 876,
+      "y": 220,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "G_DW1",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1000,
+      "y": 210,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "G_DW2",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1124,
+      "y": 220,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "S_SU",
+      "kind": "start",
+      "name": "SU · Summoner",
+      "region": "Início",
+      "classStart": "SU",
+      "x": 1688,
+      "y": 451,
+      "desc": "Ponto inicial da classe Summoner (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 6,
+      "code": "G_SU0",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1533,
+      "y": 417,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "G_SU1",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1618,
+      "y": 507,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "G_SU2",
+      "kind": "small",
+      "name": "Dano de Skill",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1687,
+      "y": 610,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "S_FE",
+      "kind": "start",
+      "name": "FE · Fairy Elf",
+      "region": "Início",
+      "classStart": "FE",
+      "x": 1858,
+      "y": 1196,
+      "desc": "Ponto inicial da classe Fairy Elf (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 10,
+      "code": "G_FE0",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1788,
+      "y": 1053,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "code": "G_FE1",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1770,
+      "y": 1176,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "code": "G_FE2",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1733,
+      "y": 1294,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "code": "S_RF",
+      "kind": "start",
+      "name": "RF · Rage Fighter",
+      "region": "Início",
+      "classStart": "RF",
+      "x": 1382,
+      "y": 1793,
+      "desc": "Ponto inicial da classe Rage Fighter (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 14,
+      "code": "G_RF0",
+      "kind": "small",
+      "name": "Vitalidade Pura",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1450,
+      "y": 1649,
+      "desc": "+10 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "code": "G_RF1",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1343,
+      "y": 1712,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "code": "G_RF2",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1227,
+      "y": 1757,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "code": "S_DL",
+      "kind": "start",
+      "name": "DL · Dark Lord",
+      "region": "Início",
+      "classStart": "DL",
+      "x": 618,
+      "y": 1793,
+      "desc": "Ponto inicial da classe Dark Lord (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 18,
+      "code": "G_DL0",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 773,
+      "y": 1757,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "code": "G_DL1",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 657,
+      "y": 1712,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "code": "G_DL2",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 550,
+      "y": 1649,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "code": "S_DK",
+      "kind": "start",
+      "name": "DK · Dark Knight",
+      "region": "Início",
+      "classStart": "DK",
+      "x": 142,
+      "y": 1196,
+      "desc": "Ponto inicial da classe Dark Knight (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 22,
+      "code": "G_DK0",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 267,
+      "y": 1294,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "code": "G_DK1",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 230,
+      "y": 1176,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "code": "G_DK2",
+      "kind": "small",
+      "name": "Força Pura",
+      "region": "Força",
+      "classStart": null,
+      "x": 212,
+      "y": 1053,
+      "desc": "+10 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "code": "S_MG",
+      "kind": "start",
+      "name": "MG · Magic Gladiator",
+      "region": "Início",
+      "classStart": "MG",
+      "x": 312,
+      "y": 451,
+      "desc": "Ponto inicial da classe Magic Gladiator (grátis).",
+      "enabled": true,
+      "effects": []
+    },
+    {
+      "id": 26,
+      "code": "G_MG0",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 313,
+      "y": 610,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "code": "G_MG1",
+      "kind": "small",
+      "name": "Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 382,
+      "y": 507,
+      "desc": "+2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "code": "G_MG2",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 467,
+      "y": 417,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "code": "O_0_1",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1088,
+      "y": 124,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "code": "O_0_2",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1174,
+      "y": 137,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "code": "O_0_3",
+      "kind": "small",
+      "name": "Energia Pura",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1259,
+      "y": 159,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "code": "O_0_4",
+      "kind": "notable",
+      "name": "Foco Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1342,
+      "y": 189,
+      "desc": "+12% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.12,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "code": "O_0_5",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1421,
+      "y": 227,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "code": "O_0_6",
+      "kind": "notable",
+      "name": "Mente Expandida",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1496,
+      "y": 273,
+      "desc": "+10% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.1,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "code": "O_0_7",
+      "kind": "small",
+      "name": "Energia Pura",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1566,
+      "y": 326,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "code": "O_0_8",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1630,
+      "y": 386,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "code": "C_0_0_0",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1085,
+      "y": 39,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "code": "C_0_0_1",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1138,
+      "y": 45,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "code": "C_0_0_2",
+      "kind": "notable",
+      "name": "Conjuração Veloz",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1191,
+      "y": 54,
+      "desc": "+10 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "code": "C_0_0_3",
+      "kind": "small",
+      "name": "Energia Pura",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1244,
+      "y": 66,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "code": "C_0_0_4",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1295,
+      "y": 81,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "code": "C_0_1_0",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1534,
+      "y": 196,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "code": "C_0_1_1",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1578,
+      "y": 227,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "code": "C_0_1_2",
+      "kind": "notable",
+      "name": "Sabedoria Antiga",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1620,
+      "y": 261,
+      "desc": "+30 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 30,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "code": "C_0_1_3",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1661,
+      "y": 297,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "code": "C_0_1_4",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1699,
+      "y": 335,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "code": "I_0_0",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1378,
+      "y": 306,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "code": "I_0_1",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1352,
+      "y": 355,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "code": "I_0_2",
+      "kind": "notable",
+      "name": "Fluxo de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1325,
+      "y": 403,
+      "desc": "+15% de regeneração de mana",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "mana_regen_pct",
+          "value": 0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "code": "I_0_s0",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1277,
+      "y": 379,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "code": "I_0_s1",
+      "kind": "small",
+      "name": "Energia Pura",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1371,
+      "y": 430,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "code": "O_1_1",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1739,
+      "y": 523,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "code": "O_1_2",
+      "kind": "small",
+      "name": "Dano de Skill",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1783,
+      "y": 599,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "code": "O_1_3",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1819,
+      "y": 678,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "code": "O_1_4",
+      "kind": "notable",
+      "name": "Barreira Arcana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1847,
+      "y": 762,
+      "desc": "+8% de dano de Wizardry e +5% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.08,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "max_mana_pct",
+          "value": 0.05,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "code": "O_1_5",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1867,
+      "y": 847,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "code": "O_1_6",
+      "kind": "notable",
+      "name": "Voz Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1878,
+      "y": 934,
+      "desc": "+12% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.12,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "code": "O_1_7",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1880,
+      "y": 1022,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "code": "O_1_8",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1873,
+      "y": 1109,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "code": "C_1_0_0",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1804,
+      "y": 467,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "code": "C_1_0_1",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1833,
+      "y": 513,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "code": "C_1_0_2",
+      "kind": "notable",
+      "name": "Pacto Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1859,
+      "y": 560,
+      "desc": "+10% de defesa das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_def_pct",
+          "value": 0.1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "code": "C_1_0_3",
+      "kind": "small",
+      "name": "Dano de Skill",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1882,
+      "y": 608,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "code": "C_1_0_4",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1902,
+      "y": 658,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "code": "C_1_1_0",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1961,
+      "y": 916,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "code": "C_1_1_1",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1965,
+      "y": 970,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "code": "C_1_1_2",
+      "kind": "notable",
+      "name": "Toque Maldito",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1965,
+      "y": 1024,
+      "desc": "+3% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "code": "C_1_1_3",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1962,
+      "y": 1078,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "code": "C_1_1_4",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1956,
+      "y": 1131,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "code": "I_1_0",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1778,
+      "y": 863,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "code": "I_1_1",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1724,
+      "y": 872,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "code": "I_1_2",
+      "kind": "notable",
+      "name": "Eco da Agonia",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1670,
+      "y": 882,
+      "desc": "+8% de dano de Maldição e +15 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.08,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "energy",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "code": "I_1_s0",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1658,
+      "y": 830,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "code": "I_1_s1",
+      "kind": "small",
+      "name": "Dano de Skill",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1677,
+      "y": 935,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "code": "O_2_1",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1834,
+      "y": 1280,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "code": "O_2_2",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1802,
+      "y": 1362,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "code": "O_2_3",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1762,
+      "y": 1440,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "code": "O_2_4",
+      "kind": "notable",
+      "name": "Véu das Sombras",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1715,
+      "y": 1514,
+      "desc": "+4% de vida máxima e +2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "code": "O_2_5",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1660,
+      "y": 1582,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "code": "O_2_6",
+      "kind": "notable",
+      "name": "Chama Profana",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1599,
+      "y": 1645,
+      "desc": "+25 de dano de skill e +2% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 25,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "crit_chance",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "code": "O_2_7",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1531,
+      "y": 1701,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "code": "O_2_8",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1459,
+      "y": 1751,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "code": "C_2_0_0",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1918,
+      "y": 1296,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "code": "C_2_0_1",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1900,
+      "y": 1347,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "code": "C_2_0_2",
+      "kind": "notable",
+      "name": "Olho de Águia",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1880,
+      "y": 1397,
+      "desc": "+60 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 60,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "code": "C_2_0_3",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1856,
+      "y": 1445,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "code": "C_2_0_4",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1830,
+      "y": 1492,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "code": "C_2_1_0",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1665,
+      "y": 1699,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "code": "C_2_1_1",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1625,
+      "y": 1736,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "code": "C_2_1_2",
+      "kind": "notable",
+      "name": "Mãos Rápidas",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1583,
+      "y": 1769,
+      "desc": "+12 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "code": "C_2_1_3",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1539,
+      "y": 1801,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "code": "C_2_1_4",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1493,
+      "y": 1829,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "code": "I_2_0",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1592,
+      "y": 1523,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "code": "I_2_1",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1551,
+      "y": 1486,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "code": "I_2_2",
+      "kind": "notable",
+      "name": "Tiro Certeiro",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1510,
+      "y": 1450,
+      "desc": "+4% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.04,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "code": "I_2_s0",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1544,
+      "y": 1409,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "code": "I_2_s1",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1473,
+      "y": 1489,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "code": "O_3_1",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1301,
+      "y": 1827,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "code": "O_3_2",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1217,
+      "y": 1853,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "code": "O_3_3",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1131,
+      "y": 1870,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "code": "O_3_4",
+      "kind": "notable",
+      "name": "Passos Leves",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1044,
+      "y": 1879,
+      "desc": "+25 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 25,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "code": "O_3_5",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 956,
+      "y": 1879,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "code": "O_3_6",
+      "kind": "notable",
+      "name": "Chuva de Flechas",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 869,
+      "y": 1870,
+      "desc": "+10% de dano físico e +4 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.1,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "atk_speed",
+          "value": 4,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "code": "O_3_7",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 783,
+      "y": 1853,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "code": "O_3_8",
+      "kind": "small",
+      "name": "Vitalidade Pura",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 699,
+      "y": 1827,
+      "desc": "+10 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "code": "C_3_0_0",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1341,
+      "y": 1903,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "code": "C_3_0_1",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1290,
+      "y": 1920,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "code": "C_3_0_2",
+      "kind": "notable",
+      "name": "Instinto Letal",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1238,
+      "y": 1935,
+      "desc": "+3% de chance de Crítico e +30 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "atk_rate",
+          "value": 30,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "code": "C_3_0_3",
+      "kind": "small",
+      "name": "Vitalidade Pura",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1186,
+      "y": 1947,
+      "desc": "+10 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "code": "C_3_0_4",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1132,
+      "y": 1956,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "code": "C_3_1_0",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 868,
+      "y": 1956,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "code": "C_3_1_1",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 814,
+      "y": 1947,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "code": "C_3_1_2",
+      "kind": "notable",
+      "name": "Coração de Titã",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 762,
+      "y": 1935,
+      "desc": "+8% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.08,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "code": "C_3_1_3",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 710,
+      "y": 1920,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "code": "C_3_1_4",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 659,
+      "y": 1903,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "code": "I_3_0",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 961,
+      "y": 1789,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "code": "I_3_1",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 963,
+      "y": 1734,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "code": "I_3_2",
+      "kind": "notable",
+      "name": "Sangue Quente",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 966,
+      "y": 1679,
+      "desc": "+2% de vida recuperada por segundo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "code": "I_3_s0",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1019,
+      "y": 1680,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "code": "I_3_s1",
+      "kind": "small",
+      "name": "Vitalidade Pura",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 913,
+      "y": 1674,
+      "desc": "+10 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "code": "O_4_1",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 541,
+      "y": 1751,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "code": "O_4_2",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 469,
+      "y": 1701,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "code": "O_4_3",
+      "kind": "small",
+      "name": "Escudo do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 401,
+      "y": 1645,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "code": "O_4_4",
+      "kind": "notable",
+      "name": "Pele de Dragão",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 340,
+      "y": 1582,
+      "desc": "-4% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.04,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "code": "O_4_5",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 285,
+      "y": 1514,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "code": "O_4_6",
+      "kind": "notable",
+      "name": "Vitalidade Ancestral",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 238,
+      "y": 1440,
+      "desc": "+30 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 30,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "code": "O_4_7",
+      "kind": "small",
+      "name": "Escudo do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 198,
+      "y": 1362,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "code": "O_4_8",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 166,
+      "y": 1280,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "code": "C_4_0_0",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 507,
+      "y": 1829,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "code": "C_4_0_1",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 461,
+      "y": 1801,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "code": "C_4_0_2",
+      "kind": "notable",
+      "name": "Sede de Batalha",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 417,
+      "y": 1769,
+      "desc": "+3% de vida ao matar monstro",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_on_kill_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "code": "C_4_0_3",
+      "kind": "small",
+      "name": "Escudo do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 375,
+      "y": 1736,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "code": "C_4_0_4",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 335,
+      "y": 1699,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "code": "C_4_1_0",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 170,
+      "y": 1492,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "code": "C_4_1_1",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 144,
+      "y": 1445,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "code": "C_4_1_2",
+      "kind": "notable",
+      "name": "Vigor da Forja",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 120,
+      "y": 1397,
+      "desc": "+5% de vida máxima e +20 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.05,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "defense",
+          "value": 20,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "code": "C_4_1_3",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 100,
+      "y": 1347,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "code": "C_4_1_4",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 82,
+      "y": 1296,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "code": "I_4_0",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 359,
+      "y": 1461,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "code": "I_4_1",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 403,
+      "y": 1429,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "code": "I_4_2",
+      "kind": "notable",
+      "name": "Estandarte do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 448,
+      "y": 1397,
+      "desc": "+30 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 30,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "code": "I_4_s0",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 481,
+      "y": 1439,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "code": "I_4_s1",
+      "kind": "small",
+      "name": "Escudo do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 418,
+      "y": 1352,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "code": "O_5_1",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 127,
+      "y": 1109,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "code": "O_5_2",
+      "kind": "small",
+      "name": "Força Pura",
+      "region": "Força",
+      "classStart": null,
+      "x": 120,
+      "y": 1022,
+      "desc": "+10 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "code": "O_5_3",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 122,
+      "y": 934,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "code": "O_5_4",
+      "kind": "notable",
+      "name": "Corvo Sombrio",
+      "region": "Comando",
+      "classStart": null,
+      "x": 133,
+      "y": 847,
+      "desc": "+15% de dano do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_dmg_pct",
+          "value": 0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "code": "O_5_5",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 153,
+      "y": 762,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "code": "O_5_6",
+      "kind": "notable",
+      "name": "Senhor dos Corvos",
+      "region": "Comando",
+      "classStart": null,
+      "x": 181,
+      "y": 678,
+      "desc": "+6% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.06,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "code": "O_5_7",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 217,
+      "y": 599,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "code": "O_5_8",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 261,
+      "y": 523,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "code": "C_5_0_0",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 44,
+      "y": 1131,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "code": "C_5_0_1",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 38,
+      "y": 1078,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "code": "C_5_0_2",
+      "kind": "notable",
+      "name": "Voz de Comando",
+      "region": "Comando",
+      "classStart": null,
+      "x": 35,
+      "y": 1024,
+      "desc": "+10% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "code": "C_5_0_3",
+      "kind": "small",
+      "name": "Força Pura",
+      "region": "Força",
+      "classStart": null,
+      "x": 35,
+      "y": 970,
+      "desc": "+10 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "code": "C_5_0_4",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 39,
+      "y": 916,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "code": "C_5_1_0",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 98,
+      "y": 658,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "code": "C_5_1_1",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 118,
+      "y": 608,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "code": "C_5_1_2",
+      "kind": "notable",
+      "name": "Soberania",
+      "region": "Comando",
+      "classStart": null,
+      "x": 141,
+      "y": 560,
+      "desc": "+15 de Comando e +6% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.06,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "code": "C_5_1_3",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 167,
+      "y": 513,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "code": "C_5_1_4",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 196,
+      "y": 467,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "code": "I_5_0",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 240,
+      "y": 786,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "code": "I_5_1",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 292,
+      "y": 801,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "code": "I_5_2",
+      "kind": "notable",
+      "name": "Asas do Império",
+      "region": "Comando",
+      "classStart": null,
+      "x": 345,
+      "y": 816,
+      "desc": "+4% de chance de Excellent do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_exc",
+          "value": 0.04,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "code": "I_5_s0",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 333,
+      "y": 868,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "code": "I_5_s1",
+      "kind": "small",
+      "name": "Força Pura",
+      "region": "Força",
+      "classStart": null,
+      "x": 362,
+      "y": 765,
+      "desc": "+10 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "code": "O_6_1",
+      "kind": "small",
+      "name": "Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 370,
+      "y": 386,
+      "desc": "+2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "code": "O_6_2",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 434,
+      "y": 326,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "code": "O_6_3",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 504,
+      "y": 273,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "code": "O_6_4",
+      "kind": "notable",
+      "name": "Punho de Ferro",
+      "region": "Força",
+      "classStart": null,
+      "x": 579,
+      "y": 227,
+      "desc": "+12% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.12,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "code": "O_6_5",
+      "kind": "small",
+      "name": "Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 658,
+      "y": 189,
+      "desc": "+2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "code": "O_6_6",
+      "kind": "notable",
+      "name": "Golpe Devastador",
+      "region": "Força",
+      "classStart": null,
+      "x": 741,
+      "y": 159,
+      "desc": "+5% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.05,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "code": "O_6_7",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 826,
+      "y": 137,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "code": "O_6_8",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 912,
+      "y": 124,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "code": "C_6_0_0",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 301,
+      "y": 335,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "code": "C_6_0_1",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 339,
+      "y": 297,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "code": "C_6_0_2",
+      "kind": "notable",
+      "name": "Lâmina do Carrasco",
+      "region": "Força",
+      "classStart": null,
+      "x": 380,
+      "y": 261,
+      "desc": "+40 de dano crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_dmg_bonus",
+          "value": 40,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "code": "C_6_0_3",
+      "kind": "small",
+      "name": "Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 422,
+      "y": 227,
+      "desc": "+2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "code": "C_6_0_4",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 466,
+      "y": 196,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "code": "C_6_1_0",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 705,
+      "y": 81,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "code": "C_6_1_1",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 756,
+      "y": 66,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "code": "C_6_1_2",
+      "kind": "notable",
+      "name": "Fúria Contida",
+      "region": "Força",
+      "classStart": null,
+      "x": 809,
+      "y": 54,
+      "desc": "+25 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 25,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "code": "C_6_1_3",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 862,
+      "y": 45,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "code": "C_6_1_4",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 915,
+      "y": 39,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "code": "I_6_0",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 693,
+      "y": 272,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "code": "I_6_1",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 715,
+      "y": 323,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "code": "I_6_2",
+      "kind": "notable",
+      "name": "Força Bruta",
+      "region": "Força",
+      "classStart": null,
+      "x": 736,
+      "y": 373,
+      "desc": "+30 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 30,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "code": "I_6_s0",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 688,
+      "y": 396,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "code": "I_6_s1",
+      "kind": "small",
+      "name": "Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 786,
+      "y": 355,
+      "desc": "+2% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "code": "M_0",
+      "kind": "notable",
+      "name": "Quebra-Ossos",
+      "region": "Força",
+      "classStart": null,
+      "x": 1000,
+      "y": 440,
+      "desc": "+8% de dano físico e +20 de dano crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.08,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "crit_dmg_bonus",
+          "value": 20,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "code": "M_1",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1083,
+      "y": 446,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "code": "M_2",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1165,
+      "y": 465,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "code": "M_3",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 1243,
+      "y": 495,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "code": "M_4",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1315,
+      "y": 537,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "code": "M_5",
+      "kind": "small",
+      "name": "Energia Sombria",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1381,
+      "y": 589,
+      "desc": "+10 de Energia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "energy",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "code": "M_6",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1438,
+      "y": 651,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "code": "M_7",
+      "kind": "notable",
+      "name": "Muralha de Aço",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 1485,
+      "y": 720,
+      "desc": "+40 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 40,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "code": "M_8",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1521,
+      "y": 795,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "code": "M_9",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 1546,
+      "y": 875,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "code": "M_10",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1558,
+      "y": 958,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "code": "M_11",
+      "kind": "small",
+      "name": "Agilidade Pura",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1558,
+      "y": 1042,
+      "desc": "+10 de Agilidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "agility",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "code": "M_12",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1546,
+      "y": 1125,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "code": "M_13",
+      "kind": "small",
+      "name": "Ritmo Veloz",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1521,
+      "y": 1205,
+      "desc": "+2 de velocidade de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "code": "M_14",
+      "kind": "notable",
+      "name": "Esquiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 1485,
+      "y": 1280,
+      "desc": "+50 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 50,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "code": "M_15",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 1438,
+      "y": 1349,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "code": "M_16",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1381,
+      "y": 1411,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "code": "M_17",
+      "kind": "small",
+      "name": "Recuperação",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1315,
+      "y": 1463,
+      "desc": "+1% de regeneração de vida",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "hp_regen_pct",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "code": "M_18",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1243,
+      "y": 1505,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "code": "M_19",
+      "kind": "small",
+      "name": "Vitalidade Pura",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1165,
+      "y": 1535,
+      "desc": "+10 de Vitalidade",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "vitality",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "code": "M_20",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1083,
+      "y": 1554,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "code": "M_21",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 1000,
+      "y": 1560,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "code": "M_22",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 917,
+      "y": 1554,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "code": "M_23",
+      "kind": "small",
+      "name": "Escudo do Lorde",
+      "region": "Comando",
+      "classStart": null,
+      "x": 835,
+      "y": 1535,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "code": "M_24",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Comando",
+      "classStart": null,
+      "x": 757,
+      "y": 1505,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "code": "M_25",
+      "kind": "small",
+      "name": "Vigor das Bestas",
+      "region": "Comando",
+      "classStart": null,
+      "x": 685,
+      "y": 1463,
+      "desc": "+3% de vida das invocações",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "code": "M_26",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 619,
+      "y": 1411,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "code": "M_27",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 562,
+      "y": 1349,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "code": "M_28",
+      "kind": "notable",
+      "name": "Escudo de Espinhos",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 515,
+      "y": 1280,
+      "desc": "+5% de reflexão de dano",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.05,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "code": "M_29",
+      "kind": "small",
+      "name": "Precisão Crítica",
+      "region": "Força",
+      "classStart": null,
+      "x": 479,
+      "y": 1205,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "code": "M_30",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 454,
+      "y": 1125,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "code": "M_31",
+      "kind": "small",
+      "name": "Força Pura",
+      "region": "Força",
+      "classStart": null,
+      "x": 442,
+      "y": 1042,
+      "desc": "+10 de Força",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "code": "M_32",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Força",
+      "classStart": null,
+      "x": 442,
+      "y": 958,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "code": "M_33",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 454,
+      "y": 875,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "code": "M_34",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 479,
+      "y": 795,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "code": "M_35",
+      "kind": "notable",
+      "name": "Guarda com Escudo",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 515,
+      "y": 720,
+      "desc": "+6% de defesa com escudo equipado",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "shield_def_pct",
+          "value": 0.06,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "code": "M_36",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 562,
+      "y": 651,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "code": "M_37",
+      "kind": "small",
+      "name": "Postura Evasiva",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 619,
+      "y": 589,
+      "desc": "+12 de taxa de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "def_rate",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "code": "M_38",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 685,
+      "y": 537,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "code": "M_39",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 757,
+      "y": 495,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "code": "M_40",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 835,
+      "y": 465,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "code": "M_41",
+      "kind": "small",
+      "name": "Reservatório de Mana",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 917,
+      "y": 446,
+      "desc": "+4% de mana máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "code": "B_0",
+      "kind": "small",
+      "name": "Poder Arcano",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1000,
+      "y": 325,
+      "desc": "+4% de dano de Wizardry",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "wiz_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "code": "B_1",
+      "kind": "small",
+      "name": "Toque Sombrio",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1528,
+      "y": 579,
+      "desc": "+4% de dano de Maldição",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "curse_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "code": "B_2",
+      "kind": "small",
+      "name": "Mira Firme",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1658,
+      "y": 1151,
+      "desc": "+15 de taxa de ataque",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "atk_rate",
+          "value": 15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "code": "B_3",
+      "kind": "small",
+      "name": "Sangue Forte",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1293,
+      "y": 1609,
+      "desc": "+3% de vida máxima",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_hp_pct",
+          "value": 0.03,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "code": "B_4",
+      "kind": "small",
+      "name": "Comando Puro",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 707,
+      "y": 1609,
+      "desc": "+10 de Comando",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "leadership",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "code": "B_5",
+      "kind": "small",
+      "name": "Impacto Físico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 342,
+      "y": 1151,
+      "desc": "+4% de dano físico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "phys_dmg_pct",
+          "value": 0.04,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "code": "B_6",
+      "kind": "small",
+      "name": "Defesa Sólida",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 472,
+      "y": 579,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "code": "N_0",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1049,
+      "y": 674,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "code": "N_1",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1143,
+      "y": 703,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "code": "N_2",
+      "kind": "notable",
+      "name": "Golpe Perfeito",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1224,
+      "y": 758,
+      "desc": "+6% de chance de Excellent e +40 de dano Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.06,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "exc_dmg_bonus",
+          "value": 40,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "code": "N_3",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1286,
+      "y": 835,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "code": "N_4",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1322,
+      "y": 927,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 244,
+      "code": "N_5",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 1329,
+      "y": 1025,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "code": "N_6",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1307,
+      "y": 1121,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "code": "N_7",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1258,
+      "y": 1206,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 247,
+      "code": "N_8",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1186,
+      "y": 1273,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "code": "N_9",
+      "kind": "notable",
+      "name": "Golpe Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1097,
+      "y": 1315,
+      "desc": "+4% de chance de Dano Duplo e +3% de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.04,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "ignore_def",
+          "value": 0.03,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 249,
+      "code": "N_10",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1000,
+      "y": 1330,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "code": "N_11",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 903,
+      "y": 1315,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "code": "N_12",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 814,
+      "y": 1273,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "code": "N_13",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 742,
+      "y": 1206,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 253,
+      "code": "N_14",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 693,
+      "y": 1121,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 254,
+      "code": "N_15",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 671,
+      "y": 1025,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 255,
+      "code": "N_16",
+      "kind": "notable",
+      "name": "Crítico Mortal",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 678,
+      "y": 927,
+      "desc": "+4% de chance de Crítico e +20 de dano crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.04,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "crit_dmg_bonus",
+          "value": 20,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 256,
+      "code": "N_17",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 714,
+      "y": 835,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 257,
+      "code": "N_18",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 776,
+      "y": 758,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 258,
+      "code": "N_19",
+      "kind": "socket",
+      "name": "Engaste de Joia",
+      "region": "Engaste",
+      "classStart": null,
+      "x": 857,
+      "y": 703,
+      "desc": "Engaste de Joia da Forja (joias em breve — fase 4). Concede +5 em todos os atributos.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "strength",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "agility",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "vitality",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "energy",
+          "value": 5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 259,
+      "code": "N_20",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 951,
+      "y": 674,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 260,
+      "code": "P_0_0",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1217,
+      "y": 550,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 261,
+      "code": "P_0_1",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1191,
+      "y": 604,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 262,
+      "code": "P_0_2",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1167,
+      "y": 653,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 263,
+      "code": "P_1_0",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1487,
+      "y": 889,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 264,
+      "code": "P_1_1",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1429,
+      "y": 902,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 265,
+      "code": "P_1_2",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1375,
+      "y": 914,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 266,
+      "code": "P_2_0",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1391,
+      "y": 1312,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 267,
+      "code": "P_2_1",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1344,
+      "y": 1274,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 268,
+      "code": "P_2_2",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1301,
+      "y": 1240,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 269,
+      "code": "P_3_0",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1000,
+      "y": 1500,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 270,
+      "code": "P_3_1",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1000,
+      "y": 1440,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 271,
+      "code": "P_3_2",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 1000,
+      "y": 1385,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 272,
+      "code": "P_4_0",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 609,
+      "y": 1312,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 273,
+      "code": "P_4_1",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 656,
+      "y": 1274,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 274,
+      "code": "P_4_2",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 699,
+      "y": 1240,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 275,
+      "code": "P_5_0",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 513,
+      "y": 889,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 276,
+      "code": "P_5_1",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 571,
+      "y": 902,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 277,
+      "code": "P_5_2",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 625,
+      "y": 914,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 278,
+      "code": "P_6_0",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 783,
+      "y": 550,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 279,
+      "code": "P_6_1",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 809,
+      "y": 604,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 280,
+      "code": "P_6_2",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Travessia",
+      "classStart": null,
+      "x": 833,
+      "y": 653,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 281,
+      "code": "KB_0",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1156,
+      "y": 805,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "code": "K_0",
+      "kind": "keystone",
+      "name": "Pacto de Sangue",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1109,
+      "y": 863,
+      "desc": "Skills consomem HP em vez de Mana (+20% de dano de skill). Poções de mana não sustentam mais skills.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_blood_pact",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 283,
+      "code": "KB_1",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1250,
+      "y": 1000,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "code": "K_1",
+      "kind": "keystone",
+      "name": "Técnica Resoluta",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1175,
+      "y": 1000,
+      "desc": "Seus ataques sempre acertam. Você nunca causa dano Crítico nem Excellent.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_resolute_technique",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 285,
+      "code": "KB_2",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 1156,
+      "y": 1195,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 286,
+      "code": "K_2",
+      "kind": "keystone",
+      "name": "Corpo de Obsidiana",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1109,
+      "y": 1137,
+      "desc": "SD máximo vira 0 e sua vida máxima aumenta em +30%.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_obsidian_body",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "max_hp_pct",
+          "value": 0.3,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 287,
+      "code": "KB_3",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 944,
+      "y": 1244,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "code": "K_3",
+      "kind": "keystone",
+      "name": "Fúria do Berserker",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 961,
+      "y": 1171,
+      "desc": "+35% de dano enquanto estiver abaixo de 35% de vida. -10% de defesa.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_berserker_fury",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "defense_pct",
+          "value": -0.1,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "code": "KB_4",
+      "kind": "small",
+      "name": "Brilho Excelente",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 775,
+      "y": 1108,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 290,
+      "code": "K_4",
+      "kind": "keystone",
+      "name": "Muralha Viva",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 842,
+      "y": 1076,
+      "desc": "-15% de dano recebido. -20% de velocidade de ataque e -15% de dano causado.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_receive_mult",
+          "value": -0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "atk_speed_pct",
+          "value": -0.2,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "all_dmg_pct",
+          "value": -0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 291,
+      "code": "KB_5",
+      "kind": "small",
+      "name": "Eco Duplo",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 775,
+      "y": 892,
+      "desc": "+1% de chance de Dano Duplo",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 292,
+      "code": "K_5",
+      "kind": "keystone",
+      "name": "Senhor das Bestas",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 842,
+      "y": 924,
+      "desc": "Invocações e Dark Raven ganham +50% de vida e +30% de dano. Seu dano próprio cai 25%.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "summon_hp_pct",
+          "value": 0.5,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "raven_dmg_pct",
+          "value": 0.3,
+          "agg": "Multiplicate",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "all_dmg_pct",
+          "value": -0.25,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 293,
+      "code": "KB_6",
+      "kind": "small",
+      "name": "Fio Crítico",
+      "region": "Núcleo",
+      "classStart": null,
+      "x": 944,
+      "y": 756,
+      "desc": "+1% de chance de Crítico",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "crit_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 294,
+      "code": "K_6",
+      "kind": "keystone",
+      "name": "Golpe Único",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 961,
+      "y": 829,
+      "desc": "+30% de dano em ataques básicos (sem skill). Skills causam -20% de dano.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_single_strike",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 295,
+      "code": "LB_0",
+      "kind": "small",
+      "name": "Mãos Ágeis",
+      "region": "Arcano",
+      "classStart": null,
+      "x": 1103,
+      "y": 368,
+      "desc": "+2 de velocidade de magia",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "magic_speed",
+          "value": 2,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 296,
+      "code": "L_0",
+      "kind": "keystone",
+      "name": "Lâmina Fantasma",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1154,
+      "y": 394,
+      "desc": "+15% de chance de Ignorar Defesa. -20% de dano base.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.15,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "phys_dmg_pct",
+          "value": -0.2,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "wiz_dmg_pct",
+          "value": -0.2,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "curse_dmg_pct",
+          "value": -0.2,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 297,
+      "code": "LB_1",
+      "kind": "small",
+      "name": "Selo Excelente",
+      "region": "Maldição",
+      "classStart": null,
+      "x": 1558,
+      "y": 687,
+      "desc": "+1% de chance de Excellent",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "exc_chance",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 298,
+      "code": "L_1",
+      "kind": "keystone",
+      "name": "Alma Gélida",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1570,
+      "y": 743,
+      "desc": "+40% de mana máxima e -25% de custo de mana das skills. -15% de vida máxima.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "max_mana_pct",
+          "value": 0.4,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "mana_cost_red",
+          "value": 0.25,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "max_hp_pct",
+          "value": -0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 299,
+      "code": "LB_2",
+      "kind": "small",
+      "name": "Fio Perfurante",
+      "region": "Precisão",
+      "classStart": null,
+      "x": 1593,
+      "y": 1241,
+      "desc": "+1% de chance de Ignorar Defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "ignore_def",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "code": "L_2",
+      "kind": "keystone",
+      "name": "Juramento do Guardião",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1556,
+      "y": 1285,
+      "desc": "+10% de reflexão de dano e +5% de reflexão total. -15% de dano causado.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "reflect",
+          "value": 0.1,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "full_reflect",
+          "value": 0.05,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "all_dmg_pct",
+          "value": -0.15,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "code": "LB_3",
+      "kind": "small",
+      "name": "Couraça",
+      "region": "Vitalidade",
+      "classStart": null,
+      "x": 1181,
+      "y": 1614,
+      "desc": "+10 de defesa",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "code": "L_3",
+      "kind": "keystone",
+      "name": "Fome de Mana",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 1124,
+      "y": 1613,
+      "desc": "Ao matar um monstro, recupera +5% da mana máxima. -30% de regeneração natural de mana.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "mana_on_kill_pct",
+          "value": 0.05,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "mana_regen_pct",
+          "value": -0.3,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 303,
+      "code": "LB_4",
+      "kind": "small",
+      "name": "Olho do Corvo",
+      "region": "Comando",
+      "classStart": null,
+      "x": 633,
+      "y": 1524,
+      "desc": "+2% de chance de Crítico do Dark Raven",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "raven_crit",
+          "value": 0.02,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 304,
+      "code": "L_4",
+      "kind": "keystone",
+      "name": "Caçador Solitário",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 598,
+      "y": 1479,
+      "desc": "+20% de dano fora de party. -10% de dano quando está em party.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_lone_hunter",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "code": "LB_5",
+      "kind": "small",
+      "name": "Golpe de Skill",
+      "region": "Força",
+      "classStart": null,
+      "x": 361,
+      "y": 1040,
+      "desc": "+12 de dano de skill",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "skill_dmg",
+          "value": 12,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 306,
+      "code": "L_5",
+      "kind": "keystone",
+      "name": "Pacto Elemental",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 375,
+      "y": 985,
+      "desc": "+25% de dano em skills elementais (gelo, fogo, raio etc.). -10% de dano físico.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "keystone_elemental_pact",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        },
+        {
+          "stat": "phys_dmg_pct",
+          "value": -0.1,
+          "agg": "Multiplicate",
+          "pvpFactor": 1
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "code": "LB_6",
+      "kind": "small",
+      "name": "Armadura Densa",
+      "region": "Guarda",
+      "classStart": null,
+      "x": 570,
+      "y": 526,
+      "desc": "-1% de dano recebido",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "dmg_reduce",
+          "value": 0.01,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "code": "L_6",
+      "kind": "keystone",
+      "name": "Coração da Forja",
+      "region": "Keystone",
+      "classStart": null,
+      "x": 622,
+      "y": 502,
+      "desc": "+10% de chance de Dano Duplo. Dano Duplo não acumula com Crítico nem Excellent.",
+      "enabled": true,
+      "effects": [
+        {
+          "stat": "double_chance",
+          "value": 0.1,
+          "agg": "AddRaw",
+          "pvpFactor": 0.5
+        },
+        {
+          "stat": "keystone_forge_heart",
+          "value": 1,
+          "agg": "AddRaw",
+          "pvpFactor": 1
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      21,
+      23
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      25,
+      27
+    ],
+    [
+      25,
+      28
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      27,
+      28
+    ],
+    [
+      4,
+      29
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      35,
+      36
+    ],
+    [
+      6,
+      36
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      30,
+      39
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      35,
+      44
+    ],
+    [
+      33,
+      47
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      51
+    ],
+    [
+      8,
+      52
+    ],
+    [
+      52,
+      53
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      56,
+      57
+    ],
+    [
+      57,
+      58
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      10,
+      59
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      53,
+      62
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      58,
+      67
+    ],
+    [
+      56,
+      70
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      72,
+      74
+    ],
+    [
+      12,
+      75
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      78,
+      79
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      14,
+      82
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      86,
+      87
+    ],
+    [
+      76,
+      85
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      90,
+      91
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      81,
+      90
+    ],
+    [
+      79,
+      93
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      94,
+      95
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      95,
+      97
+    ],
+    [
+      16,
+      98
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      99,
+      100
+    ],
+    [
+      100,
+      101
+    ],
+    [
+      101,
+      102
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      103,
+      104
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      18,
+      105
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      108,
+      109
+    ],
+    [
+      109,
+      110
+    ],
+    [
+      99,
+      108
+    ],
+    [
+      111,
+      112
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      113,
+      114
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      104,
+      113
+    ],
+    [
+      102,
+      116
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      117,
+      118
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      118,
+      120
+    ],
+    [
+      20,
+      121
+    ],
+    [
+      121,
+      122
+    ],
+    [
+      122,
+      123
+    ],
+    [
+      123,
+      124
+    ],
+    [
+      124,
+      125
+    ],
+    [
+      125,
+      126
+    ],
+    [
+      126,
+      127
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      22,
+      128
+    ],
+    [
+      129,
+      130
+    ],
+    [
+      130,
+      131
+    ],
+    [
+      131,
+      132
+    ],
+    [
+      132,
+      133
+    ],
+    [
+      122,
+      131
+    ],
+    [
+      134,
+      135
+    ],
+    [
+      135,
+      136
+    ],
+    [
+      136,
+      137
+    ],
+    [
+      137,
+      138
+    ],
+    [
+      127,
+      136
+    ],
+    [
+      125,
+      139
+    ],
+    [
+      139,
+      140
+    ],
+    [
+      140,
+      141
+    ],
+    [
+      141,
+      142
+    ],
+    [
+      141,
+      143
+    ],
+    [
+      24,
+      144
+    ],
+    [
+      144,
+      145
+    ],
+    [
+      145,
+      146
+    ],
+    [
+      146,
+      147
+    ],
+    [
+      147,
+      148
+    ],
+    [
+      148,
+      149
+    ],
+    [
+      149,
+      150
+    ],
+    [
+      150,
+      151
+    ],
+    [
+      26,
+      151
+    ],
+    [
+      152,
+      153
+    ],
+    [
+      153,
+      154
+    ],
+    [
+      154,
+      155
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      145,
+      154
+    ],
+    [
+      157,
+      158
+    ],
+    [
+      158,
+      159
+    ],
+    [
+      159,
+      160
+    ],
+    [
+      160,
+      161
+    ],
+    [
+      150,
+      159
+    ],
+    [
+      148,
+      162
+    ],
+    [
+      162,
+      163
+    ],
+    [
+      163,
+      164
+    ],
+    [
+      164,
+      165
+    ],
+    [
+      164,
+      166
+    ],
+    [
+      28,
+      167
+    ],
+    [
+      167,
+      168
+    ],
+    [
+      168,
+      169
+    ],
+    [
+      169,
+      170
+    ],
+    [
+      170,
+      171
+    ],
+    [
+      171,
+      172
+    ],
+    [
+      172,
+      173
+    ],
+    [
+      173,
+      174
+    ],
+    [
+      2,
+      174
+    ],
+    [
+      175,
+      176
+    ],
+    [
+      176,
+      177
+    ],
+    [
+      177,
+      178
+    ],
+    [
+      178,
+      179
+    ],
+    [
+      168,
+      177
+    ],
+    [
+      180,
+      181
+    ],
+    [
+      181,
+      182
+    ],
+    [
+      182,
+      183
+    ],
+    [
+      183,
+      184
+    ],
+    [
+      173,
+      182
+    ],
+    [
+      171,
+      185
+    ],
+    [
+      185,
+      186
+    ],
+    [
+      186,
+      187
+    ],
+    [
+      187,
+      188
+    ],
+    [
+      187,
+      189
+    ],
+    [
+      190,
+      191
+    ],
+    [
+      191,
+      192
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      193,
+      194
+    ],
+    [
+      194,
+      195
+    ],
+    [
+      195,
+      196
+    ],
+    [
+      196,
+      197
+    ],
+    [
+      197,
+      198
+    ],
+    [
+      198,
+      199
+    ],
+    [
+      199,
+      200
+    ],
+    [
+      200,
+      201
+    ],
+    [
+      201,
+      202
+    ],
+    [
+      202,
+      203
+    ],
+    [
+      203,
+      204
+    ],
+    [
+      204,
+      205
+    ],
+    [
+      205,
+      206
+    ],
+    [
+      206,
+      207
+    ],
+    [
+      207,
+      208
+    ],
+    [
+      208,
+      209
+    ],
+    [
+      209,
+      210
+    ],
+    [
+      210,
+      211
+    ],
+    [
+      211,
+      212
+    ],
+    [
+      212,
+      213
+    ],
+    [
+      213,
+      214
+    ],
+    [
+      214,
+      215
+    ],
+    [
+      215,
+      216
+    ],
+    [
+      216,
+      217
+    ],
+    [
+      217,
+      218
+    ],
+    [
+      218,
+      219
+    ],
+    [
+      219,
+      220
+    ],
+    [
+      220,
+      221
+    ],
+    [
+      221,
+      222
+    ],
+    [
+      222,
+      223
+    ],
+    [
+      223,
+      224
+    ],
+    [
+      224,
+      225
+    ],
+    [
+      225,
+      226
+    ],
+    [
+      226,
+      227
+    ],
+    [
+      227,
+      228
+    ],
+    [
+      228,
+      229
+    ],
+    [
+      229,
+      230
+    ],
+    [
+      230,
+      231
+    ],
+    [
+      190,
+      231
+    ],
+    [
+      3,
+      232
+    ],
+    [
+      190,
+      232
+    ],
+    [
+      7,
+      233
+    ],
+    [
+      196,
+      233
+    ],
+    [
+      11,
+      234
+    ],
+    [
+      202,
+      234
+    ],
+    [
+      15,
+      235
+    ],
+    [
+      208,
+      235
+    ],
+    [
+      19,
+      236
+    ],
+    [
+      214,
+      236
+    ],
+    [
+      23,
+      237
+    ],
+    [
+      220,
+      237
+    ],
+    [
+      27,
+      238
+    ],
+    [
+      226,
+      238
+    ],
+    [
+      49,
+      193
+    ],
+    [
+      72,
+      199
+    ],
+    [
+      95,
+      205
+    ],
+    [
+      118,
+      211
+    ],
+    [
+      141,
+      217
+    ],
+    [
+      164,
+      223
+    ],
+    [
+      187,
+      229
+    ],
+    [
+      239,
+      240
+    ],
+    [
+      240,
+      241
+    ],
+    [
+      241,
+      242
+    ],
+    [
+      242,
+      243
+    ],
+    [
+      243,
+      244
+    ],
+    [
+      244,
+      245
+    ],
+    [
+      245,
+      246
+    ],
+    [
+      246,
+      247
+    ],
+    [
+      247,
+      248
+    ],
+    [
+      248,
+      249
+    ],
+    [
+      249,
+      250
+    ],
+    [
+      250,
+      251
+    ],
+    [
+      251,
+      252
+    ],
+    [
+      252,
+      253
+    ],
+    [
+      253,
+      254
+    ],
+    [
+      254,
+      255
+    ],
+    [
+      255,
+      256
+    ],
+    [
+      256,
+      257
+    ],
+    [
+      257,
+      258
+    ],
+    [
+      258,
+      259
+    ],
+    [
+      239,
+      259
+    ],
+    [
+      193,
+      260
+    ],
+    [
+      260,
+      261
+    ],
+    [
+      261,
+      262
+    ],
+    [
+      240,
+      262
+    ],
+    [
+      199,
+      263
+    ],
+    [
+      263,
+      264
+    ],
+    [
+      264,
+      265
+    ],
+    [
+      243,
+      265
+    ],
+    [
+      205,
+      266
+    ],
+    [
+      266,
+      267
+    ],
+    [
+      267,
+      268
+    ],
+    [
+      246,
+      268
+    ],
+    [
+      211,
+      269
+    ],
+    [
+      269,
+      270
+    ],
+    [
+      270,
+      271
+    ],
+    [
+      249,
+      271
+    ],
+    [
+      217,
+      272
+    ],
+    [
+      272,
+      273
+    ],
+    [
+      273,
+      274
+    ],
+    [
+      252,
+      274
+    ],
+    [
+      223,
+      275
+    ],
+    [
+      275,
+      276
+    ],
+    [
+      276,
+      277
+    ],
+    [
+      255,
+      277
+    ],
+    [
+      229,
+      278
+    ],
+    [
+      278,
+      279
+    ],
+    [
+      279,
+      280
+    ],
+    [
+      258,
+      280
+    ],
+    [
+      241,
+      281
+    ],
+    [
+      281,
+      282
+    ],
+    [
+      244,
+      283
+    ],
+    [
+      283,
+      284
+    ],
+    [
+      247,
+      285
+    ],
+    [
+      285,
+      286
+    ],
+    [
+      250,
+      287
+    ],
+    [
+      287,
+      288
+    ],
+    [
+      253,
+      289
+    ],
+    [
+      289,
+      290
+    ],
+    [
+      256,
+      291
+    ],
+    [
+      291,
+      292
+    ],
+    [
+      259,
+      293
+    ],
+    [
+      293,
+      294
+    ],
+    [
+      191,
+      295
+    ],
+    [
+      295,
+      296
+    ],
+    [
+      197,
+      297
+    ],
+    [
+      297,
+      298
+    ],
+    [
+      203,
+      299
+    ],
+    [
+      299,
+      300
+    ],
+    [
+      209,
+      301
+    ],
+    [
+      301,
+      302
+    ],
+    [
+      215,
+      303
+    ],
+    [
+      303,
+      304
+    ],
+    [
+      221,
+      305
+    ],
+    [
+      305,
+      306
+    ],
+    [
+      227,
+      307
+    ],
+    [
+      307,
+      308
+    ]
+  ]
+}

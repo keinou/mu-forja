@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "UI/MuForja/DungeonBossOverlay.h"
+#include "UI/MuForja/MuForjaPassiveTreeWindow.h"
 #include "Core/Platform/Quit.h"
 #include "Core/Utilities/Random.h"
 #include "App/Control/ControlTaps.h"
@@ -2182,6 +2183,10 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
 
     // MU FORJA dungeon telemetry (@@DG|...): consumed silently, never shown in chat or notices.
     if (mu::ui::window::HandleDungeonTelemetryMessage(Text))
+    {
+        return;
+    }
+    if (mu::ui::window::HandlePassiveTreeTelemetryMessage(Text))
     {
         return;
     }

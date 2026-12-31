@@ -17,6 +17,7 @@ import { runInAction } from 'mobx';
 import { startEmojiBubble } from '@/ecs/systems/emojiBubbleSystem';
 import { translateServerText } from '@/i18n/serverText';
 import { noteServerLine } from './serverLines';
+import { PassiveTree } from '../passiveTree/passiveTree';
 
 /**
  * Play an inbound emoji bubble over the player with this name.
@@ -154,6 +155,7 @@ export function installNet(): void {
         Notices.create(translateServerText(text));
         break;
       case 1:
+        if (PassiveTree.handleServerMessage(text)) break;
         // OpenMU's only self-defense signal is this blue line
         // (SelfDefensePlugIn.cs); keep the state alongside showing it. It reads
         // the server's English, so it has to run before the line is translated.

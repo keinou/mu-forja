@@ -34,6 +34,7 @@ import {
   WIN_WIDTH,
 } from '@/controllers/interface/components/msg_window';
 import { MasterSkillsWindowState, toggleMasterSkillsWindow } from './windowState';
+import { PassiveTree } from '@/modules/passiveTree/passiveTree';
 import {
   ARROWS,
   BACK_LEFT_SPRITE,
@@ -398,6 +399,7 @@ export const MasterSkillsWindow = observer(() => {
           ))}
         </NodesBoundary>
 
+        <button type="button" className="master-forja-tree-btn" onClick={() => { toggleMasterSkillsWindow(); PassiveTree.setOpen(true); }}>Árvore da Forja [[]</button>
         <div style={{ left: CLOSE.x, top: CLOSE.y }} className="master-close">
           <MuButton
             file={CLOSE_SPRITE}

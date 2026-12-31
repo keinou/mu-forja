@@ -1,4 +1,4 @@
-﻿// <copyright file="AttackableExtensions.cs" company="MUnique">
+// <copyright file="AttackableExtensions.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -98,10 +98,23 @@ public static class AttackableExtensions
         bool isClassicPvpDuel = isClassicPvp && attackerPlayer!.IsDuelOpponent((Player)defender);
         var duelDmgDec = isClassicPvpDuel ? attackerPlayer!.DuelRoom?.ClassicPvpDamageMultiplier ?? 1 : 1;
 
+        var attackerTree = MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeService.GetCombatProfile(attackerPlayer);
+        var defenderTree = defender is Player defPl ? MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeService.GetCombatProfile(defPl) : MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeCombatProfile.Empty;
+        var critChance = attacker.Attributes[Stats.CriticalDamageChance];
+        var excChance = attacker.Attributes[Stats.ExcellentDamageChance];
+        var ignChance = attacker.Attributes[Stats.DefenseIgnoreChance];
+        if (isPvp)
+        {
+            critChance = Math.Max(0f, critChance - (attackerTree.CritChancePvm - attackerTree.CritChancePvp));
+            excChance = Math.Max(0f, excChance - (attackerTree.ExcChancePvm - attackerTree.ExcChancePvp));
+            ignChance = Math.Max(0f, ignChance - (attackerTree.IgnoreDefPvm - attackerTree.IgnoreDefPvp));
+        }
+
         DamageAttributes attributes = DamageAttributes.Undefined;
-        bool isCriticalHit = Rand.NextRandomBool(attacker.Attributes[Stats.CriticalDamageChance]);
-        bool isExcellentHit = Rand.NextRandomBool(attacker.Attributes[Stats.ExcellentDamageChance]);
-        bool isIgnoringDefense = Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]);
+        var resolute = attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.ResoluteTechnique);
+        bool isCriticalHit = !resolute && Rand.NextRandomBool(critChance);
+        bool isExcellentHit = !resolute && Rand.NextRandomBool(excChance);
+        bool isIgnoringDefense = Rand.NextRandomBool(ignChance);
 
         var defense = 0;
         if (isIgnoringDefense)
@@ -227,7 +240,13 @@ public static class AttackableExtensions
             dmg = (int)(dmg * gameConfiguration.OverrateDamageMultiplier);
         }
 
-        dmg -= (int)(dmg * defender.Attributes[Stats.ArmorDamageDecrease]);
+        var armorDec = defender.Attributes[Stats.ArmorDamageDecrease];
+        if (isPvp && defenderTree.DmgReducePvm > defenderTree.DmgReducePvp)
+        {
+            armorDec = Math.Max(0f, armorDec - (defenderTree.DmgReducePvm - defenderTree.DmgReducePvp));
+        }
+
+        dmg -= (int)(dmg * armorDec);
 
         var attackerLevel = attacker switch
         {
@@ -314,7 +333,59 @@ public static class AttackableExtensions
                 attributes |= DamageAttributes.Combo;
             }
 
-            bool isDoubleDamage = Rand.NextRandomBool(attacker.Attributes[Stats.DoubleDamageChance]);
+            if (attackerTree.Keystones != MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.None)
+            {
+                if (attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.BloodPact) && skill is not null)
+                {
+                    dmg = (int)(dmg * 1.20f);
+                }
+
+                if (attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.BerserkerFury)
+                    && attackerPlayer is not null
+                    && attackerPlayer.Attributes![Stats.MaximumHealth] > 0
+                    && (attackerPlayer.Attributes[Stats.CurrentHealth] / attackerPlayer.Attributes[Stats.MaximumHealth]) < 0.35f)
+                {
+                    dmg = (int)(dmg * 1.35f);
+                }
+
+                if (attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.LoneHunter) && attackerPlayer is not null)
+                {
+                    dmg = (int)(dmg * (attackerPlayer.Party is null ? 1.20f : 0.90f));
+                }
+
+                if (attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.ElementalPact)
+                    && skill?.Skill?.ElementalModifierTarget is not null)
+                {
+                    dmg = (int)(dmg * 1.25f);
+                }
+
+                if (attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.SingleStrike))
+                {
+                    dmg = (int)(dmg * (skill is null ? 1.30f : 0.80f));
+                }
+            }
+
+            if (isPvp)
+            {
+                var pvpScale = attackerTree.GetPvpDamageScale(damageType == DamageType.Wizardry, damageType == DamageType.Curse);
+                if (pvpScale < 0.9999f)
+                {
+                    dmg = (int)(dmg * pvpScale);
+                }
+            }
+
+            var doubleChance = attacker.Attributes[Stats.DoubleDamageChance];
+            if (isPvp && attackerTree.DoubleChancePvm > attackerTree.DoubleChancePvp)
+            {
+                doubleChance = Math.Max(0f, doubleChance - (attackerTree.DoubleChancePvm - attackerTree.DoubleChancePvp));
+            }
+
+            bool isDoubleDamage = Rand.NextRandomBool(doubleChance);
+            if (isDoubleDamage && attackerTree.Keystones.HasFlag(MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.ForgeHeart) && (isCriticalHit || isExcellentHit))
+            {
+                isDoubleDamage = false;
+            }
+
             if (isDoubleDamage)
             {
                 dmg *= 2;
@@ -1017,6 +1088,11 @@ public static class AttackableExtensions
 
     private static float GetHitChanceTo(this IAttacker attacker, IAttackable defender, GameConfiguration gameConfiguration)
     {
+        if (attacker is Player hitPlayer && MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveTreeService.HasKeystone(hitPlayer, MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.PassiveKeystones.ResoluteTechnique))
+        {
+            return 1.0f;
+        }
+
         float defenseRate;
         float attackRate;
         if (defender is Player && attacker is Player)
