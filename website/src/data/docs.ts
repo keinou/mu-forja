@@ -39,7 +39,7 @@ export const DOC_SECTIONS: DocSection[] = [
               ["Zen", "3x"],
               ["Drop de Joias", "0,6%"],
               ["Drop Excellent", "0,15%"],
-              ["Jewel of Bless", "80% de sucesso base (até +6)"],
+              ["Jewel of Bless", "85% de sucesso base, 95% com VIP (até +6); se falhar, o item perde 1 nível"],
               ["Poções", "Empilham até 255"],
               ["Nível máximo", "400"],
             ],
