@@ -1,4 +1,4 @@
-# MU FORJA - publica o patch incremental (SHA-256) e o pacote base do client
+﻿# MU FORJA - publica o patch incremental (SHA-256) e o pacote base do client
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File D:\dev\MuForjaLauncher\publish-patch.ps1
 #   powershell -ExecutionPolicy Bypass -File D:\dev\MuForjaLauncher\publish-patch.ps1 -RebuildBasePack
@@ -203,9 +203,8 @@ $json = $manifest | ConvertTo-Json -Depth 6
 Write-Host "Manifesto publicado: $manifestPath (versão $Version)"
 Write-Host ("BASEPACK {0} bytes {1}" -f $baseSize, $baseHash)
 
-$privKeyPath = 'D:devsecretsmuforja-patch-signing.key'
-$signerDll   = 'D:devscriptsPatchSignerinRelease
-et10.0PatchSigner.dll'
+$privKeyPath = 'D:\dev\secrets\muforja-patch-signing.key'
+$signerDll   = 'D:\dev\scripts\PatchSigner\bin\Release\net10.0\PatchSigner.dll'
 if ((Test-Path -LiteralPath $privKeyPath) -and (Test-Path -LiteralPath $signerDll)) {
   $sigOut = "$manifestPath.sig"
   & dotnet $signerDll sign $privKeyPath $manifestPath $sigOut | Out-Null
