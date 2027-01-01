@@ -14,7 +14,7 @@ const plans = [
     name: "Free",
     tag: "Padrão",
     perks: [
-      "EXP dinâmica da faixa de resets (40x → 6x)",
+      "EXP dinâmica da faixa de resets (80x → 10x)",
       "Custo normal de Zen no /reset",
       "1 baú da conta (Baú 1)",
       "Taxa padrão na Chaos Machine e nas Joias",
@@ -74,7 +74,7 @@ export default async function VipPage() {
 
         <div className="panel" style={{ marginTop: 28, padding: 20 }}>
           <p style={{ margin: 0, color: "var(--muted)" }}>
-            Os bônus de <strong>+25% EXP</strong> e <strong>+10% na Chaos Machine e em Joias</strong> são aplicados automaticamente ao entrar no jogo. O +25% multiplica a EXP dinâmica da sua faixa de resets (de 40x até 6x; Master EXP de 20x até 3x), e o desconto de 25% vale sobre o custo de <strong>8.000.000 × número do reset</strong> em Zen.
+            Os bônus de <strong>+25% EXP</strong> e <strong>+10% na Chaos Machine e em Joias</strong> são aplicados automaticamente ao entrar no jogo. O +25% multiplica a EXP dinâmica da sua faixa de resets (de 80x até 10x; Master EXP de 40x até 5x), e o desconto de 25% vale sobre o custo de <strong>8.000.000 × número do reset</strong> em Zen.
             Os <strong>Baús 1, 2 e 3</strong> podem ser alternados clicando direto nos botões dentro da janela do Baú, sem precisar digitar comandos.{" "}
             Se o VIP expirar, os baús extras que ainda tiverem itens ou Zen continuam acessíveis em modo <strong>somente retirada</strong>: você pode retirar o que guardou, mas não colocar itens novos até renovar o VIP.
             Os <strong>Baús Extras Permanentes</strong> são pagamento único e continuam disponíveis mesmo sem VIP (até 5 baús no total com VIP ativo).{" "}

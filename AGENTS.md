@@ -92,11 +92,11 @@ O monorepo fica em `D:\dev\mu-forja` (KarczevskiPC) e é versionado em `https://
 
 | Resets | EXP | Pontos por reset |
 | --- | --- | --- |
-| 0–10 RR | `40x` | 350 pts |
-| 11–25 RR | `30x` | 300 pts |
-| 26–50 RR | `20x` | 275 pts |
-| 51–75 RR | `12x` | 225 pts |
-| 76–100 RR | `6x` | 200 pts |
+| 0–10 RR | `80x` | 350 pts |
+| 11–25 RR | `60x` | 300 pts |
+| 26–50 RR | `40x` | 275 pts |
+| 51–75 RR | `20x` | 225 pts |
+| 76–100 RR | `10x` | 200 pts |
 
 - Total de **25.500 pontos em 100 RR**. Master EXP = **50%** do bracket.
 

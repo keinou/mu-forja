@@ -9,8 +9,8 @@ export const site = {
     "Season 6 Episode 3 com 60+ FPS, client para navegador e um sistema de craft feito para modificar seus itens de verdade.",
   season: "Season 6 Ep 3",
   rates: {
-    experience: "Dinâmica 40x → 6x",
-    masterExperience: "Dinâmica 20x → 3x",
+    experience: "Dinâmica 80x → 10x",
+    masterExperience: "Dinâmica 40x → 5x",
     zen: "x3",
     drop: "40%",
     maxLevel: "400",
