@@ -4,7 +4,7 @@ import path from "path";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const SIG_FILE = path.join("D:\dev\MuPatchFiles", "manifest.json.sig");
+const SIG_FILE = path.join("D:/dev/MuPatchFiles", "manifest.json.sig");
 
 export async function GET() {
   try {
