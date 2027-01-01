@@ -75,33 +75,10 @@ namespace mu::ui::window
             Rml::String sel_tier = "Não registrado";
             Rml::String sel_bonus;
             Rml::String sel_next;
-            Rml::String inv_match_text = "Arraste um item do inventário para esta janela, ou use Escolher item.";
+            Rml::String inv_match_text = "Nenhum item compatível no inventário.";
             bool can_register = false;
             bool confirm_open = false;
-            bool warn_open = false;
-            bool pick_mode = false;
-            Rml::String pick_label = "Escolher item";
             Rml::String confirm_text;
-            Rml::String confirm_name;
-            Rml::String confirm_level;
-            Rml::String confirm_opts;
-            Rml::String confirm_tier;
-            Rml::String warn_text;
-            Rml::String tier_row0;
-            Rml::String tier_row1;
-            Rml::String tier_row2;
-            Rml::String tier_row3;
-            Rml::String tier_row4;
-            bool tier_row0_cur = false;
-            bool tier_row1_cur = false;
-            bool tier_row2_cur = false;
-            bool tier_row3_cur = false;
-            bool tier_row4_cur = false;
-            bool tier_row0_lock = false;
-            bool tier_row1_lock = false;
-            bool tier_row2_lock = false;
-            bool tier_row3_lock = false;
-            bool tier_row4_lock = false;
 
             Rml::String def_bar_style = "width: 0%;";
             Rml::String hp_bar_style = "width: 0%;";
@@ -123,11 +100,6 @@ namespace mu::ui::window
         void RebuildView();
         void SelectEntry(int entryId);
         void SendCommand(const std::string& ascii);
-        void MarkAllDirty();
-        void BeginPick();
-        void PollPick();
-        void OfferItem(ITEM* item, int serverSlot, bool fromTradeOrShop);
-        void SubmitRegistration();
         void RenderItems3D();
         bool FindBestInventoryMatch(int entryId, int& outServerSlot, int& outItemLevel, int& outTier, bool& outExc, bool& outAnc) const;
 
@@ -159,20 +131,11 @@ namespace mu::ui::window
         bool m_Synced = false;
         bool m_AwaitingSync = false;
         double m_SyncRequestedAt = 0.0;
-        bool m_PickMode = false;
-        bool m_WarnNeeded = false;
-        bool m_LButtonWasDown = false;
-        int m_PendingFingerprint = 0;
-        int m_ConfirmType = -1;
-        int m_ConfirmLevel = 0;
-        int m_ConfirmExc = 0;
-        int m_ConfirmAnc = 0;
         int m_PendingRegSlot = -1;
         int m_PendingRegTier = -1;
         std::array<int, 12> m_VisibleItemTypes{};
         std::array<int, 12> m_VisibleItemLevels{};
         std::array<int, 12> m_VisibleItemExc{};
         std::array<int, 12> m_VisibleItemAnc{};
-        std::array<bool, 12> m_VisibleItemRegistered{};
     };
 }

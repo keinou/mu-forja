@@ -6,7 +6,6 @@
 </head>
 <body>
 	<div id="panel" data-model="mu_forja_collection">
-		<img id="cl_item_view" class="cl-item-layer"/>
 		<div class="mf-frame mf-frame-back"></div>
 		<div class="mf-frame mf-frame-top"></div>
 		<div class="mf-frame mf-frame-middle"></div>
@@ -42,15 +41,15 @@
 					<span class="cl-page">{{page_text}}</span>
 					<span class="mf-btn small" data-class-disabled="!can_next" data-event-click="cl_next()">&gt;</span>
 				</div>
-				<div class="cl-grid">
+				<div id="cl_item_view" class="cl-grid">
 					<div data-for="s : slots"
 						class="cl-card"
 						data-class-hidden="!s.visible"
 						data-class-reg="s.registered"
 						data-class-sel="s.selected"
+						data-class-match="s.hasMatch"
 						data-event-click="cl_select(s.entryId)">
 						<div class="cl-slot-3d" data-attr-id="s.slotDomId"></div>
-						<div class="cl-dim" data-class-hidden="s.registered"></div>
 						<div class="cl-card-name">{{s.name}}</div>
 						<div class="cl-tier-badge" data-attr-class="'cl-tier-badge ' + s.tierClass" data-class-hidden="!s.registered">{{s.tierBadge}}</div>
 					</div>
@@ -58,25 +57,25 @@
 			</div>
 
 			<div class="cl-side">
-				<div class="cl-box cl-detail">
+				<div class="cl-box">
 					<div class="cl-sel-title">{{sel_name}}</div>
-					<div class="cl-sel-sub">{{sel_cat}}</div>
-					<div class="cl-sel-status">{{sel_tier}}</div>
-					<div class="cl-tier-table">
-						<div class="cl-tier-row" data-class-current="tier_row0_cur" data-class-locked="tier_row0_lock"><span class="cl-tier-name">Base</span><span class="cl-tier-val">{{tier_row0}}</span></div>
-						<div class="cl-tier-row" data-class-current="tier_row1_cur" data-class-locked="tier_row1_lock"><span class="cl-tier-name">+9</span><span class="cl-tier-val">{{tier_row1}}</span></div>
-						<div class="cl-tier-row" data-class-current="tier_row2_cur" data-class-locked="tier_row2_lock"><span class="cl-tier-name">+13</span><span class="cl-tier-val">{{tier_row2}}</span></div>
-						<div class="cl-tier-row" data-class-current="tier_row3_cur" data-class-locked="tier_row3_lock"><span class="cl-tier-name">Excellent</span><span class="cl-tier-val">{{tier_row3}}</span></div>
-						<div class="cl-tier-row" data-class-current="tier_row4_cur" data-class-locked="tier_row4_lock"><span class="cl-tier-name">Ancient</span><span class="cl-tier-val">{{tier_row4}}</span></div>
-					</div>
-					<div class="cl-sel-next">{{sel_next}}</div>
+					<div class="cl-sel-sub">{{sel_cat}} · {{sel_tier}}</div>
+					<div class="cl-sel-line gold">{{sel_bonus}}</div>
+					<div class="cl-sel-line dim">{{sel_next}}</div>
 				</div>
 
 				<div class="cl-box">
-					<div class="cl-box-title">Registrar</div>
+					<div class="cl-box-title">Inventário</div>
 					<div class="cl-sel-line">{{inv_match_text}}</div>
-					<div class="cl-actions">
-						<span class="mf-btn full" data-class-active="pick_mode" data-event-click="cl_pick()">{{pick_label}}</span>
+					<div class="cl-actions" data-class-hidden="confirm_open">
+						<span class="mf-btn full" data-class-hidden="!can_register" data-event-click="cl_ask_reg()">Registrar do Inventário</span>
+					</div>
+					<div class="cl-confirm" data-class-hidden="!confirm_open">
+						<div class="cl-confirm-msg">{{confirm_text}}</div>
+						<div class="cl-confirm-row">
+							<span class="mf-btn danger" data-event-click="cl_confirm_reg()">Confirmar</span>
+							<span class="mf-btn" data-event-click="cl_cancel_reg()">Cancelar</span>
+						</div>
 					</div>
 				</div>
 
@@ -93,30 +92,6 @@
 		</div>
 
 		<div class="cl-footer" data-class-warn="status_warn">{{status_text}}</div>
-
-		<div class="cl-modal" data-class-hidden="!confirm_open">
-			<div class="cl-dialog">
-				<div class="cl-dialog-title" data-class-hidden="warn_open">Confirmar registro</div>
-				<div class="cl-dialog-title warn" data-class-hidden="!warn_open">Atenção: item valioso</div>
-				<div class="cl-dialog-body">
-					<div class="cl-confirm-slot" id="cl_confirm_slot"></div>
-					<div class="cl-dialog-info">
-						<div class="cl-sel-title">{{confirm_name}}</div>
-						<div class="cl-sel-line">{{confirm_level}}</div>
-						<div class="cl-sel-line">{{confirm_opts}}</div>
-						<div class="cl-sel-line gold">{{confirm_tier}}</div>
-					</div>
-				</div>
-				<div class="cl-dialog-msg" data-class-hidden="warn_open">Este item será CONSUMIDO. Confirmar?</div>
-				<div class="cl-dialog-msg warn" data-class-hidden="!warn_open">{{warn_text}}</div>
-				<div class="cl-confirm-row">
-					<span class="mf-btn danger" data-class-hidden="warn_open" data-event-click="cl_confirm_reg()">Confirmar</span>
-					<span class="mf-btn danger" data-class-hidden="!warn_open" data-event-click="cl_confirm_warn()">Sim, consumir mesmo assim</span>
-					<span class="mf-btn" data-event-click="cl_cancel_reg()">Cancelar</span>
-				</div>
-			</div>
-		</div>
 	</div>
-<div class="hidden">{{can_register}}{{confirm_text}}{{sel_bonus}}</div>
 </body>
 </rml>

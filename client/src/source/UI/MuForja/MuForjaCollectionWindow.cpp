@@ -11,8 +11,6 @@
 #include "UI/RmlBridge/RmlPointer.h"
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "Engine/Object/ZzzInventory.h"
-#include "Render/Textures/ZzzOpenglUtil.h"
-#include "Engine/Object/ZzzInfomation.h"
 #include "Scenes/SceneCore.h"
 
 #include <RmlUi/Core/DataModelHandle.h>
@@ -401,27 +399,32 @@ void CMuForjaCollectionWindow::SelectEntry(int entryId)
         m.sel_next = "Tier máximo atingido para esta entrada.";
     }
 
-    for (int t = 0; t <= 4; ++t)
+    int slot = -1, lv = 0, newTier = -1;
+    bool exc = false, anc = false;
+    if (FindBestInventoryMatch(entryId, slot, lv, newTier, exc, anc))
     {
-        const bool locked = t > static_cast<int>(e->maxTier);
-        const bool current = (t == curTier);
-        const std::string val = locked ? std::string("-") : FormatEntryBonus(*e, t);
-        switch (t)
-        {
-        case 0: m.tier_row0 = val; m.tier_row0_cur = current; m.tier_row0_lock = locked; break;
-        case 1: m.tier_row1 = val; m.tier_row1_cur = current; m.tier_row1_lock = locked; break;
-        case 2: m.tier_row2 = val; m.tier_row2_cur = current; m.tier_row2_lock = locked; break;
-        case 3: m.tier_row3 = val; m.tier_row3_cur = current; m.tier_row3_lock = locked; break;
-        default: m.tier_row4 = val; m.tier_row4_cur = current; m.tier_row4_lock = locked; break;
-        }
+        m_PendingRegSlot = slot;
+        m_PendingRegTier = newTier;
+        char buf[128];
+        std::snprintf(buf, sizeof(buf), "No inventário: +%d%s%s -> tier %s",
+            lv, exc ? " Exc" : "", anc ? " Anc" : "", TierName(newTier));
+        m.inv_match_text = buf;
+        m.can_register = true;
+
+        char cbuf[180];
+        std::snprintf(cbuf, sizeof(cbuf), "Consumir %s (+%d) para registrar em %s? O item some para sempre.",
+            e->name, lv, TierName(newTier));
+        m.confirm_text = cbuf;
     }
-    if (!m_PickMode && !m.confirm_open)
+    else
     {
-        m.inv_match_text = "Arraste o item exato do inventário para esta janela, ou clique em Escolher item e depois no item.";
+        m_PendingRegSlot = -1;
+        m_PendingRegTier = -1;
+        m.inv_match_text = curTier >= static_cast<int>(e->maxTier)
+            ? "Entrada já está no tier máximo."
+            : "Sem cópia melhor no inventário.";
+        m.can_register = false;
     }
-    m.can_register = false;
-    m.pick_mode = m_PickMode;
-    m.pick_label = m_PickMode ? "Cancelar escolha" : "Escolher item";
 
     {
         static constexpr const char* kAll[] = {
@@ -522,7 +525,7 @@ void CMuForjaCollectionWindow::RebuildView()
             gs.entryId = eid;
             gs.registered = (tier >= 0);
             gs.selected = (eid == m_SelectedEntryId);
-            gs.name = e->name;
+            gs.name = TruncateLabel(e->name, 14);
             gs.tierBadge = tier >= 0 ? TierShort(tier) : "";
             gs.tierClass = TierCssClass(tier);
 
@@ -534,7 +537,6 @@ void CMuForjaCollectionWindow::RebuildView()
             m_VisibleItemLevels[s] = (tier == 1) ? (9 << 3) : (tier >= 2 ? (13 << 3) : 0);
             m_VisibleItemExc[s] = (tier == 3) ? 1 : 0;
             m_VisibleItemAnc[s] = (tier == 4) ? 1 : 0;
-            m_VisibleItemRegistered[s] = (tier >= 0);
         }
         m.slots.push_back(std::move(gs));
     }
@@ -547,17 +549,6 @@ void CMuForjaCollectionWindow::RenderItems3D()
     Rml::ElementDocument* doc = m_View.Document();
     if (!doc || !IsVisible())
         return;
-
-    if (m_View.GetModel().confirm_open && m_ConfirmType >= 0)
-    {
-        Rml::Element* cel = doc->GetElementById("cl_confirm_slot");
-        Rml::Vector2f coff, csize;
-        if (cel && UI::RmlBridge::DrawnContentBox(*cel, coff, csize) && csize.x > 0.f && csize.y > 0.f)
-        {
-            ::RenderItem3D(coff.x, coff.y, csize.x, csize.y, m_ConfirmType, m_ConfirmLevel, m_ConfirmExc, m_ConfirmAnc, false);
-        }
-        return;
-    }
 
     char idBuf[24];
     for (int s = 0; s < kPageSize; ++s)
@@ -578,12 +569,6 @@ void CMuForjaCollectionWindow::RenderItems3D()
             m_VisibleItemExc[s],
             m_VisibleItemAnc[s],
             false);
-        // Not registered yet: darken the model itself. The item layer is drawn above the
-        // document, so a DOM overlay could not dim it.
-        if (!m_VisibleItemRegistered[s])
-        {
-            RenderColorQuadARGB(offset.x, offset.y, size.x, size.y, 0xB00A0806u);
-        }
     }
 }
 
@@ -629,29 +614,6 @@ void CMuForjaCollectionWindow::BindModel(Rml::DataModelConstructor& c, Model& mo
     c.Bind("inv_match_text", &model.inv_match_text);
     c.Bind("can_register", &model.can_register);
     c.Bind("confirm_open", &model.confirm_open);
-    c.Bind("warn_open", &model.warn_open);
-    c.Bind("pick_mode", &model.pick_mode);
-    c.Bind("pick_label", &model.pick_label);
-    c.Bind("confirm_name", &model.confirm_name);
-    c.Bind("confirm_level", &model.confirm_level);
-    c.Bind("confirm_opts", &model.confirm_opts);
-    c.Bind("confirm_tier", &model.confirm_tier);
-    c.Bind("warn_text", &model.warn_text);
-    c.Bind("tier_row0", &model.tier_row0);
-    c.Bind("tier_row1", &model.tier_row1);
-    c.Bind("tier_row2", &model.tier_row2);
-    c.Bind("tier_row3", &model.tier_row3);
-    c.Bind("tier_row4", &model.tier_row4);
-    c.Bind("tier_row0_cur", &model.tier_row0_cur);
-    c.Bind("tier_row1_cur", &model.tier_row1_cur);
-    c.Bind("tier_row2_cur", &model.tier_row2_cur);
-    c.Bind("tier_row3_cur", &model.tier_row3_cur);
-    c.Bind("tier_row4_cur", &model.tier_row4_cur);
-    c.Bind("tier_row0_lock", &model.tier_row0_lock);
-    c.Bind("tier_row1_lock", &model.tier_row1_lock);
-    c.Bind("tier_row2_lock", &model.tier_row2_lock);
-    c.Bind("tier_row3_lock", &model.tier_row3_lock);
-    c.Bind("tier_row4_lock", &model.tier_row4_lock);
     c.Bind("confirm_text", &model.confirm_text);
 
     c.Bind("def_bar_style", &model.def_bar_style);
@@ -707,242 +669,51 @@ void CMuForjaCollectionWindow::BindModel(Rml::DataModelConstructor& c, Model& mo
             RebuildView();
         }
     });
-    
-    c.BindEventCallback("cl_pick", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
-        BeginPick();
+    c.BindEventCallback("cl_ask_reg", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
+        if (m_PendingRegSlot >= 12)
+        {
+            m_View.GetModel().confirm_open = true;
+            {
+        static constexpr const char* kAll[] = {
+            "summary_counts","summary_sets","summary_bonus","cat_title","page_text","can_prev","can_next",
+            "sel_name","sel_cat","sel_tier","sel_bonus","sel_next","inv_match_text","can_register",
+            "confirm_open","confirm_text","def_bar_style","hp_bar_style","dmg_bar_style",
+            "def_val_text","hp_val_text","dmg_val_text","status_text","status_warn","categories","slots"
+        };
+        for (const char* f : kAll) m_View.MarkDirty(f);
+    }
+        }
     });
     c.BindEventCallback("cl_cancel_reg", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
-        auto& m = m_View.GetModel();
-        m.confirm_open = false;
-        m.warn_open = false;
-        m_PendingRegSlot = -1;
-        MarkAllDirty();
+        m_View.GetModel().confirm_open = false;
+        {
+        static constexpr const char* kAll[] = {
+            "summary_counts","summary_sets","summary_bonus","cat_title","page_text","can_prev","can_next",
+            "sel_name","sel_cat","sel_tier","sel_bonus","sel_next","inv_match_text","can_register",
+            "confirm_open","confirm_text","def_bar_style","hp_bar_style","dmg_bar_style",
+            "def_val_text","hp_val_text","dmg_val_text","status_text","status_warn","categories","slots"
+        };
+        for (const char* f : kAll) m_View.MarkDirty(f);
+    }
     });
     c.BindEventCallback("cl_confirm_reg", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
-        if (m_PendingRegSlot < 12) return;
-        if (m_WarnNeeded)
+        if (m_PendingRegSlot >= 12)
         {
-            m_View.GetModel().warn_open = true;
-            MarkAllDirty();
-            return;
+            char cmd[64];
+            std::snprintf(cmd, sizeof(cmd), "/colecao reg %d", m_PendingRegSlot);
+            m_View.GetModel().confirm_open = false;
+            {
+        static constexpr const char* kAll[] = {
+            "summary_counts","summary_sets","summary_bonus","cat_title","page_text","can_prev","can_next",
+            "sel_name","sel_cat","sel_tier","sel_bonus","sel_next","inv_match_text","can_register",
+            "confirm_open","confirm_text","def_bar_style","hp_bar_style","dmg_bar_style",
+            "def_val_text","hp_val_text","dmg_val_text","status_text","status_warn","categories","slots"
+        };
+        for (const char* f : kAll) m_View.MarkDirty(f);
+    }
+            SendCommand(cmd);
         }
-        SubmitRegistration();
     });
-    c.BindEventCallback("cl_confirm_warn", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
-        if (m_PendingRegSlot < 12) return;
-        SubmitRegistration();
-    });
-}
-
-
-void CMuForjaCollectionWindow::MarkAllDirty()
-{
-    static constexpr const char* kAll[] = {
-        "summary_counts","summary_sets","summary_bonus","cat_title","page_text","can_prev","can_next",
-        "sel_name","sel_cat","sel_tier","sel_bonus","sel_next","inv_match_text","can_register",
-        "confirm_open","confirm_text","def_bar_style","hp_bar_style","dmg_bar_style",
-        "def_val_text","hp_val_text","dmg_val_text","status_text","status_warn","categories","slots",
-        "warn_open","pick_mode","pick_label","confirm_name","confirm_level","confirm_opts","confirm_tier","warn_text",
-        "tier_row0","tier_row1","tier_row2","tier_row3","tier_row4",
-        "tier_row0_cur","tier_row1_cur","tier_row2_cur","tier_row3_cur","tier_row4_cur",
-        "tier_row0_lock","tier_row1_lock","tier_row2_lock","tier_row3_lock","tier_row4_lock"
-    };
-    for (const char* f : kAll) m_View.MarkDirty(f);
-}
-
-void CMuForjaCollectionWindow::BeginPick()
-{
-    m_PickMode = !m_PickMode;
-    auto& m = m_View.GetModel();
-    m.pick_mode = m_PickMode;
-    m.pick_label = m_PickMode ? "Cancelar escolha" : "Escolher item";
-    m.inv_match_text = m_PickMode
-        ? "Clique no item do inventário que deseja registrar, ou arraste-o até aqui."
-        : "Arraste o item exato do inventário para esta janela, ou clique em Escolher item e depois no item.";
-    if (m_PickMode && g_pNewUISystem && !g_pNewUISystem->IsVisible(INTERFACE_INVENTORY))
-    {
-        g_pNewUISystem->Show(INTERFACE_INVENTORY);
-    }
-    MarkAllDirty();
-}
-
-void CMuForjaCollectionWindow::SubmitRegistration()
-{
-    if (m_PendingRegSlot < 12) return;
-    char cmd[96];
-    std::snprintf(cmd, sizeof(cmd), "/colecao reg %d %d", m_PendingRegSlot, m_PendingFingerprint);
-    SendCommand(cmd);
-    auto& m = m_View.GetModel();
-    m.confirm_open = false;
-    m.warn_open = false;
-    m_PendingRegSlot = -1;
-    m_PickMode = false;
-    MarkAllDirty();
-}
-
-static int FingerprintOf(const ITEM* it)
-{
-    const int lv = (it->Level >> 3) & 15;
-    const int exc = it->ExcellentFlags != 0 ? 1 : 0;
-    const int anc = it->AncientDiscriminator != 0 ? 1 : 0;
-    const int luck = it->HasLuck ? 1 : 0;
-    const int skill = it->HasSkill ? 1 : 0;
-    return (it->Type & 0xFFFF) | (lv << 16) | (exc << 20) | (anc << 21) | (luck << 22) | (skill << 23);
-}
-
-
-// True when the item shares an Ancient set with a piece the character is wearing.
-static bool WornSetPieceOf(const ITEM* item)
-{
-    if (!item || item->AncientDiscriminator == 0 || CharacterMachine == nullptr)
-        return false;
-    for (int i = 0; i < MAX_EQUIPMENT; ++i)
-    {
-        const ITEM* worn = &CharacterMachine->Equipment[i];
-        if (worn->Type < 0)
-            continue;
-        if (worn->AncientDiscriminator != 0 && worn->AncientDiscriminator == item->AncientDiscriminator)
-            return true;
-    }
-    return false;
-}
-
-void CMuForjaCollectionWindow::OfferItem(ITEM* item, int serverSlot, bool fromTradeOrShop)
-{
-    auto& m = m_View.GetModel();
-    if (!item) return;
-    if (fromTradeOrShop)
-    {
-        m.status_warn = true;
-        m.status_text = "Itens em troca ou na loja pessoal não podem ser registrados.";
-        MarkAllDirty();
-        return;
-    }
-    if (serverSlot < MAX_EQUIPMENT_INDEX)
-    {
-        m.status_warn = true;
-        m.status_text = "Itens equipados não podem ser registrados. Tire o item do corpo antes.";
-        MarkAllDirty();
-        return;
-    }
-
-    const EntryDef* e = nullptr;
-    for (int i = 0; i < kEntryCount; ++i)
-    {
-        const int type = static_cast<int>(kEntries[i].group) * MAX_ITEM_INDEX + static_cast<int>(kEntries[i].number);
-        if (type == item->Type) { e = &kEntries[i]; break; }
-    }
-    if (!e)
-    {
-        m.status_warn = true;
-        m.status_text = "Este item não faz parte da Coleção da Forja.";
-        MarkAllDirty();
-        return;
-    }
-
-    const int lv = (item->Level >> 3) & 15;
-    const bool exc = item->ExcellentFlags != 0;
-    const bool anc = item->AncientDiscriminator != 0;
-    const int tier = ComputeItemTierLocal(lv, exc, anc, e->maxTier);
-    const int curState = m_EntryState[e->id];
-    const int curTier = curState > 0 ? (curState - 1) : -1;
-    if (tier <= curTier)
-    {
-        m.status_warn = true;
-        m.status_text = "Este item não melhora o tier já registrado.";
-        MarkAllDirty();
-        return;
-    }
-
-    m_PendingRegSlot = serverSlot;
-    m_PendingRegTier = tier;
-    m_PendingFingerprint = FingerprintOf(item);
-    m_ConfirmType = item->Type;
-    m_ConfirmLevel = item->Level;
-    m_ConfirmExc = exc ? 1 : 0;
-    m_ConfirmAnc = anc ? 1 : 0;
-    m_PickMode = false;
-    m.pick_mode = false;
-    m.pick_label = "Escolher item";
-
-    m.confirm_name = e->name;
-    char buf[160];
-    std::snprintf(buf, sizeof(buf), "Nível +%d · slot %d", lv, serverSlot);
-    m.confirm_level = buf;
-    std::string opts;
-    if (item->HasLuck) opts += "Luck ";
-    if (item->HasSkill) opts += "Skill ";
-    if (exc) opts += "Excellent ";
-    if (anc) opts += "Ancient ";
-    if (item->OptionLevel > 0)
-    {
-        std::snprintf(buf, sizeof(buf), "Opção +%d ", item->OptionLevel * 4);
-        opts += buf;
-    }
-    m.confirm_opts = opts.empty() ? "Sem Luck, Skill, Excellent ou Ancient" : opts;
-    std::snprintf(buf, sizeof(buf), "Será registrado como %s: %s", TierName(tier), FormatEntryBonus(*e, tier).c_str());
-    m.confirm_tier = buf;
-
-    std::string warn;
-    const int rawTier = anc ? 4 : (exc ? 3 : (lv >= 13 ? 2 : (lv >= 9 ? 1 : 0)));
-    if (rawTier > tier)
-        warn += "O item vale mais que o tier que será registrado. ";
-    if (item->HasLuck || item->HasSkill)
-        warn += "O item tem Luck ou Skill. ";
-    const int needed = tier <= 0 ? 0 : (tier == 1 ? 9 : 13);
-    if (!exc && !anc && lv > needed)
-        warn += "O nível é maior do que o necessário para este tier. ";
-    if (WornSetPieceOf(item))
-        warn += "Este item faz parte de um set que você está usando. ";
-    else if (anc)
-        warn += "O item pertence a um set Ancient. ";
-    m_WarnNeeded = !warn.empty();
-    if (m_WarnNeeded)
-        warn += "Confirme de novo somente se quiser consumir este item.";
-    m.warn_text = warn;
-    m.confirm_open = true;
-    m.warn_open = false;
-    m.status_warn = false;
-    MarkAllDirty();
-}
-
-void CMuForjaCollectionWindow::PollPick()
-{
-    if (!IsVisible() || m_View.GetModel().confirm_open)
-        return;
-    const bool down = IsPress(VK_LBUTTON);
-    const bool clicked = down && !m_LButtonWasDown;
-    m_LButtonWasDown = down;
-    if (!clicked)
-        return;
-
-    Rml::ElementDocument* doc = m_View.Document();
-    const bool overWindow = doc && UI::RmlBridge::IsPointerOver(doc);
-
-    if (g_pPickedItem && g_pPickedItem->GetItem() && overWindow)
-    {
-        ITEM* it = g_pPickedItem->GetItem();
-        const STORAGE_TYPE src = g_pPickedItem->GetSourceStorageType();
-        const bool bad = src == STORAGE_TYPE::TRADE || src == STORAGE_TYPE::MYSHOP;
-        int slot = g_pPickedItem->GetSourceLinealPos();
-        if (src != STORAGE_TYPE::INVENTORY && !bad)
-            slot = -1;
-        OfferItem(it, slot, bad || slot < 0);
-        return;
-    }
-
-    if (!m_PickMode || overWindow || !g_pMyInventory)
-        return;
-    if (!g_pNewUISystem || !g_pNewUISystem->IsVisible(INTERFACE_INVENTORY))
-        return;
-    CInventoryCtrl* ctrl = g_pMyInventory->GetInventoryCtrl();
-    if (!ctrl)
-        return;
-    ITEM* it = ctrl->FindItemAtPointer();
-    if (!it)
-        return;
-    const int slot = MAX_EQUIPMENT_INDEX + static_cast<int>(it->y) * 8 + static_cast<int>(it->x);
-    OfferItem(it, slot, false);
 }
 
 bool CMuForjaCollectionWindow::UpdateMouseEvent()
@@ -965,7 +736,6 @@ bool CMuForjaCollectionWindow::UpdateKeyEvent()
 bool CMuForjaCollectionWindow::Update()
 {
     ApplyPendingMessages();
-    PollPick();
     if (IsVisible() && m_AwaitingSync && !m_Synced && (WorldTime - m_SyncRequestedAt) > 4000.0)
     {
         m_AwaitingSync = false;
