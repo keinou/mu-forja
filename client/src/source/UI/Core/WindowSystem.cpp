@@ -350,6 +350,12 @@ bool CSystem::LoadMainSceneInterface()
         return false;
     }
 
+    m_pMuForjaCollectionWindow = new CMuForjaCollectionWindow;
+    if (m_pMuForjaCollectionWindow->Create(m_pNewUIMng) == false)
+    {
+        return false;
+    }
+
     m_pNewKanturuInfoWindow = new CKanturuInfoWindow;
     if (m_pNewKanturuInfoWindow->Create(m_pNewUIMng) == false)
     {

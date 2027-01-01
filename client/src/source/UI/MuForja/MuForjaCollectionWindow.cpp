@@ -178,7 +178,15 @@ void CMuForjaCollectionWindow::Show(bool bShow)
     CObject::Show(bShow);
     if (bShow)
     {
-        m_View.GetModel().confirm_open = false;
+        auto& model = m_View.GetModel();
+        model.confirm_open = false;
+        if (!m_Synced)
+        {
+            m_AwaitingSync = true;
+            m_SyncRequestedAt = WorldTime;
+            model.status_warn = false;
+            model.status_text = "Carregando a Coleção da Forja...";
+        }
         SendCommand("/colecao sync");
         RebuildView();
     }
@@ -298,6 +306,11 @@ void CMuForjaCollectionWindow::ApplyPendingMessages()
             if (!IsVisible())
                 Show(true);
             continue;
+        }
+        if (parts[1] == "ST" || parts[1] == "CH" || parts[1] == "OK" || parts[1] == "ERR")
+        {
+            m_Synced = true;
+            m_AwaitingSync = false;
         }
         else if (parts[1] == "ST" && parts.size() >= 9)
         {
@@ -723,6 +736,14 @@ bool CMuForjaCollectionWindow::UpdateKeyEvent()
 bool CMuForjaCollectionWindow::Update()
 {
     ApplyPendingMessages();
+    if (IsVisible() && m_AwaitingSync && !m_Synced && (WorldTime - m_SyncRequestedAt) > 4000.0)
+    {
+        m_AwaitingSync = false;
+        auto& model = m_View.GetModel();
+        model.status_warn = true;
+        model.status_text = "Servidor sem Coleção. A janela abre mesmo assim; os dados aparecem quando o servidor responder.";
+        RebuildView();
+    }
     SyncVisibility();
     return true;
 }

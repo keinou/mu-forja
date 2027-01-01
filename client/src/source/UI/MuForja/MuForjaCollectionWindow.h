@@ -128,6 +128,9 @@ namespace mu::ui::window
         int m_ActiveCategory = 0;
         int m_Page = 0;
         int m_SelectedEntryId = 1;
+        bool m_Synced = false;
+        bool m_AwaitingSync = false;
+        double m_SyncRequestedAt = 0.0;
         int m_PendingRegSlot = -1;
         int m_PendingRegTier = -1;
         std::array<int, 12> m_VisibleItemTypes{};
