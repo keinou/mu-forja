@@ -79,11 +79,16 @@ export function classifyItemTier(item: Item, maxTier: number): number {
 }
 
 export type InventoryMatch = {
+  fingerprint?: number;
+  warn?: boolean;
+  warnText?: string;
   slot: number;
   tier: number;
   level: number;
   isExcellent: boolean;
   isAncient: boolean;
+  hasLuck?: boolean;
+  hasSkill?: boolean;
 };
 
 class CollectionStore {
@@ -154,7 +159,7 @@ class CollectionStore {
     }
   }
 
-  registerSlot(slot: number): void {
+  registerSlot(slot: number, fingerprint?: number): void {
     if (this.busy) return;
     runInAction(() => {
       this.busy = true;
@@ -162,7 +167,7 @@ class CollectionStore {
       this.statusError = false;
     });
     try {
-      Social.sendChat('/colecao reg ' + slot);
+      Social.sendChat('/colecao reg ' + slot + (fingerprint === undefined ? '' : ' ' + fingerprint));
     } catch {
       runInAction(() => {
         this.busy = false;
@@ -170,6 +175,60 @@ class CollectionStore {
     }
   }
 
+
+  listBagCandidates(): { slot: number; entry: CollectionEntry; match: InventoryMatch }[] {
+    const items = Hero.items;
+    const out: { slot: number; entry: CollectionEntry; match: InventoryMatch }[] = [];
+    if (!items) return out;
+    for (let slot = 12; slot < items.length; slot++) {
+      const it = items[slot];
+      if (!it) continue;
+      const entry = COLLECTION_CATALOG.entries.find(e => e.g === it.group && e.n === it.num);
+      if (!entry) continue;
+      const tier = classifyItemTier(it, entry.maxTier);
+      if (tier <= this.getTier(entry.id)) continue;
+      const lv = it.lvl ?? 0;
+      const exc = Boolean(it.isExcellent);
+      const anc = Boolean(it.isAncient);
+      const luck = Boolean(it.luck);
+      const skill = Boolean(it.hasSkill);
+      const type = it.group * 512 + it.num;
+      const fingerprint = (type & 0xffff) | ((lv & 15) << 16) | ((exc ? 1 : 0) << 20) | ((anc ? 1 : 0) << 21) | ((luck ? 1 : 0) << 22) | ((skill ? 1 : 0) << 23);
+      const raw = anc ? 4 : exc ? 3 : lv >= 13 ? 2 : lv >= 9 ? 1 : 0;
+      const reasons: string[] = [];
+      if (raw > tier) reasons.push('O item vale mais que o tier que será registrado.');
+      if (luck || skill) reasons.push('O item tem Luck ou Skill.');
+      const needed = tier <= 0 ? 0 : tier === 1 ? 9 : 13;
+      if (!exc && !anc && lv > needed) reasons.push('O nível é maior do que o necessário.');
+      const disc = it.ancientDiscriminator ?? 0;
+      let wornSet = false;
+      if (disc > 0) {
+        for (let eq = 0; eq < 12 && eq < items.length; eq++) {
+          const worn = items[eq];
+          if (worn && (worn.ancientDiscriminator ?? 0) === disc) { wornSet = true; break; }
+        }
+      }
+      if (wornSet) reasons.push('Este item faz parte de um set que você está usando.');
+      else if (anc) reasons.push('O item pertence a um set Ancient.');
+      out.push({
+        slot,
+        entry,
+        match: {
+          slot,
+          tier,
+          level: lv,
+          isExcellent: exc,
+          isAncient: anc,
+          hasLuck: luck,
+          hasSkill: skill,
+          fingerprint,
+          warn: reasons.length > 0,
+          warnText: reasons.join(' ') + (reasons.length ? ' Confirme de novo somente se quiser consumir este item.' : ''),
+        },
+      });
+    }
+    return out;
+  }
   findBestInventoryMatch(entry: CollectionEntry): InventoryMatch | null {
     const items = Hero.items;
     if (!items || items.length <= 12) return null;

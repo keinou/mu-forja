@@ -60,7 +60,13 @@ public class ItemCollectionChatCommandPlugIn : IChatCommandPlugIn
                         return;
                     }
 
-                    var msg = await ItemCollectionService.RegisterFromSlotAsync(player, slot).ConfigureAwait(false);
+                    int? fingerprint = null;
+                    if (parts.Length >= 4 && int.TryParse(parts[3], out var fpParsed))
+                    {
+                        fingerprint = fpParsed;
+                    }
+
+                    var msg = await ItemCollectionService.RegisterFromSlotAsync(player, slot, fingerprint).ConfigureAwait(false);
                     if (!string.IsNullOrEmpty(msg))
                     {
                         await player.ShowBlueMessageAsync(msg).ConfigureAwait(false);

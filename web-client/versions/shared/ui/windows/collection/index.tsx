@@ -34,6 +34,8 @@ export const CollectionWindow = observer(function CollectionWindow() {
   const [viewMode, setViewMode] = useState<'items' | 'sets'>('items');
   const [search, setSearch] = useState<string>('');
   const [confirmTarget, setConfirmTarget] = useState<{ entry: CollectionEntry; match: InventoryMatch } | null>(null);
+  const [chooseOpen, setChooseOpen] = useState(false);
+  const [warnStep, setWarnStep] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (ev: KeyboardEvent) => {
@@ -152,6 +154,7 @@ export const CollectionWindow = observer(function CollectionWindow() {
         </section>
 
         <div className="fc-toolbar">
+          <button type="button" className="fc-btn-register" onClick={() => { setChooseOpen(v => !v); setConfirmTarget(null); setWarnStep(false); }}>Escolher item</button>
           <div className="fc-tabs">
             <button type="button" className={viewMode === 'items' ? 'active' : ''} onClick={() => setViewMode('items')}>
               {t('collection.tabItems')} ({Collection.totalEntries})
@@ -195,7 +198,6 @@ export const CollectionWindow = observer(function CollectionWindow() {
               <div className="fc-grid">
                 {entriesInCat.map(entry => {
                   const tier = Collection.getTier(entry.id);
-                  const match = Collection.findBestInventoryMatch(entry);
                   const registered = tier >= 0;
                   return (
                     <div key={entry.id} className={'fc-card' + (registered ? ' tier-' + tier : ' unregistered')}>
@@ -222,20 +224,7 @@ export const CollectionWindow = observer(function CollectionWindow() {
                       </div>
                       <div className="fc-card-foot">
                         <span className="fc-max-tier">Máx: {tierLabel(entry.maxTier)}</span>
-                        {match ? (
-                          <button
-                            type="button"
-                            className="fc-btn-register"
-                            disabled={Collection.busy}
-                            onClick={() => setConfirmTarget({ entry, match })}
-                          >
-                            {t('collection.registerBtn', { tier: tierLabel(match.tier) })}
-                          </button>
-                        ) : (
-                          <span className="fc-no-match">
-                            {tier >= entry.maxTier ? t('collection.maxed') : t('collection.needInBag')}
-                          </span>
-                        )}
+                        <span className="fc-no-match">{registered ? tierLabel(tier) : t('collection.unregistered')}</span>
                       </div>
                     </div>
                   );
@@ -260,6 +249,21 @@ export const CollectionWindow = observer(function CollectionWindow() {
           </main>
         </div>
 
+                {chooseOpen && (
+          <div className="fc-choose">
+            <strong>Escolha o item exato do inventário</strong>
+            <div className="fc-choose-list">
+              {Collection.listBagCandidates().map(c => (
+                <button key={c.slot} type="button" className="fc-choose-item" onClick={() => { setChooseOpen(false); setWarnStep(false); setConfirmTarget({ entry: c.entry, match: c.match }); }}>
+                  <img src={itemSpriteUrl(c.entry.g, c.entry.n)} alt={c.entry.name} />
+                  <span>{c.entry.name} +{c.match.level}{c.match.isExcellent ? ' Exc' : ''}{c.match.isAncient ? ' Anc' : ''} - slot {c.slot} - {tierLabel(c.match.tier)}</span>
+                </button>
+              ))}
+              {Collection.listBagCandidates().length === 0 && <span>Nenhum item registrável no inventário.</span>}
+            </div>
+          </div>
+        )}
+
         <footer className="fc-footer">
           <span className={'fc-status' + (Collection.statusError ? ' error' : '')}>
             {Collection.statusText || t('collection.footerHint')}
@@ -271,6 +275,15 @@ export const CollectionWindow = observer(function CollectionWindow() {
           <div className="fc-confirm-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setConfirmTarget(null); }}>
             <div className="fc-confirm-box">
               <h3>{t('collection.confirmTitle')}</h3>
+              <div className="fc-confirm-item">
+                <img src={itemSpriteUrl(confirmTarget.entry.g, confirmTarget.entry.n)} alt={confirmTarget.entry.name} />
+                <div className="fc-confirm-item-info">
+                  <strong>{confirmTarget.entry.name} +{confirmTarget.match.level}</strong>
+                  <span>Slot {confirmTarget.match.slot} do inventÃ¡rio</span>
+                  <span>{[confirmTarget.match.hasLuck ? 'Luck' : '', confirmTarget.match.hasSkill ? 'Skill' : '', confirmTarget.match.isExcellent ? 'Excellent' : '', confirmTarget.match.isAncient ? 'Ancient' : ''].filter(Boolean).join(', ') || 'Sem Luck, Skill, Excellent ou Ancient'}</span>
+                  <span className="fc-confirm-tier">SerÃ¡ registrado como {tierLabel(confirmTarget.match.tier)}</span>
+                </div>
+              </div>
               <p>
                 {t('collection.confirmBody', {
                   name: confirmTarget.entry.name,
@@ -278,7 +291,7 @@ export const CollectionWindow = observer(function CollectionWindow() {
                   slot: String(confirmTarget.match.slot),
                 })}
               </p>
-              <p className="fc-confirm-warn">{t('collection.confirmWarn')}</p>
+              <p className="fc-confirm-warn">{warnStep ? confirmTarget.match.warnText : 'Este item será CONSUMIDO. Confirmar?'}</p>
               <div className="fc-confirm-actions">
                 <button type="button" className="fc-btn-subtle" onClick={() => setConfirmTarget(null)}>
                   {t('collection.cancel')}
@@ -287,12 +300,18 @@ export const CollectionWindow = observer(function CollectionWindow() {
                   type="button"
                   className="fc-btn-danger"
                   onClick={() => {
+                    if (confirmTarget.match.warn && !warnStep) {
+                      setWarnStep(true);
+                      return;
+                    }
                     const slot = confirmTarget.match.slot;
+                    const fp = confirmTarget.match.fingerprint;
                     setConfirmTarget(null);
-                    Collection.registerSlot(slot);
+                    setWarnStep(false);
+                    Collection.registerSlot(slot, fp);
                   }}
                 >
-                  {t('collection.confirmOk')}
+                  {warnStep ? 'Sim, consumir mesmo assim' : t('collection.confirmOk')}
                 </button>
               </div>
             </div>

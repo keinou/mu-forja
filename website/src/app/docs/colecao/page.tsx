@@ -74,7 +74,7 @@ export default async function ColecaoDocsPage() {
           <div className="col-rule-card">
             <small>Economia</small>
             <h3>Consome o item</h3>
-            <p>Ao registrar, o item do inventário é consumido permanentemente mediante confirmação. Itens equipados nunca são aceitos — tire da mão ou do corpo antes.</p>
+            <p>Nada é escolhido automaticamente. Arraste o item exato do inventário até a janela da Coleção, ou clique em <strong>Escolher item</strong> e depois no item. A confirmação mostra esse item (modelo, nome, nível, Luck, Skill, Excellent e Ancient) e o tier que será registrado, com o aviso <strong>Este item será CONSUMIDO. Confirmar?</strong>. Se o item vale mais que o tier ganho, tem Luck ou Skill, tem nível acima do necessário ou faz parte de um set que você está usando, uma segunda confirmação é pedida. Itens equipados, em troca ou na loja pessoal não podem ser registrados. O servidor só consome o slot confirmado se o item ainda for o mesmo.</p>
           </div>
           <div className="col-rule-card">
             <small>Upgrade de Tier</small>
@@ -84,7 +84,7 @@ export default async function ColecaoDocsPage() {
           <div className="col-rule-card">
             <small>Como Abrir</small>
             <h3>Tecla N ou /colecao</h3>
-            <p>No cliente desktop e no Web Client, pressione <kbd className="docs-kbd">N</kbd> para abrir a janela da Coleção. Pelo chat, use <code>/colecao</code> ou <code>/colecao reg &lt;slot&gt;</code>.</p>
+            <p>No cliente desktop e no Web Client, pressione <kbd className="docs-kbd">N</kbd> para abrir a janela da Coleção. Pelo chat, use <code>/colecao</code>. <code>/colecao reg &lt;slot&gt;</code> apenas mostra a prévia do item daquele slot e não consome nada; o registro só acontece depois da confirmação na janela.</p>
           </div>
         </div>
 

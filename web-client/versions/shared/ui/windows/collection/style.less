@@ -459,3 +459,16 @@
   .fc-grid, .fc-sets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fc-sidebar { width: 130px; }
 }
+
+.fc-choose { margin: 8px 16px; padding: 8px; border: 1px solid #8a6a38; background: #14100b; color: #efe2c6; }
+.fc-choose-list { display: flex; flex-direction: column; gap: 4px; max-height: 140px; overflow: auto; margin-top: 6px; }
+.fc-choose-item { display: flex; align-items: center; gap: 8px; background: #1b1510; color: #efe2c6; border: 1px solid #594427; padding: 4px 8px; cursor: pointer; text-align: left; }
+.fc-choose-item img { width: 28px; height: 28px; object-fit: contain; }
+/* escolha e confirmaÃ§Ã£o: o estilo global #root img { width:100% } nÃ£o pode ampliar os sprites */
+#root .fc-choose-item img, .app .fc-choose-item img { width: 36px !important; height: 36px !important; max-width: 36px !important; max-height: 36px !important; object-fit: contain; flex-shrink: 0; }
+.fc-choose-item span { color: #efe2c6; }
+.fc-confirm-item { display: flex; align-items: center; gap: 12px; margin: 8px 0; padding: 8px; background: #14100b; border: 1px solid #594427; text-align: left; }
+#root .fc-confirm-item img, .app .fc-confirm-item img { width: 64px !important; height: 64px !important; max-width: 64px !important; max-height: 64px !important; object-fit: contain; flex-shrink: 0; }
+.fc-confirm-item-info { display: flex; flex-direction: column; gap: 2px; color: #e8dcc0; font-size: 12px; }
+.fc-confirm-item-info strong { color: #ffd257; font-size: 14px; }
+.fc-confirm-tier { color: #f5a623; }

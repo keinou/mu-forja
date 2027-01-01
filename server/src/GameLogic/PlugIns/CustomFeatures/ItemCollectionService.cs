@@ -201,7 +201,7 @@ public static class ItemCollectionService
         }
     }
 
-    public static async Task<string> RegisterFromSlotAsync(Player player, byte slot)
+    public static async Task<string> RegisterFromSlotAsync(Player player, byte slot, int? fingerprint = null)
     {
         if (player.Account is not { } account || player.SelectedCharacter is not { } character || player.Inventory is null)
         {
@@ -219,6 +219,18 @@ public static class ItemCollectionService
         {
             await SendErrorAsync(player, "EQUIPADO", "Desequipe o item antes de registrar.").ConfigureAwait(false);
             return "[Coleção] Desequipe o item e coloque-o no inventário antes de registrar.";
+        }
+
+        if (player.PlayerState.CurrentState == PlayerState.TradeOpened || player.PlayerState.CurrentState == PlayerState.TradeButtonPressed || player.PlayerState.CurrentState == PlayerState.TradeRequested)
+        {
+            await SendErrorAsync(player, "EM_TROCA", "Nao e possivel registrar itens durante uma troca.").ConfigureAwait(false);
+            return "[Colecao] Nao e possivel registrar itens durante uma troca.";
+        }
+
+        if (player.ShopStorage is { StoreOpen: true })
+        {
+            await SendErrorAsync(player, "LOJA_ABERTA", "Feche a loja pessoal antes de registrar.").ConfigureAwait(false);
+            return "[Colecao] Feche a loja pessoal antes de registrar.";
         }
 
         var item = player.Inventory.GetItem(slot);
@@ -247,6 +259,23 @@ public static class ItemCollectionService
         var newTier = entry is not null
             ? ItemCollectionLogic.ComputeItemTier(item.Level, isExcellent, isAncient, entry.MaxTier)
             : (byte)0;
+
+        var itemType = (def.Group * 512) + def.Number;
+        var luck = item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Luck);
+        var skill = item.HasSkill;
+        var fp = (itemType & 0xFFFF) | ((item.Level & 15) << 16) | ((isExcellent ? 1 : 0) << 20) | ((isAncient ? 1 : 0) << 21) | ((luck ? 1 : 0) << 22) | ((skill ? 1 : 0) << 23);
+        if (fingerprint is null)
+        {
+            var entryName = entry?.Name ?? def.Name;
+            await SendProtocolAsync(player, $"@@CL|PV|{slot}|{fp}|{entryName}|{item.Level}|{(isExcellent ? 1 : 0)}|{(isAncient ? 1 : 0)}|{(luck ? 1 : 0)}|{(skill ? 1 : 0)}|{newTier}").ConfigureAwait(false);
+            return $"[Colecao] Previa: {entryName} +{item.Level} no slot {slot}. Nada foi consumido. Confirme na janela (N).";
+        }
+
+        if (fingerprint.Value != fp)
+        {
+            await SendErrorAsync(player, "ITEM_MUDOU", "O item deste slot mudou desde a confirmacao. Nada foi consumido.").ConfigureAwait(false);
+            return "[Colecao] O item deste slot mudou desde a confirmacao. Nada foi consumido.";
+        }
 
         var connection = await CustomDbHelper.TryOpenAsync(player.Logger).ConfigureAwait(false);
         if (connection is null)
