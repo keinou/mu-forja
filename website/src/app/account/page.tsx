@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ForgeEmbers } from "@/components/ForgeEmbers";
 import Link from "next/link";
 import { Suspense } from "react";
 import { site } from "@/config/site";
@@ -7,6 +8,7 @@ import { accountSummary, accountCharactersDetailed, deliveriesOfAccount } from "
 import { marketOverview } from "@/lib/market";
 import { anyCharacterNameOfAccount } from "@/lib/account";
 import { Corners } from "@/components/Corners";
+import { Emblem } from "@/components/Emblem";
 import { AccountClient, type AccountCharacterView } from "./AccountClient";
 import { bestiaryFor } from "@/lib/customFeatures";
 import type { BestiaryBook } from "@/components/AccountBestiary";
@@ -24,6 +26,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     return (
       <>
         <section className="page-hero page-hero-art">
+        <ForgeEmbers density="subtle" />
           <div className="container">
             <span className="eyebrow">Área do jogador</span>
             <h1>Minha Conta</h1>
@@ -33,7 +36,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <section className="container" style={{ paddingBottom: 40 }}>
           <div className="panel panel-ornate account-locked">
             <Corners />
-            <div className="feature-icon" style={{ margin: "0 auto 14px" }}>🔐</div>
+            <div className="feature-icon" style={{ margin: "0 auto 14px" }}><Emblem className="brand-emblem" /></div>
             <h2 className="gold-text" style={{ fontFamily: "var(--font-display)" }}>Você precisa estar conectado</h2>
             <p style={{ color: "var(--muted)" }}>Faça login para acessar o painel da sua conta.</p>
             <div className="hero-cta">

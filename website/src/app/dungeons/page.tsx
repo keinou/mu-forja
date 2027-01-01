@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ForgeEmbers } from "@/components/ForgeEmbers";
 import { site } from "@/config/site";
 import { DUNGEON_CRIPTA, getDungeonRanking, type DungeonRankRow } from "@/lib/dungeons";
 import { DungeonsClient } from "./DungeonsClient";
@@ -22,6 +23,7 @@ export default async function DungeonsPage() {
   return (
     <>
       <section className="page-hero page-hero-art">
+        <ForgeEmbers density="subtle" />
         <div className="container">
           <span className="eyebrow">Instância PvE · Speedrun</span>
           <h1>{DUNGEON_CRIPTA.name}</h1>

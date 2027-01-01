@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { site } from "@/config/site";
+import { AnimatedCounter } from "./AnimatedCounter";
 
 function nextEvent(now: Date, intervalMinutes: number, offsetMinutes: number) {
   const midnight = new Date(now);
@@ -21,7 +22,13 @@ function fmt(ms: number) {
   return [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
-export function LiveWorldStrip({ initialOnline, initialPlayers }: { initialOnline: boolean; initialPlayers: number }) {
+export function LiveWorldStrip({
+  initialOnline,
+  initialPlayers,
+}: {
+  initialOnline: boolean;
+  initialPlayers: number;
+}) {
   const [now, setNow] = useState<Date | null>(null);
   const [online, setOnline] = useState(initialOnline);
   const [players, setPlayers] = useState(initialPlayers);
@@ -48,32 +55,60 @@ export function LiveWorldStrip({ initialOnline, initialPlayers }: { initialOnlin
     return () => clearInterval(t);
   }, []);
 
+  const eventsWithDelta = site.events.map((ev) => {
+    const target = now ? nextEvent(now, ev.intervalMinutes, ev.offsetMinutes) : null;
+    const ms = now && target ? target.getTime() - now.getTime() : Number.POSITIVE_INFINITY;
+    return { ev, target, ms };
+  });
+  const soonestId = eventsWithDelta.reduce(
+    (best, cur) => (cur.ms < best.ms ? cur : best),
+    eventsWithDelta[0]
+  )?.ev.id;
+
   return (
-    <aside className="dispatch" aria-label="Estado do servidor e agenda de eventos">
+    <aside className="dispatch etched-panel" aria-label="Estado do servidor e agenda de eventos">
+      <span className="corner-rivet tl" aria-hidden="true" />
+      <span className="corner-rivet tr" aria-hidden="true" />
+      <span className="corner-rivet bl" aria-hidden="true" />
+      <span className="corner-rivet br" aria-hidden="true" />
+
       <div className="dispatch-head">
         <div className="dispatch-status">
           <span className={"live-dot " + (online ? "on" : "off")} aria-hidden="true" />
           <div>
             <strong>{online ? "Servidor Online" : "Servidor Offline"}</strong>
-            <span>{players} {players === 1 ? "aventureiro em Lorencia" : "aventureiros em Lorencia"}</span>
+            <span>
+              <b className="dispatch-count">
+                <AnimatedCounter value={players} />
+              </b>{" "}
+              {players === 1 ? "aventureiro em Lorencia" : "aventureiros em Lorencia"}
+            </span>
           </div>
         </div>
         <span className="dispatch-tag">{site.season}</span>
       </div>
 
       <div className="dispatch-events">
-        {site.events.map((ev) => {
-          const target = now ? nextEvent(now, ev.intervalMinutes, ev.offsetMinutes) : null;
+        {eventsWithDelta.map(({ ev, target, ms }) => {
+          const isNext = now !== null && ev.id === soonestId;
           return (
-            <div key={ev.id} className="dispatch-ev" title={site.eventScheduleNote}>
+            <div
+              key={ev.id}
+              className={"dispatch-ev " + (isNext ? "is-next" : "")}
+              title={site.eventScheduleNote}
+            >
               <div className="dispatch-ev-top">
                 <span className="dispatch-ev-name">{ev.name}</span>
                 <span className="dispatch-ev-at">
-                  {target ? target.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "--:--"}
+                  {isNext
+                    ? "PRÓXIMO"
+                    : target
+                      ? target.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+                      : "--:--"}
                 </span>
               </div>
               <b className="dispatch-ev-timer">
-                {now && target ? fmt(target.getTime() - now.getTime()) : "--:--:--"}
+                {now && target ? fmt(ms) : "--:--:--"}
               </b>
             </div>
           );
@@ -96,8 +131,8 @@ export function LiveWorldStrip({ initialOnline, initialPlayers }: { initialOnlin
       </div>
 
       <div className="dispatch-foot">
-        <span>Sem venda de poder · 60+ FPS</span>
-        <Link href="/docs/drops">Consultar drops →</Link>
+        <span>Zero Pay-to-Win · 60+ FPS</span>
+        <Link href="/docs/drops">Tabela de Drops →</Link>
       </div>
     </aside>
   );

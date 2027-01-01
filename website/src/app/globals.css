@@ -1848,3 +1848,308 @@ html, body, main { max-width: 100%; overflow-x: clip; }
     word-break: break-word;
   }
 }
+
+
+
+/* ==========================================================================
+   MU FORJA — AAA DARK-FANTASY FORGE LAYER (PASS 2)
+   Film grain · Canvas ember layers · Etched metal frames · Metallic sheen
+   ========================================================================== */
+
+/* Subtle stone/film grain texture across the whole viewport */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Canvas particle layer */
+.forge-embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.forge-embers-subtle { opacity: 0.78; }
+
+/* Etched obsidian-and-brass panels with corner rivets */
+.etched-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(30, 24, 19, 0.92) 0%, rgba(15, 12, 10, 0.96) 100%);
+  border: 1px solid rgba(226, 192, 142, 0.18);
+  border-top-color: rgba(242, 203, 124, 0.36);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(242, 203, 124, 0.14),
+    inset 0 0 32px rgba(217, 82, 30, 0.04);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+.etched-panel:hover {
+  border-color: rgba(226, 192, 142, 0.32);
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(242, 203, 124, 0.22),
+    inset 0 0 42px rgba(217, 82, 30, 0.08);
+}
+.corner-rivet {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(242, 203, 124, 0.52);
+  background: #14100d;
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 3;
+}
+.corner-rivet.tl { top: -4px; left: -4px; }
+.corner-rivet.tr { top: -4px; right: -4px; }
+.corner-rivet.bl { bottom: -4px; left: -4px; }
+.corner-rivet.br { bottom: -4px; right: -4px; }
+
+/* Metallic light-sweep sheen on primary CTA */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 10px 28px rgba(217, 82, 30, 0.32),
+    inset 0 1px 0 rgba(255, 232, 195, 0.38);
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 42%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent, rgba(255, 244, 214, 0.34), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+.btn-sheen:hover::after { left: 125%; }
+
+/* Ornate engraved section divider */
+.forge-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(1320px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 6px 0;
+}
+.forge-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 155, 66, 0.32), rgba(212, 155, 66, 0.55));
+}
+.forge-divider-line:last-child {
+  background: linear-gradient(90deg, rgba(212, 155, 66, 0.55), rgba(212, 155, 66, 0.32), transparent);
+}
+.forge-divider-sigil { flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(242, 203, 124, 0.35)); }
+
+/* Full-viewport Cinematic Hero */
+.hero-stage {
+  min-height: min(88vh, 820px);
+  padding: 72px 0 68px;
+  border-bottom: 0;
+}
+.hero-backdrop img {
+  object-position: 58% 22%;
+  filter: saturate(1.04) contrast(1.08) brightness(0.88);
+  transform: scale(1.02);
+}
+.hero-backdrop::after {
+  background:
+    radial-gradient(ellipse 68% 48% at 52% 102%, rgba(217, 82, 30, 0.24), transparent 62%),
+    linear-gradient(90deg, rgba(11, 9, 8, 0.90) 0%, rgba(11, 9, 8, 0.28) 48%, rgba(11, 9, 8, 0.62) 100%),
+    linear-gradient(180deg, rgba(11, 9, 8, 0.42) 0%, transparent 24%, rgba(11, 9, 8, 0.96) 100%);
+}
+.hero-grid { z-index: 3; align-items: center; gap: 44px; }
+.hero-metal-title {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 5.1vw, 66px);
+  line-height: 1.03;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e3ca 58%, #c7b08d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.85));
+}
+.hero-metal-title span {
+  background: linear-gradient(180deg, #ffefc7 0%, #f2b95c 52%, #d95a22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-title-rule {
+  width: 112px;
+  height: 2px;
+  margin: 0 0 20px;
+  background: linear-gradient(90deg, var(--ember-bright), var(--gold-bright), transparent);
+}
+
+/* Dispatch active-next-event highlight */
+.dispatch {
+  background: rgba(14, 11, 9, 0.86);
+  border-top: 2px solid var(--gold);
+  backdrop-filter: blur(14px);
+}
+.dispatch-count {
+  font-family: var(--font-mono);
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+.dispatch-ev {
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.dispatch-ev.is-next {
+  border-color: rgba(242, 116, 56, 0.65);
+  background: linear-gradient(135deg, rgba(217, 82, 30, 0.16), rgba(14, 11, 9, 0.92));
+  box-shadow: inset 0 0 20px rgba(217, 82, 30, 0.12);
+}
+.dispatch-ev.is-next .dispatch-ev-at {
+  color: var(--gold-bright);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.dispatch-ev.is-next .dispatch-ev-timer {
+  color: var(--gold-bright);
+}
+
+/* Floating Jewel Pedestal on ForgeBench */
+.forge-band { border-bottom: 0; padding: 56px 0 48px; }
+.gold-inline { color: var(--gold-bright); font-family: var(--font-mono); font-weight: 600; }
+.forge-detail {
+  grid-template-columns: 116px 1fr;
+  gap: 22px;
+  background: radial-gradient(circle at 18% 50%, var(--jewel-glow, rgba(212, 155, 66, 0.2)), rgba(11, 9, 8, 0.96) 56%);
+  border: 1px solid rgba(226, 192, 142, 0.16);
+}
+.forge-pedestal {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: radial-gradient(circle at 50% 50%, var(--jewel-glow, rgba(212, 155, 66, 0.28)), rgba(11, 9, 8, 0.94) 72%);
+  border: 1px solid rgba(242, 203, 124, 0.34);
+  overflow: hidden;
+}
+.forge-pedestal-ring {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 1px dashed rgba(242, 203, 124, 0.38);
+  animation: forgeSpin 26s linear infinite;
+}
+.forge-pedestal-sprite {
+  position: relative;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+  animation: forgeFloat 3.6s ease-in-out infinite;
+}
+@keyframes forgeSpin { to { transform: rotate(360deg); } }
+@keyframes forgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.forge-side-stack { display: flex; flex-direction: column; gap: 16px; }
+.passive-spotlight {
+  padding: 20px 22px;
+  background:
+    radial-gradient(ellipse 80% 90% at 100% 0%, rgba(217, 82, 30, 0.16), transparent 62%),
+    linear-gradient(180deg, rgba(26, 20, 16, 0.94), rgba(14, 11, 9, 0.98));
+  border-left: 2px solid var(--gold);
+}
+.passive-spotlight h3 { margin: 0 0 6px; font-size: 18px; color: var(--gold-bright); }
+.passive-spotlight p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.passive-spotlight-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* World & Class Showcase Depth */
+.world { border-bottom: 0; padding: 52px 0 48px; }
+.classes-band { border-bottom: 0; padding: 52px 0 48px; }
+.class-stage {
+  background:
+    radial-gradient(circle at 20% 50%, color-mix(in srgb, var(--cls-accent, #d9521e) 16%, transparent), transparent 55%),
+    linear-gradient(180deg, rgba(24, 19, 16, 0.95), rgba(12, 10, 8, 0.98));
+  border: 1px solid rgba(226, 192, 142, 0.2);
+  border-top: 2px solid rgba(242, 203, 124, 0.42);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
+}
+
+/* Asymmetric Endgame Mosaic */
+.features-band { padding: 52px 0 72px; }
+.endgame-mosaic {
+  display: grid;
+  grid-template-columns: 1.38fr 0.82fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.mosaic-main {
+  padding: 28px;
+  border-top: 2px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mosaic-main h2 { margin: 0; font-size: clamp(22px, 2.5vw, 30px); }
+.mosaic-main p { margin: 0; color: var(--muted); max-width: 60ch; }
+.mosaic-side { display: grid; gap: 18px; }
+.mosaic-tile {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mosaic-tile h3 { margin: 0; font-size: 19px; color: var(--gold-bright); }
+.mosaic-tile p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Subpage mastheads with subtle embers */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 46px 0 32px;
+  border-bottom: 1px solid rgba(226, 192, 142, 0.16);
+  background:
+    radial-gradient(ellipse 65% 110% at 15% 0%, rgba(217, 82, 30, 0.16), transparent 62%),
+    linear-gradient(180deg, rgba(22, 17, 14, 0.94), rgba(11, 9, 8, 0.98));
+}
+.page-hero > .container { position: relative; z-index: 2; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .forge-pedestal-ring, .forge-pedestal-sprite { animation: none !important; }
+  .btn-sheen::after { display: none; }
+}
+
+@media (max-width: 1040px) {
+  .hero-stage { min-height: auto; padding: 48px 0 46px; }
+  .endgame-mosaic { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero-stage { padding: 34px 0 36px; }
+  .forge-detail { grid-template-columns: 1fr; }
+  .forge-pedestal { width: 92px; height: 92px; }
+  .mosaic-main { padding: 20px; }
+}
+
+/* forge-quick-sprite fix */
+.forge-quick-sprite { overflow: hidden; }
+.forge-quick-sprite img { max-width: 24px; max-height: 24px; width: auto; height: auto; object-fit: contain; }

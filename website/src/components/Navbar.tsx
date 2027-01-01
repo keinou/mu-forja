@@ -45,7 +45,7 @@ export function Navbar() {
               l.href === "/"
                 ? pathname === "/"
                 : l.href === "/docs"
-                  ? pathname === "/docs"
+                  ? pathname === "/docs" || pathname.startsWith("/docs/arvore")
                   : pathname.startsWith(l.href);
             return (
               <Link
@@ -93,9 +93,10 @@ export function Navbar() {
               {menu ? (
                 <div className="nav-user-menu" role="menu">
                   <Link href="/account" role="menuitem" onClick={() => setMenu(false)}>Minha Conta</Link>
-                  <Link href="/account?tab=bestiary" role="menuitem" onClick={() => setMenu(false)}>Bestiário & Pets</Link>
+                  <Link href="/account?tab=arvore" role="menuitem" onClick={() => setMenu(false)}>Árvore Passiva</Link>
+                  <Link href="/account?tab=bestiary" role="menuitem" onClick={() => setMenu(false)}>Bestiário &amp; Pets</Link>
                   <Link href="/account?tab=battlepass" role="menuitem" onClick={() => setMenu(false)}>Passe da Forja</Link>
-                  <Link href="/account?tab=market" role="menuitem" onClick={() => setMenu(false)}>Meu Mercado & Joias</Link>
+                  <Link href="/account?tab=market" role="menuitem" onClick={() => setMenu(false)}>Meu Mercado &amp; Joias</Link>
                   <Link href="/account?tab=security" role="menuitem" onClick={() => setMenu(false)}>Trocar Senha</Link>
                   <button type="button" role="menuitem" onClick={() => void logout()}>Sair</button>
                 </div>

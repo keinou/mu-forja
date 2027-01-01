@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ForgeEmbers } from "@/components/ForgeEmbers";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { getSession } from "@/lib/auth";
@@ -42,6 +43,7 @@ export default async function VipPage() {
   return (
     <>
       <section className="page-hero page-hero-art">
+        <ForgeEmbers density="subtle" />
         <div className="container">
           <span className="eyebrow">Plano único · Free vs VIP</span>
           <h1>VIP {site.name}</h1>
