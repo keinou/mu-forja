@@ -1501,6 +1501,13 @@ bool CMyInventory::EquipmentWindowProcess()
             ITEM* pEquipmentItemSlot = &CharacterMachine->Equipment[iTargetIndex];
             if (pEquipmentItemSlot && pEquipmentItemSlot->Type != -1)
             {
+                // MU FORJA: jewels can't be used on equipped items (the server refuses equipped targets);
+                // say so instead of silently doing nothing.
+                if (pItemObj && (pItemObj->Type == ITEM_JEWEL_OF_BLESS || pItemObj->Type == ITEM_JEWEL_OF_SOUL ||
+                                 pItemObj->Type == ITEM_JEWEL_OF_LIFE || pItemObj->Type == ITEM_JEWEL_OF_HARMONY))
+                {
+                    g_pSystemLogBox->AddText(I18N::Game::UnequipTheItemBeforeUsingAJewel, TYPE_ERROR_MESSAGE);
+                }
                 return true;
             }
 
