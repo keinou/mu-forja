@@ -202,3 +202,15 @@ $json = $manifest | ConvertTo-Json -Depth 6
 [System.IO.File]::WriteAllText($manifestPath, $json, (New-Object System.Text.UTF8Encoding $false))
 Write-Host "Manifesto publicado: $manifestPath (versão $Version)"
 Write-Host ("BASEPACK {0} bytes {1}" -f $baseSize, $baseHash)
+
+$privKeyPath = 'D:devsecretsmuforja-patch-signing.key'
+$signerDll   = 'D:devscriptsPatchSignerinRelease
+et10.0PatchSigner.dll'
+if ((Test-Path -LiteralPath $privKeyPath) -and (Test-Path -LiteralPath $signerDll)) {
+  $sigOut = "$manifestPath.sig"
+  & dotnet $signerDll sign $privKeyPath $manifestPath $sigOut | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw "Falha ao assinar manifest.json" }
+  Write-Host "Assinatura digital gerada: $sigOut"
+} else {
+  Write-Warning "Chave de assinatura não encontrada em $privKeyPath — manifest.json não assinado."
+}

@@ -1,9 +1,10 @@
-// <copyright file="PassiveTreeService.cs" company="MUnique">
+﻿// <copyright file="PassiveTreeService.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures;
 
+using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.Logging;
@@ -21,6 +22,28 @@ public static class PassiveTreeService
 
     private static readonly ConditionalWeakTable<Player, PassiveTreeCombatProfile> Profiles = new();
     private static readonly SemaphoreSlim CatalogLock = new(1, 1);
+    private static readonly ConcurrentDictionary<Guid, SemaphoreSlim> CharacterLocks = new();
+
+    private static async Task LockCharacterStateForUpdateAsync(NpgsqlConnection connection, NpgsqlTransaction transaction, Guid characterId)
+    {
+        await using (var ensure = new NpgsqlCommand(
+            "INSERT INTO custom.character_passive_state (character_id) VALUES (@c) ON CONFLICT (character_id) DO NOTHING",
+            connection,
+            transaction))
+        {
+            ensure.Parameters.AddWithValue("c", characterId);
+            await ensure.ExecuteNonQueryAsync().ConfigureAwait(false);
+        }
+
+        await using (var lockCmd = new NpgsqlCommand(
+            "SELECT character_id FROM custom.character_passive_state WHERE character_id = @c FOR UPDATE",
+            connection,
+            transaction))
+        {
+            lockCmd.Parameters.AddWithValue("c", characterId);
+            await lockCmd.ExecuteScalarAsync().ConfigureAwait(false);
+        }
+    }
     private static volatile PassiveTreeCatalog? _catalog;
 
     /// <summary>
@@ -275,10 +298,15 @@ public static class PassiveTreeService
             return "Árvore Passiva indisponível no momento.";
         }
 
+        var charLock = CharacterLocks.GetOrAdd(character.Id, _ => new SemaphoreSlim(1, 1));
+        await charLock.WaitAsync().ConfigureAwait(false);
         try
         {
             await using (connection)
             {
+                await using var transaction = await connection.BeginTransactionAsync().ConfigureAwait(false);
+                await LockCharacterStateForUpdateAsync(connection, transaction, character.Id).ConfigureAwait(false);
+
                 var allocated = await LoadAllocatedAsync(connection, character.Id).ConfigureAwait(false);
                 var pets = await LoadUnlockedPetsAsync(connection, character.Id).ConfigureAwait(false);
                 var resets = (int)player.Attributes[Stats.Resets];
@@ -288,18 +316,22 @@ public static class PassiveTreeService
 
                 if (!PassiveTreeLogic.CanAllocate(catalog, classCode, allocated, nodeId, totalPoints, out var err))
                 {
+                    await transaction.RollbackAsync().ConfigureAwait(false);
                     await SendErrorAsync(player, err).ConfigureAwait(false);
                     return FormatError(err);
                 }
 
                 await using (var insert = new NpgsqlCommand(
                     "INSERT INTO custom.character_passive_node (character_id, node_id) VALUES (@c, @n) ON CONFLICT DO NOTHING",
-                    connection))
+                    connection,
+                    transaction))
                 {
                     insert.Parameters.AddWithValue("c", character.Id);
                     insert.Parameters.AddWithValue("n", nodeId);
                     await insert.ExecuteNonQueryAsync().ConfigureAwait(false);
                 }
+
+                await transaction.CommitAsync().ConfigureAwait(false);
 
                 allocated.Add(nodeId);
                 var profile = PassiveTreeLogic.BuildCombatProfile(catalog, allocated);
@@ -354,10 +386,14 @@ public static class PassiveTreeService
             return "Árvore Passiva indisponível no momento.";
         }
 
+        var charLock = CharacterLocks.GetOrAdd(character.Id, _ => new SemaphoreSlim(1, 1));
+        await charLock.WaitAsync().ConfigureAwait(false);
         try
         {
             await using (connection)
             {
+                await using var transaction = await connection.BeginTransactionAsync().ConfigureAwait(false);
+                await LockCharacterStateForUpdateAsync(connection, transaction, character.Id).ConfigureAwait(false);
                 var allocated = await LoadAllocatedAsync(connection, character.Id).ConfigureAwait(false);
                 var classCode = GetClassCode(player);
                 if (!PassiveTreeLogic.CanDeallocate(catalog, classCode, allocated, nodeId, out var err))
@@ -382,6 +418,7 @@ public static class PassiveTreeService
                     del.Parameters.AddWithValue("n", nodeId);
                     await del.ExecuteNonQueryAsync().ConfigureAwait(false);
                 }
+                await transaction.CommitAsync().ConfigureAwait(false);
 
                 allocated.Remove(nodeId);
                 var profile = PassiveTreeLogic.BuildCombatProfile(catalog, allocated);
@@ -436,10 +473,14 @@ public static class PassiveTreeService
             return "Árvore Passiva indisponível no momento.";
         }
 
+        var charLock = CharacterLocks.GetOrAdd(character.Id, _ => new SemaphoreSlim(1, 1));
+        await charLock.WaitAsync().ConfigureAwait(false);
         try
         {
             await using (connection)
             {
+                await using var transaction = await connection.BeginTransactionAsync().ConfigureAwait(false);
+                await LockCharacterStateForUpdateAsync(connection, transaction, character.Id).ConfigureAwait(false);
                 var allocated = await LoadAllocatedAsync(connection, character.Id).ConfigureAwait(false);
                 if (allocated.Count == 0)
                 {
@@ -510,6 +551,7 @@ public static class PassiveTreeService
                     upsert.Parameters.AddWithValue("day", today);
                     await upsert.ExecuteNonQueryAsync().ConfigureAwait(false);
                 }
+                await transaction.CommitAsync().ConfigureAwait(false);
 
                 allocated.Clear();
                 Profiles.AddOrUpdate(player, PassiveTreeCombatProfile.Empty);
@@ -550,10 +592,14 @@ public static class PassiveTreeService
             return ["Árvore Passiva indisponível no momento."];
         }
 
+        var charLock = CharacterLocks.GetOrAdd(character.Id, _ => new SemaphoreSlim(1, 1));
+        await charLock.WaitAsync().ConfigureAwait(false);
         try
         {
             await using (connection)
             {
+                await using var transaction = await connection.BeginTransactionAsync().ConfigureAwait(false);
+                await LockCharacterStateForUpdateAsync(connection, transaction, character.Id).ConfigureAwait(false);
                 var allocated = await LoadAllocatedAsync(connection, character.Id).ConfigureAwait(false);
                 var pets = await LoadUnlockedPetsAsync(connection, character.Id).ConfigureAwait(false);
                 var resets = (int)player.Attributes[Stats.Resets];

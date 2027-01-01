@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Net.Http;
@@ -57,13 +57,48 @@ public static class PatchService
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromHours(2) };
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
+    public const string ManifestPublicKeyPem = @"
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUCxrQEqUfdZ52F4I5BgMVrKWjYWv
+hzT+r+fD7o+B9coBc5xRFk9YggdodS9ybCLhW1RD7x0zU/pnfchdCyzIUQ==
+-----END PUBLIC KEY-----
+";
+
+    public static bool VerifyManifestSignature(byte[] manifestBytes, string signatureBase64)
+    {
+        if (manifestBytes is null || manifestBytes.Length == 0 || string.IsNullOrWhiteSpace(signatureBase64))
+            return false;
+        try
+        {
+            var sigBytes = Convert.FromBase64String(signatureBase64.Trim());
+            using var ecdsa = ECDsa.Create();
+            ecdsa.ImportFromPem(ManifestPublicKeyPem);
+            return ecdsa.VerifyData(manifestBytes, sigBytes, HashAlgorithmName.SHA256);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public static async Task<PatchManifest> FetchManifestAsync(string apiBase, CancellationToken ct = default)
     {
-        var url = apiBase.TrimEnd('/') + "/api/launcher/manifest";
+        var baseUrl = apiBase.TrimEnd('/');
+        var url = baseUrl + "/api/launcher/manifest";
+        var sigUrl = baseUrl + "/api/launcher/manifest-sig";
+
         using var res = await Http.GetAsync(url, ct).ConfigureAwait(false);
         res.EnsureSuccessStatusCode();
-        await using var stream = await res.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
-        var manifest = await JsonSerializer.DeserializeAsync<PatchManifest>(stream, JsonOpts, ct).ConfigureAwait(false);
+        var rawBytes = await res.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false);
+
+        using var sigRes = await Http.GetAsync(sigUrl, ct).ConfigureAwait(false);
+        sigRes.EnsureSuccessStatusCode();
+        var sigText = (await sigRes.Content.ReadAsStringAsync(ct).ConfigureAwait(false)).Trim();
+
+        if (!VerifyManifestSignature(rawBytes, sigText))
+            throw new CryptographicException("Assinatura digital do manifesto de atualização inválida.");
+
+        var manifest = JsonSerializer.Deserialize<PatchManifest>(rawBytes, JsonOpts);
         if (manifest is null || manifest.Files.Count == 0)
             throw new InvalidOperationException("O manifesto de atualização veio vazio.");
         return manifest;

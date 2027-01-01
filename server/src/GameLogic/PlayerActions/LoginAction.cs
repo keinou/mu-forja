@@ -1,9 +1,10 @@
-// <copyright file="LoginAction.cs" company="MUnique">
+﻿// <copyright file="LoginAction.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions;
 
+using System.Collections.Concurrent;
 using System.Threading;
 using MUnique.OpenMU.GameLogic.LoginTickets;
 using MUnique.OpenMU.GameLogic.Views.Login;
@@ -15,6 +16,68 @@ using MUnique.OpenMU.Interfaces;
 public class LoginAction
 {
     private static int _templateCounter;
+
+    private static readonly ConcurrentDictionary<string, Queue<DateTime>> FailedLoginAttempts = new(StringComparer.OrdinalIgnoreCase);
+
+    private const int MaxFailedLoginAttempts = 5;
+
+    private static readonly TimeSpan FailedLoginWindow = TimeSpan.FromMinutes(5);
+
+    internal static bool IsLoginRateLimited(string username, DateTime? nowUtc = null)
+    {
+        if (string.IsNullOrWhiteSpace(username))
+        {
+            return false;
+        }
+
+        var key = username.Trim();
+        if (!FailedLoginAttempts.TryGetValue(key, out var queue))
+        {
+            return false;
+        }
+
+        var now = nowUtc ?? DateTime.UtcNow;
+        var cutoff = now - FailedLoginWindow;
+        lock (queue)
+        {
+            while (queue.Count > 0 && queue.Peek() < cutoff)
+            {
+                queue.Dequeue();
+            }
+
+            return queue.Count >= MaxFailedLoginAttempts;
+        }
+    }
+
+    internal static void RecordFailedLogin(string username, DateTime? nowUtc = null)
+    {
+        if (string.IsNullOrWhiteSpace(username))
+        {
+            return;
+        }
+
+        var key = username.Trim();
+        var queue = FailedLoginAttempts.GetOrAdd(key, _ => new Queue<DateTime>());
+        var now = nowUtc ?? DateTime.UtcNow;
+        var cutoff = now - FailedLoginWindow;
+        lock (queue)
+        {
+            while (queue.Count > 0 && queue.Peek() < cutoff)
+            {
+                queue.Dequeue();
+            }
+
+            queue.Enqueue(now);
+        }
+    }
+
+    internal static void ClearFailedLogins(string username)
+    {
+        if (!string.IsNullOrWhiteSpace(username))
+        {
+            FailedLoginAttempts.TryRemove(username.Trim(), out _);
+        }
+    }
 
     /// <summary>
     /// Logins the specified player.
@@ -161,11 +224,23 @@ public class LoginAction
     {
         try
         {
+            if (IsLoginRateLimited(username))
+            {
+                player.Logger.LogWarning("Login rate-limited for username: [{Username}].", username);
+                await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.InvalidPassword)).ConfigureAwait(false);
+                return null;
+            }
+
             var state = await player.PersistenceContext.AuthenticateAsync(username, password).ConfigureAwait(false);
             if (state is null)
             {
+                RecordFailedLogin(username);
                 player.Logger.LogInformation("Account not found or invalid password, username: [{Username}].", username);
                 await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.InvalidPassword)).ConfigureAwait(false);
+            }
+            else
+            {
+                ClearFailedLogins(username);
             }
 
             return state;
