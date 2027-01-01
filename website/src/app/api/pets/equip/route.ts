@@ -10,6 +10,11 @@ export function OPTIONS() {
 }
 
 export async function POST(req: Request) {
+  const session = getSessionFromRequest(req);
+  if (!session) {
+    return corsJson({ message: "Faça login para equipar pets." }, 401);
+  }
+
   let body: { character?: unknown; monsterNumber?: unknown };
   try {
     body = await req.json();
@@ -26,18 +31,16 @@ export async function POST(req: Request) {
     monsterNumber = n;
   }
 
-  // Pedido vindo do site logado: só pode equipar pets de personagens da própria conta.
-  const session = getSessionFromRequest(req);
-  if (session) {
-    const owned = await ownedCharacter(session.accountId, { name: character }).catch(() => null);
-    if (!owned) return corsJson({ message: "Esse personagem não pertence à sua conta." }, 403);
+  const owned = await ownedCharacter(session.accountId, { name: character }).catch(() => null);
+  if (!owned) {
+    return corsJson({ message: "Esse personagem não pertence à sua conta." }, 403);
   }
 
   try {
     const result = await equipPet(character, monsterNumber);
     return corsJson(result.body, result.status);
   } catch (e) {
-    console.error("equip pet error", e);
-    return corsJson({ message: "Não foi possível equipar o pet agora." }, 503);
+    console.error("equipPet error", e);
+    return corsJson({ message: "Não foi possível alterar o pet agora." }, 503);
   }
 }

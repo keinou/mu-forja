@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "crypto";
+import { createHmac, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import {
   closePendingOrder,
@@ -11,50 +11,80 @@ import { providerMode } from "@/lib/payments/provider";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Webhook genérico de pagamentos.
- *
- * Segurança: se PAYMENT_WEBHOOK_SECRET estiver definido, exige o mesmo valor em
- *   Authorization: Bearer <secret>  ou  x-webhook-secret: <secret>  ou  ?secret=<secret>.
- * Se não estiver definido, só aceita chamadas enquanto PAYMENT_PROVIDER=simulated.
- *
- * Corpo aceito (normalizado; adapte o payload do gateway aqui quando plugar um real):
- *   { "orderId": "<uuid>" }                       -> nosso id do pedido
- *   { "providerRef": "<id no gateway>", "provider": "mercadopago" }
- *   { "status": "paid" | "failed" | "canceled" }  -> padrão "paid"
- *
- * Mercado Pago envia { type: "payment", data: { id } }: nesse caso é preciso consultar
- * o pagamento na API do gateway para obter o external_reference (= nosso orderId).
- */
-function secretOk(req: Request): boolean {
-  const secret = process.env.PAYMENT_WEBHOOK_SECRET;
-  if (!secret) return providerMode() === "simulated";
-  const url = new URL(req.url);
-  const auth = req.headers.get("authorization") ?? "";
-  const given = auth.toLowerCase().startsWith("bearer ") ? auth.slice(7).trim() : req.headers.get("x-webhook-secret") ?? url.searchParams.get("secret") ?? "";
-  const a = Buffer.from(given);
-  const b = Buffer.from(secret);
+function safeEquals(aStr: string, bStr: string): boolean {
+  const a = Buffer.from(aStr, "utf8");
+  const b = Buffer.from(bStr, "utf8");
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
+/**
+ * Webhook de pagamentos (fail-closed).
+ * Exige PAYMENT_WEBHOOK_SECRET configurado e aceita:
+ * - x-webhook-signature: sha256=<hmac_hex_do_raw_body>
+ * - Authorization: Bearer <secret>
+ * - x-webhook-secret: <secret>
+ */
+function verifyWebhookAuth(req: Request, rawBody: string): { ok: boolean; status: number } {
+  const secret = process.env.PAYMENT_WEBHOOK_SECRET?.trim();
+  if (!secret) {
+    return { ok: false, status: 503 };
+  }
+
+  const sigHeader = req.headers.get("x-webhook-signature")?.trim() ?? "";
+  if (sigHeader) {
+    const provided = sigHeader.toLowerCase().startsWith("sha256=") ? sigHeader.slice(7).trim() : sigHeader;
+    const expected = createHmac("sha256", secret).update(rawBody, "utf8").digest("hex");
+    if (safeEquals(provided.toLowerCase(), expected.toLowerCase())) {
+      return { ok: true, status: 200 };
+    }
+    return { ok: false, status: 401 };
+  }
+
+  const auth = req.headers.get("authorization")?.trim() ?? "";
+  const given = auth.toLowerCase().startsWith("bearer ")
+    ? auth.slice(7).trim()
+    : (req.headers.get("x-webhook-secret")?.trim() ?? "");
+
+  if (given && safeEquals(given, secret)) {
+    return { ok: true, status: 200 };
+  }
+  return { ok: false, status: 401 };
+}
+
 export async function POST(req: Request) {
-  if (!secretOk(req)) return NextResponse.json({ message: "Não autorizado." }, { status: 401 });
+  let rawBody = "";
+  try {
+    rawBody = await req.text();
+  } catch {
+    return NextResponse.json({ message: "Corpo inválido." }, { status: 400 });
+  }
+
+  const authCheck = verifyWebhookAuth(req, rawBody);
+  if (!authCheck.ok) {
+    return NextResponse.json(
+      { message: authCheck.status === 503 ? "Webhook não configurado." : "Não autorizado." },
+      { status: authCheck.status },
+    );
+  }
 
   let body: Record<string, unknown> = {};
   try {
-    body = (await req.json()) as Record<string, unknown>;
+    body = JSON.parse(rawBody) as Record<string, unknown>;
   } catch {
     return NextResponse.json({ message: "JSON inválido." }, { status: 400 });
   }
 
   try {
-    let orderId: string | null = isUuid(body.orderId) ? body.orderId : isUuid(body.external_reference) ? (body.external_reference as string) : null;
+    let orderId: string | null = isUuid(body.orderId)
+      ? body.orderId
+      : isUuid(body.external_reference)
+        ? (body.external_reference as string)
+        : null;
     if (!orderId && typeof body.providerRef === "string") {
       const provider = typeof body.provider === "string" ? body.provider : providerMode();
       orderId = (await findOrderByProviderRef(provider, body.providerRef))?.id ?? null;
     }
     if (!orderId) {
-      // Eventos que não conseguimos mapear são confirmados com 200 para o gateway não reenviar em loop.
       return NextResponse.json({ received: true, handled: false, message: "Pedido não identificado." });
     }
 
@@ -70,9 +100,17 @@ export async function POST(req: Request) {
 
     const result = await fulfillPaymentOrder(orderId);
     if (!result.ok) {
-      return NextResponse.json({ received: true, handled: false, reason: result.reason }, { status: result.reason === "not_found" ? 404 : 409 });
+      return NextResponse.json(
+        { received: true, handled: false, reason: result.reason },
+        { status: result.reason === "not_found" ? 404 : 409 },
+      );
     }
-    return NextResponse.json({ received: true, handled: true, alreadyFulfilled: result.alreadyFulfilled, order: result.order });
+    return NextResponse.json({
+      received: true,
+      handled: true,
+      alreadyFulfilled: result.alreadyFulfilled,
+      order: result.order,
+    });
   } catch (e) {
     console.error("payment webhook error", e);
     return NextResponse.json({ message: "Erro ao processar webhook." }, { status: 500 });

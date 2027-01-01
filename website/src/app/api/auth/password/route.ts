@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import bcrypt from "bcryptjs";
 import { getSession, hashPassword } from "@/lib/auth";
 import { getPool } from "@/lib/db";
@@ -9,6 +10,14 @@ const PRINTABLE_ASCII = /^[\x21-\x7E]{4,20}$/;
 
 export async function POST(req: Request) {
   const session = await getSession();
+  const ip = getClientIp(req);
+  const pwLimit = checkRateLimit("pw:" + (session?.accountId ?? ip), 5, 15 * 60_000);
+  if (!pwLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, message: "Muitas tentativas de troca de senha. Aguarde alguns minutos." },
+      { status: 429, headers: { "Retry-After": String(pwLimit.retryAfterSeconds) } },
+    );
+  }
   if (!session) return NextResponse.json({ ok: false, message: "Faça login para trocar a senha." }, { status: 401 });
   let body: Record<string, unknown>;
   try {

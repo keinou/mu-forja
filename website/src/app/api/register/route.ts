@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { randomUUID } from "crypto";
 import bcrypt from "bcryptjs";
 import { getPool } from "@/lib/db";
@@ -11,6 +12,14 @@ const PRINTABLE_ASCII = /^[\x21-\x7E]{4,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  const ipLimit = checkRateLimit("register:ip:" + ip, 5, 15 * 60_000);
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, message: "Muitos cadastros deste endereço. Tente novamente mais tarde." },
+      { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSeconds) } },
+    );
+  }
   let body: Record<string, unknown>;
   try {
     body = await req.json();
