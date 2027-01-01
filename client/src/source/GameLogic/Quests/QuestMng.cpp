@@ -5,6 +5,8 @@
 #include "stdafx.h"
 #include "Core/Platform/Quit.h"
 #include "QuestMng.h"
+#include "GameLogic/Quests/CSQuest.h"
+#include <algorithm>
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Content/ContentStore.h"
 #include "I18N/All.h"
@@ -955,5 +957,34 @@ bool CQuestMng::IsIndexInCurQuestIndexList(DWORD dwQuestIndex)
             return true;
     }
 
+    return false;
+}
+
+bool CQuestMng::NeedsQuestItem(const ITEM* pItem)
+{
+    if (pItem == nullptr)
+        return false;
+    for (const DWORD quest : m_listCurQuestIndex)
+    {
+        const SQuestRequestReward* request = GetRequestReward(quest);
+        if (request == nullptr)
+            continue;
+        const int count = (std::min)(static_cast<int>(request->m_byRequestCount), 5);
+        for (int i = 0; i < count; ++i)
+        {
+            const SQuestRequest& r = request->m_aRequest[i];
+            if (r.m_dwType != QUEST_REQUEST_ITEM || r.m_pItem == nullptr)
+                continue;
+#ifdef ASG_ADD_TIME_LIMIT_QUEST
+            const DWORD current = r.m_dwCurValue;
+#else
+            const DWORD current = r.m_wCurValue;
+#endif
+            if (pItem->Type == r.m_pItem->Type && pItem->Level == r.m_pItem->Level &&
+                current < r.m_dwValue &&
+                g_csQuest.FindQuestItemsInInven(pItem->Type, static_cast<int>(r.m_dwValue), pItem->Level) > 0)
+                return true;
+        }
+    }
     return false;
 }

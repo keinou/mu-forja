@@ -69,6 +69,7 @@ public:
     void ShowDialogText(int iDialogIndex);
     bool BeQuestItem();
     int FindQuestItemsInInven(int nType, int nCount, int nLevel = -1);
+    bool NeedsQuestItem(const ITEM* pItem);
     int GetKillMobCount(int nMobType);
 
 #ifdef _EDITOR

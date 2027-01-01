@@ -5038,7 +5038,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Redistribuição de atributos</value>
   </data>
   <data name="Re-Initialization Helper" xml:space="preserve">
-    <value>Auxiliar de reinicialização</value>
+    <value>Reinicializar MU Helper</value>
   </data>
   <data name="Click on the button to reinitialize all stat points." xml:space="preserve">
     <value>Clique no botão para redistribuir todos os pontos de atributo.</value>
@@ -8215,7 +8215,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Caça</value>
   </data>
   <data name="Obtaining" xml:space="preserve">
-    <value>Obtenção</value>
+    <value>Coleta</value>
   </data>
   <data name="Setting" xml:space="preserve">
     <value>Configuração</value>
@@ -8224,7 +8224,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Salvar configuração</value>
   </data>
   <data name="Initialization" xml:space="preserve">
-    <value>Inicialização</value>
+    <value>Restaurar</value>
   </data>
   <data name="Add" xml:space="preserve">
     <value>Adicionar</value>
@@ -8248,7 +8248,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Duração do Buff</value>
   </data>
   <data name="Use Dark Spirits" xml:space="preserve">
-    <value>Use espíritos sombrios</value>
+    <value>Usar Dark Spirit</value>
   </data>
   <data name="Auto Heal" xml:space="preserve">
     <value>Cura automática</value>
@@ -8257,13 +8257,13 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Drenar Vida</value>
   </data>
   <data name="Repair Item" xml:space="preserve">
-    <value>Item de reparo</value>
+    <value>Reparar itens</value>
   </data>
   <data name="Pick All Near Items" xml:space="preserve">
-    <value>Escolha todos os itens próximos</value>
+    <value>Pegar todos os itens próximos</value>
   </data>
   <data name="Pick Selected Items" xml:space="preserve">
-    <value>Escolha os itens selecionados</value>
+    <value>Pegar itens selecionados</value>
   </data>
   <data name="Jewel/Gem" xml:space="preserve">
     <value>Joia/Gema</value>
@@ -8305,7 +8305,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Atacar Juntos</value>
   </data>
   <data name="Official MU Helper" xml:space="preserve">
-    <value>Ajudante oficial do MU</value>
+    <value>MU Helper</value>
   </data>
   <data name="Used Extension function" xml:space="preserve">
     <value>Função de extensão usada</value>
@@ -8323,25 +8323,25 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Salvar configuração</value>
   </data>
   <data name="Pre-con" xml:space="preserve">
-    <value>Pré-con</value>
+    <value>Condição principal</value>
   </data>
   <data name="Sub-con" xml:space="preserve">
-    <value>Sub-con</value>
+    <value>Condição extra</value>
   </data>
   <data name="Auto Potion" xml:space="preserve">
     <value>Poção Automática</value>
   </data>
   <data name="HP Status" xml:space="preserve">
-    <value>Status da HP</value>
+    <value>HP</value>
   </data>
   <data name="Heal Support" xml:space="preserve">
     <value>Suporte de cura</value>
   </data>
   <data name="Buff Support" xml:space="preserve">
-    <value>Suporte Buff</value>
+    <value>Suporte de Buff</value>
   </data>
   <data name="HP Status of Party Members" xml:space="preserve">
-    <value>Status HP dos membros do grupo</value>
+    <value>HP dos membros do grupo</value>
   </data>
   <data name="Time Space of Casting Buff" xml:space="preserve">
     <value>Intervalo entre Buffs</value>
@@ -8365,19 +8365,19 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Mais de 3 monstros</value>
   </data>
   <data name="More than 4 mobs" xml:space="preserve">
-    <value>Mais de 4 mobs</value>
+    <value>Mais de 4 monstros</value>
   </data>
   <data name="More than 5 mobs" xml:space="preserve">
-    <value>Mais de 5 mobs</value>
+    <value>Mais de 5 monstros</value>
   </data>
   <data name="Official MU Helper Setting" xml:space="preserve">
-    <value>Configuração oficial do auxiliar MU</value>
+    <value>Configurações do MU Helper</value>
   </data>
   <data name="Start Official MU Helper" xml:space="preserve">
-    <value>Iniciar ajudante oficial do MU</value>
+    <value>Iniciar MU Helper</value>
   </data>
   <data name="Stop Official MU Helper" xml:space="preserve">
-    <value>Pare o ajudante oficial do MU</value>
+    <value>Parar MU Helper</value>
   </data>
   <data name="InTheCaseOfDeregisteringBasic" xml:space="preserve">
     <value>No caso de cancelar o registro da habilidade básica e da habilidade de ativação 1 e 2, a habilidade combinada não pode ser usada.</value>
@@ -8419,7 +8419,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Para executar o Official MU Helper, feche a janela do MU Guide</value>
   </data>
   <data name="InOrderToRunOfficialMU" xml:space="preserve">
-    <value>Para executar o Official MU Helper corretamente, registre habilidades (exceto Fairy)</value>
+    <value>Para usar o MU Helper corretamente, registre as habilidades (exceto Fairy Elf)</value>
   </data>
   <data name="Official MU Helper is running." xml:space="preserve">
     <value>O MU Helper oficial está em execução.</value>
@@ -8428,13 +8428,13 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>O MU Helper oficial está fechado</value>
   </data>
   <data name="Official MU Helper Setting has been saved." xml:space="preserve">
-    <value>A configuração oficial do MU Helper foi salva.</value>
+    <value>A configuração do MU Helper foi salva.</value>
   </data>
   <data name="Official MU Helper can't be implemented in this region." xml:space="preserve">
-    <value>O MU Helper oficial não pode ser implementado nesta região.</value>
+    <value>Não é possível usar o MU Helper nesta região.</value>
   </data>
   <data name="CertainAmountOfZenIsSpent" xml:space="preserve">
-    <value>Certa quantidade de zen é gasta a cada 5 minutos na implementação do Official MU Helper</value>
+    <value>O MU Helper consome uma certa quantidade de Zen a cada 5 minutos</value>
   </data>
   <data name="Spent Time %d Minute(s)/" xml:space="preserve">
     <value>Tempo gasto %d Minuto(s)/</value>
@@ -8446,7 +8446,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Tempo gasto %d hora(s) %d Minuto(s)/ Zen gasto %d Estágio / Custo %d zen(s)</value>
   </data>
   <data name="%d zen(s) have been spent in implementing Official MU Helper" xml:space="preserve">
-    <value>%d zen(s) foram gastos na implementação do Official MU Helper</value>
+    <value>O MU Helper consumiu %d Zen</value>
   </data>
   <data name="Zen is not sufficient to run Official MU Helper" xml:space="preserve">
     <value>Zen não é suficiente para executar o Official MU Helper</value>
@@ -8455,16 +8455,16 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Para executar o Official MU Helper, instale o complemento primeiro</value>
   </data>
   <data name="Official MU Helper is closed due to the excess of %d hour(s)" xml:space="preserve">
-    <value>O MU Helper oficial está fechado devido ao excesso de hora(s) %d</value>
+    <value>O MU Helper foi fechado por ultrapassar o limite de %d hora(s)</value>
   </data>
   <data name="Other Settings" xml:space="preserve">
     <value>Outras configurações</value>
   </data>
   <data name="Auto accept - Friend" xml:space="preserve">
-    <value>Aceitação automática - Amigo</value>
+    <value>Aceitar automaticamente - Amigo</value>
   </data>
   <data name="Auto accept - Guild Member" xml:space="preserve">
-    <value>Aceitação automática - Membro da Guild</value>
+    <value>Aceitar automaticamente - Membro da Guild</value>
   </data>
   <data name="PVP Counterattack" xml:space="preserve">
     <value>Contra-ataque PVP</value>
@@ -8878,7 +8878,7 @@ Tela cheia muda o monitor para a resolução escolhida.</value>
     <value>Materiais parentais %d</value>
   </data>
   <data name="ICanFeelThePowerOf" xml:space="preserve">
-    <value>Posso sentir o poder da barreira. Se você quiser entrar na área da Barreira Idas, clique no botão Enter à esquerda. Para reparar a durabilidade de uma palheta, é necessário usar uma joia.</value>
+    <value>Posso sentir o poder da barreira. Se você quiser entrar na área da Barreira Idas, clique no botão Enter à esquerda. Para reparar a durabilidade de uma picareta, é necessário usar uma joia.</value>
   </data>
   <data name="IfYouWantToRepairClick" xml:space="preserve">
     <value>Se você deseja reparar, clique no botão cancelar à direita. Em seguida, aprimore-o com várias joias. As joias que podem ser reparadas são Joia da Bênção, Joia da Alma, Joia da Criação e Joia do Caos (incluindo cachos).</value>

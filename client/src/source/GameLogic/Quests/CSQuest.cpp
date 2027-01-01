@@ -27,6 +27,8 @@
 #include "Engine/Object/ZzzInventory.h"
 
 #include "CSQuest.h"
+#include "GameLogic/Quests/QuestMng.h"
+#include "GameLogic/Automation/HelperPickupFilter.h"
 #include "GameLogic/Quests/DialogStructure.h"
 #include "Core/Utilities/UsefulDef.h"
 #include "UI/Inventory/InventoryCtrl.h"
@@ -713,6 +715,42 @@ int CSQuest::FindQuestItemsInInven(int nType, int nCount, int nLevel)
     }
 
     return nCount - nFindItemCount;
+}
+
+bool CSQuest::NeedsQuestItem(const ITEM* pItem)
+{
+    if (pItem == nullptr || Hero == nullptr || g_pMyInventory == nullptr ||
+        g_pMyInventory->GetInventoryCtrl() == nullptr || IsMoneyItem(const_cast<ITEM*>(pItem)))
+        return false;
+
+    const int baseClass = gCharacterManager.GetBaseClass(Hero->Class);
+    if (baseClass >= 0 && baseClass < MAX_CLASS)
+    {
+        for (int q = 0; q < MAX_QUESTS; ++q)
+        {
+            if (getQuestState2(q) != QUEST_ING)
+                continue;
+            const QUEST_ATTRIBUTE& quest = m_Quest[q];
+            const int count = (std::min)(static_cast<int>(quest.shQuestConditionNum), static_cast<int>(MAX_QUEST_CONDITION));
+            for (int i = 0; i < count; ++i)
+            {
+                const QUEST_CLASS_ACT& act = quest.QuestAct[i];
+                if (act.byQuestType != QUEST_ITEM || act.byRequestClass[baseClass] == 0)
+                    continue;
+                const int type = act.wItemType * MAX_ITEM_INDEX + act.byItemSubType;
+                if (pItem->Type == type && pItem->Level == act.byItemLevel &&
+                    FindQuestItemsInInven(type, act.byItemNum, act.byItemLevel) > 0)
+                    return true;
+            }
+        }
+    }
+
+    return g_QuestMng.NeedsQuestItem(pItem);
+}
+
+bool GameLogic::Automation::NeedsActiveQuestItem(const ITEM* item)
+{
+    return g_csQuest.NeedsQuestItem(item);
 }
 
 int CSQuest::GetKillMobCount(int nMobType)

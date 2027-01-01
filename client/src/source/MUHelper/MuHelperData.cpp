@@ -131,10 +131,24 @@ void ConfigDataSerDe::Serialize(const ConfigData& gameData, PRECEIVE_MUHELPER_DA
             break;
         }
 
-        size_t n = wcstombs(netData.ExtraItems[iItemIndex], wsItem.c_str(), 15);
-        if (n == (size_t)-1 || n == 15)
+        // The 15-byte field is read with or without a terminator. Keep a prefix of longer filters:
+        // pickup matching is by substring, so the prefix still finds the item.
+        std::wstring keyword = wsItem;
+        size_t n = wcstombs(nullptr, keyword.c_str(), 0);
+        while (n != (size_t)-1 && n > sizeof(netData.ExtraItems[0]) && !keyword.empty())
         {
-            memset(netData.ExtraItems[iItemIndex], 0, 15);
+            keyword.pop_back();
+            if (!keyword.empty() && keyword.back() >= 0xD800 && keyword.back() <= 0xDBFF)
+                keyword.pop_back();
+            n = wcstombs(nullptr, keyword.c_str(), 0);
+        }
+        if (n != (size_t)-1 && n > 0)
+        {
+            wcstombs(netData.ExtraItems[iItemIndex], keyword.c_str(), sizeof(netData.ExtraItems[0]));
+        }
+        else
+        {
+            memset(netData.ExtraItems[iItemIndex], 0, sizeof(netData.ExtraItems[0]));
         }
         iItemIndex++;
     }

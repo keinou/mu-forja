@@ -1100,7 +1100,10 @@ namespace MUHelper
         if (retry != m_itemRetryAt.end() && now < retry->second)
             return false;
 
-        return GameLogic::Automation::ShouldPickUpHelperItem(m_config, &Items[iItemId].Item);
+        ITEM* item = &Items[iItemId].Item;
+        if (GameLogic::Automation::ShouldPickUpHelperItem(m_config, item))
+            return true;
+        return m_config.bPickSelectItems && GameLogic::Automation::NeedsActiveQuestItem(item);
     }
 
     void CMuHelper::AddItem(int iItemId, POINT posWhere)

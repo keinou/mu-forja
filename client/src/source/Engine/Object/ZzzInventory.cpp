@@ -14,6 +14,7 @@
 #include "Render/Textures/ZzzTexture.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "Engine/Object/ZzzInventory.h"
+#include "GameLogic/Automation/HelperPickupFilter.h"
 #include "Engine/Object/AdditionalOptionComparison.h"
 #include "Engine/Object/CompareItemResult.h"
 #include "Engine/Object/ItemOptionLines.h"
@@ -1781,6 +1782,62 @@ std::wstring GetItemNameText(int type, int level, const ITEM* item)
         }
     }
     return StandardItemName(*item, level, false);
+}
+
+std::wstring GameLogic::Automation::GetEnglishHelperItemName(ITEM* item)
+{
+    if (item == nullptr || !Data::Items::IsValidItemType(item->Type))
+        return {};
+
+    const Data::Items::ItemDefinition* definition = g_ItemDatabase.Find(item->Type);
+    std::wstring name = ItemAttribute[item->Type].Name;
+    if (definition != nullptr)
+        name = Core::Text::FromUtf8(definition->names.GetNeutral());
+
+    bool variant = false;
+    if (definition != nullptr && !definition->nameLines.empty())
+    {
+        const ItemTooltipValues values = Engine::Items::TooltipValues::ComputeItemTooltipValues(*item);
+        if (const Data::Items::ItemNameLine* line = FindItemNameLine(*definition, item->Type, item->Level, values))
+        {
+            if (line->hasText)
+            {
+                const Data::LocalizedString* text =
+                    line->textName.empty() ? &line->text : g_ItemDatabase.GetTooltipFile().FindText(line->textName);
+                if (text != nullptr)
+                {
+                    const std::string_view locale = Data::LocalizedString::NeutralLocale;
+                    wchar_t filled[Data::Items::MaxNameLineLength + 1]{};
+                    const size_t length = TooltipText::Write(
+                        TooltipText::Compile(text->Get(locale), line->values, definition, locale, locale),
+                        item->Level, values, filled, std::size(filled));
+                    if (length > 0)
+                    {
+                        name.assign(filled, length);
+                        variant = true;
+                    }
+                }
+            }
+        }
+    }
+
+    std::wstring options;
+    const std::wstring suffix = L" +" + std::to_wstring(item->Level);
+    if (item->Level > 0 && (!variant || name.ends_with(suffix)))
+    {
+        if (variant)
+            name.resize(name.size() - suffix.size());
+        options = suffix.substr(1);
+    }
+    if (item->HasSkill)
+        options += L"Skill";
+    if (GameLogic::Items::HasAdditionalOption(*item))
+        options += L"Option";
+    if (item->HasLuck)
+        options += L"Luck";
+    if (!options.empty())
+        name += L" " + options;
+    return name;
 }
 
 void GetItemName(int iType, int iLevel, wchar_t* Text, size_t textSize)

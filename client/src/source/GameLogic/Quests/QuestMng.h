@@ -156,6 +156,7 @@ public:
     void AddCurQuestIndexList(DWORD dwQuestIndex);
     void RemoveCurQuestIndexList(DWORD dwQuestIndex);
     bool IsIndexInCurQuestIndexList(DWORD dwQuestIndex);
+    bool NeedsQuestItem(const ITEM* pItem);
 
 protected:
     void LoadNPCDialogueScript();

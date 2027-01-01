@@ -75,7 +75,7 @@ TEST_CASE("Helper extra filters preserve contiguous equipment option keywords [d
     CHECK(GetItemDisplayName(&item) == L"Serpent Sword +7+Skill+Option+Luck");
     CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+7+Skill"), &item));
     CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+8"), &item));
-    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"serpent"), &item));
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"serpent"), &item));
 }
 
 TEST_CASE("Helper extra filters resolve feather and ring variants [data][helper][pickup]")
@@ -109,7 +109,7 @@ TEST_CASE("Helper extra filters follow localized inventory names [data][helper][
     CHECK(InventoryName(heart) != englishHeartName);
     ITEM luck = MakeItem(ITEM_BOX_OF_LUCK);
     CHECK(InventoryName(luck) == L"Glücksbox");
-    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"Box of Luck"), &luck));
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"Box of Luck"), &luck));
     CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"Glück"), &luck));
     for (const int level : {3, 5, 6, 8, 12})
     {
@@ -131,8 +131,8 @@ TEST_CASE("Helper equipment option keywords follow the UI language [data][helper
     CHECK(GetItemDisplayName(&item) == L"Schlangenschwert +7+Fähigkeit+Option+Glück");
     CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Fähigkeit"), &item));
     CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Glück"), &item));
-    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Skill"), &item));
-    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Luck"), &item));
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Skill"), &item));
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"+Luck"), &item));
 }
 
 TEST_CASE("Helper unmapped variant levels retain the base name [data][helper][pickup]")
@@ -173,8 +173,8 @@ TEST_CASE("Helper saved keywords respect the fixed packet field [data][helper][p
         CHECK(reloaded.aExtraItems.contains(keyword));
     }
     CHECK(reloaded.aExtraItems.contains(atLimit));
-    CHECK_FALSE(reloaded.aExtraItems.contains(overLimit));
-    CHECK_FALSE(reloaded.aExtraItems.contains(L"+7+Skill+Option+Luck"));
+    CHECK(reloaded.aExtraItems.contains(overLimit));
+    CHECK(reloaded.aExtraItems.contains(L"+7+Skill+Option"));
 }
 
 TEST_CASE("Helper retained filters are inactive without a pickup mode [data][helper][pickup]")
@@ -234,4 +234,32 @@ TEST_CASE("Helper All and Selected retain their category semantics [data][helper
     config.bPickJewel = true;
     CHECK(GameLogic::Automation::ShouldPickUpHelperItem(config, &jewel));
     CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(config, &money));
+}
+
+TEST_CASE("Helper picks up localized quest items by Portuguese or English substring [data][helper][pickup]")
+{
+    ClientDataScope client(ShippedClientDirectory);
+    LoadShippedItems();
+    I18N::SetLocale("pt");
+    g_ItemDataHandler.RefreshItemNames();
+    ITEM sword = MakeItem(Data::Items::MakeItemType(14, 24));
+    CHECK(GetItemDisplayName(&sword) == L"Espada quebrada");
+    for (const auto* keyword : {L"quebrada", L"Quebrad", L"ESPADA QUEBRADA", L"broken sword", L"Broken"})
+    {
+        CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(keyword), &sword));
+    }
+    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"quebrado"), &sword));
+    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L""), &sword));
+
+    ITEM stone = MakeItem(Data::Items::MakeItemType(14, 24), 1);
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"dark stone"), &stone));
+    CHECK_FALSE(GameLogic::Automation::ShouldPickUpHelperItem(ExtraFilter(L"broken sword"), &stone));
+
+    auto config = ExtraFilter(L"Espada quebrada");
+    PRECEIVE_MUHELPER_DATA packet{};
+    MUHelper::ConfigDataSerDe::Serialize(config, packet);
+    MUHelper::ConfigData reloaded;
+    MUHelper::ConfigDataSerDe::Deserialize(packet, reloaded);
+    CHECK(reloaded.aExtraItems.contains(L"Espada quebrada"));
+    CHECK(GameLogic::Automation::ShouldPickUpHelperItem(reloaded, &sword));
 }
