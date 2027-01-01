@@ -13,6 +13,7 @@ import { AccountClient, type AccountCharacterView } from "./AccountClient";
 import { bestiaryFor } from "@/lib/customFeatures";
 import type { BestiaryBook } from "@/components/AccountBestiary";
 import { getPassiveTreeCatalog, getAccountPassiveTrees, type CharacterTree, type TreeCatalog } from "@/lib/passiveTree";
+import { getCollectionCatalog, getAccountCollection, type CollectionCatalog, type AccountCollectionSummary } from "@/lib/collection";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: `Minha Conta — ${site.name}` };
@@ -93,6 +94,17 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       passiveTrees = [];
     }
   }
+  let collectionCatalog: CollectionCatalog | null = null;
+  let collectionSummary: AccountCollectionSummary | null = null;
+  if (params.tab === "colecao") {
+    try {
+      collectionCatalog = await getCollectionCatalog();
+      collectionSummary = await getAccountCollection(session.accountId, collectionCatalog);
+    } catch {
+      collectionCatalog = null;
+      collectionSummary = null;
+    }
+  }
   return (
     <>
       <section className="page-hero page-hero-art account-hero">
@@ -124,6 +136,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             bestiaryQuery={params.q}
             passiveCatalog={passiveCatalog}
             passiveTrees={passiveTrees}
+            collectionCatalog={collectionCatalog}
+            collectionSummary={collectionSummary}
           />
         </Suspense>
       </section>

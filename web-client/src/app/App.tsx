@@ -14,6 +14,7 @@ import { LoadingScreen } from '../controllers/loading/classic';
 import { WarpFade } from '../controllers/loading/fade';
 import { Loading } from '../controllers/loading';
 import { OptionsWindow } from '@versions/shared/ui/windows/options';
+import { CollectionWindow } from '@versions/shared/ui/windows/collection';
 import { PregameSystemMenu } from '@versions/shared/ui/windows/system_menu/pregame';
 import { CreditsWindow } from '@versions/shared/ui/windows/credits';
 import { ProjectCreditsWindow } from '@versions/shared/ui/windows/project_credits';
@@ -79,6 +80,7 @@ export const App = observer(() => {
     <div className="app">
       <CurrentPage />
       <OptionsWindow />
+      <CollectionWindow />
       <PregameSystemMenu />
       <CreditsWindow />
       <ProjectCreditsWindow />

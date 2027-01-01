@@ -40,6 +40,7 @@ export function Footer() {
           <h4>Guias &amp; Sistemas</h4>
           <Link href="/docs/drops">Lista de Drops</Link>
           <Link href="/docs/arvore-passiva">Árvore Passiva</Link>
+          <Link href="/docs/colecao">Coleção da Forja</Link>
           <Link href="/docs">Documentação</Link>
           <Link href="/bestiary">Bestiário</Link>
           <Link href="/battlepass">Passe da Forja</Link>

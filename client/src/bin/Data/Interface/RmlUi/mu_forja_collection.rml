@@ -1,0 +1,97 @@
+<rml>
+<head>
+	<title>COLEÇÃO DA FORJA</title>
+	<link type="text/rcss" href="base.rcss"/>
+	<link type="text/rcss" href="mu_forja_collection.rcss"/>
+</head>
+<body>
+	<div id="panel" data-model="mu_forja_collection">
+		<div class="mf-frame mf-frame-back"></div>
+		<div class="mf-frame mf-frame-top"></div>
+		<div class="mf-frame mf-frame-middle"></div>
+		<div class="mf-frame mf-frame-bottom"></div>
+		<div class="mf-frame mf-frame-titlebar"></div>
+		<div class="mf-title">COLEÇÃO DA FORJA</div>
+		<div class="mf-close" data-event-click="cl_close()"></div>
+
+		<div class="cl-header">
+			<span class="cl-pill"><span class="gold">{{summary_counts}}</span> itens</span>
+			<span class="cl-pill">{{summary_sets}}</span>
+			<span class="cl-pill"><span class="amber">{{summary_bonus}}</span></span>
+			<span class="spacer"></span>
+			<span class="mf-btn small" data-event-click="cl_refresh()">Atualizar</span>
+		</div>
+
+		<div class="cl-body">
+			<div class="cl-cats">
+				<div data-for="cat : categories"
+					class="cl-cat-row"
+					data-class-active="cat.active"
+					data-event-click="cl_cat(cat.index)">
+					<span class="cl-cat-name">{{cat.label}}</span>
+					<span class="cl-cat-prog">{{cat.progress}}</span>
+				</div>
+			</div>
+
+			<div class="cl-grid-col">
+				<div class="cl-grid-bar">
+					<span class="gold-lg">{{cat_title}}</span>
+					<span class="spacer"></span>
+					<span class="mf-btn small" data-class-disabled="!can_prev" data-event-click="cl_prev()">&lt;</span>
+					<span class="cl-page">{{page_text}}</span>
+					<span class="mf-btn small" data-class-disabled="!can_next" data-event-click="cl_next()">&gt;</span>
+				</div>
+				<div id="cl_item_view" class="cl-grid">
+					<div data-for="s : slots"
+						class="cl-card"
+						data-class-hidden="!s.visible"
+						data-class-reg="s.registered"
+						data-class-sel="s.selected"
+						data-class-match="s.hasMatch"
+						data-event-click="cl_select(s.entryId)">
+						<div class="cl-slot-3d" data-attr-id="s.slotDomId"></div>
+						<div class="cl-card-name">{{s.name}}</div>
+						<div class="cl-tier-badge" data-attr-class="'cl-tier-badge ' + s.tierClass" data-class-hidden="!s.registered">{{s.tierBadge}}</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="cl-side">
+				<div class="cl-box">
+					<div class="cl-sel-title">{{sel_name}}</div>
+					<div class="cl-sel-sub">{{sel_cat}} · {{sel_tier}}</div>
+					<div class="cl-sel-line gold">{{sel_bonus}}</div>
+					<div class="cl-sel-line dim">{{sel_next}}</div>
+				</div>
+
+				<div class="cl-box">
+					<div class="cl-box-title">Inventário</div>
+					<div class="cl-sel-line">{{inv_match_text}}</div>
+					<div class="cl-actions" data-class-hidden="confirm_open">
+						<span class="mf-btn full" data-class-hidden="!can_register" data-event-click="cl_ask_reg()">Registrar do Inventário</span>
+					</div>
+					<div class="cl-confirm" data-class-hidden="!confirm_open">
+						<div class="cl-confirm-msg">{{confirm_text}}</div>
+						<div class="cl-confirm-row">
+							<span class="mf-btn danger" data-event-click="cl_confirm_reg()">Confirmar</span>
+							<span class="mf-btn" data-event-click="cl_cancel_reg()">Cancelar</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="cl-box">
+					<div class="cl-box-title">Teto da Conta (PvP 50%)</div>
+					<div class="cl-cap-row"><span>Defesa</span><span class="gold">{{def_val_text}}</span></div>
+					<div class="cl-bar-bg"><div class="cl-bar-fill" data-attr-style="def_bar_style"></div></div>
+					<div class="cl-cap-row"><span>HP Máx</span><span class="gold">{{hp_val_text}}</span></div>
+					<div class="cl-bar-bg"><div class="cl-bar-fill" data-attr-style="hp_bar_style"></div></div>
+					<div class="cl-cap-row"><span>Dano</span><span class="gold">{{dmg_val_text}}</span></div>
+					<div class="cl-bar-bg"><div class="cl-bar-fill" data-attr-style="dmg_bar_style"></div></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="cl-footer" data-class-warn="status_warn">{{status_text}}</div>
+	</div>
+</body>
+</rml>

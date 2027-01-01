@@ -125,6 +125,7 @@ public static class AttackableExtensions
         {
             var defenseAttribute = defender.GetDefenseAttribute(attacker);
             defense = (int)((defender.Attributes[defenseAttribute] + defender.Attributes[Stats.GreaterDefenseBonus]) * defender.Attributes[Stats.DefenseDecrement]);
+            if (isPvp && defender is Player defColPlayer) { var defCol = MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.ItemCollectionService.GetBonus(defColPlayer); defense -= MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.ItemCollectionLogic.ComputePvpReduction(defCol.Defense); }
             if (defense < 0)
             {
                 defense = 0;
@@ -132,6 +133,7 @@ public static class AttackableExtensions
         }
 
         attacker.GetBaseDmg(skill, out int baseMinDamage, out int baseMaxDamage, out DamageType damageType);
+        if (isPvp && attackerPlayer is not null) { var atkCol = MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.ItemCollectionService.GetBonus(attackerPlayer); var colDmgRed = MUnique.OpenMU.GameLogic.PlugIns.CustomFeatures.ItemCollectionLogic.ComputePvpReduction(atkCol.Damage); if (colDmgRed > 0) { baseMinDamage = Math.Max(1, baseMinDamage - colDmgRed); baseMaxDamage = Math.Max(1, baseMaxDamage - colDmgRed); } }
         int dmg;
         if (damageType == DamageType.Physical)
         {

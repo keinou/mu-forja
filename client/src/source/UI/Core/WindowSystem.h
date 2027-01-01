@@ -32,6 +32,7 @@
 #include "UI/MuForja/ChaosRecipeBookWindow.h"
 #include "UI/MuForja/MuForjaDungeonWindow.h"
 #include "UI/MuForja/MuForjaPassiveTreeWindow.h"
+#include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "UI/Party/PartyInfoWindow.h"
 #include "UI/Party/PartyListWindow.h"
 #include "UI/Quests/NPCQuest.h"
@@ -180,6 +181,7 @@ namespace mu::ui::window
         CChaosRecipeBookWindow* m_pChaosRecipeBookWindow = nullptr;
         CMuForjaDungeonWindow* m_pMuForjaDungeonWindow = nullptr;
         CMuForjaPassiveTreeWindow* m_pMuForjaPassiveTreeWindow = nullptr;
+        CMuForjaCollectionWindow* m_pMuForjaCollectionWindow = nullptr;
         CPartyInfoWindow* m_pNewPartyInfoWindow;
         CPartyListWindow* m_pNewPartyListWindow;
         CNPCQuest* m_pNewNPCQuest;

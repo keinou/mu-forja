@@ -10,6 +10,8 @@ import { BagGrid } from "@/components/BagGrid";
 import { SellPanel } from "@/components/SellPanel";
 import { AccountBestiary, type BestiaryBook } from "@/components/AccountBestiary";
 import { AccountPassiveTree } from "@/components/AccountPassiveTree";
+import { AccountCollection } from "@/components/AccountCollection";
+import type { AccountCollectionSummary, CollectionCatalog } from "@/lib/collectionTypes";
 import type { CharacterTree, TreeCatalog } from "@/lib/passiveTree";
 
 type EquippedItem = {
@@ -375,11 +377,13 @@ export function AccountClient(props: {
   bestiaryQuery?: string;
   passiveCatalog?: TreeCatalog | null;
   passiveTrees?: CharacterTree[];
+  collectionCatalog?: CollectionCatalog | null;
+  collectionSummary?: AccountCollectionSummary | null;
 }) {
   const params = useSearchParams();
   const router = useRouter();
   const initial = params.get("tab");
-  const [tab, setTab] = useState<"chars" | "market" | "bestiary" | "arvore" | "security">(initial === "market" || initial === "security" || initial === "bestiary" || initial === "arvore" ? initial : "chars");
+  const [tab, setTab] = useState<"chars" | "market" | "bestiary" | "arvore" | "colecao" | "security">(initial === "market" || initial === "security" || initial === "bestiary" || initial === "arvore" || initial === "colecao" ? initial : "chars");
   const a = props.account;
 
   const switchTab = (t: typeof tab) => {
@@ -420,6 +424,7 @@ export function AccountClient(props: {
         <button type="button" role="tab" aria-selected={tab === "market"} className={"tab" + (tab === "market" ? " active" : "")} onClick={() => switchTab("market")}>Meu Mercado & Banco de Joias</button>
         <button type="button" role="tab" aria-selected={tab === "bestiary"} className={"tab" + (tab === "bestiary" ? " active" : "")} onClick={() => switchTab("bestiary")}>Bestiário & Pets</button>
         <button type="button" role="tab" aria-selected={tab === "arvore"} className={"tab" + (tab === "arvore" ? " active" : "")} onClick={() => switchTab("arvore")}>Árvore Passiva</button>
+        <button type="button" role="tab" aria-selected={tab === "colecao"} className={"tab" + (tab === "colecao" ? " active" : "")} onClick={() => switchTab("colecao")}>Coleção da Forja</button>
         <button type="button" role="tab" aria-selected={tab === "security"} className={"tab" + (tab === "security" ? " active" : "")} onClick={() => switchTab("security")}>Segurança</button>
       </div>
 
@@ -489,6 +494,10 @@ export function AccountClient(props: {
 
       {tab === "arvore" ? (
         <AccountPassiveTree catalog={props.passiveCatalog ?? null} trees={props.passiveTrees ?? []} />
+      ) : null}
+
+      {tab === "colecao" ? (
+        <AccountCollection catalog={props.collectionCatalog ?? null} summary={props.collectionSummary ?? null} />
       ) : null}
 
       {tab === "security" ? (

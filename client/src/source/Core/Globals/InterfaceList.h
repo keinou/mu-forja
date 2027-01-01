@@ -140,6 +140,7 @@ enum INTERFACE_LIST
     // CMuForjaDungeonWindow (UI/MuForja/MuForjaDungeonWindow.h) -- the standalone Dungeon Finder (teclas D / F7).
     INTERFACE_MUFORJA_DUNGEON,
     INTERFACE_MUFORJA_PASSIVE_TREE,
+    INTERFACE_MUFORJA_COLLECTION,
     INTERFACE_END,
     INTERFACE_COUNT = INTERFACE_END - 2,
 };

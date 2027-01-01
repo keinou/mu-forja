@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "UI/MuForja/DungeonBossOverlay.h"
 #include "UI/MuForja/MuForjaPassiveTreeWindow.h"
+#include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "Core/Platform/Quit.h"
 #include "Core/Utilities/Random.h"
 #include "App/Control/ControlTaps.h"
@@ -2187,6 +2188,10 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
         return;
     }
     if (mu::ui::window::HandlePassiveTreeTelemetryMessage(Text))
+    {
+        return;
+    }
+    if (mu::ui::window::HandleCollectionTelemetryMessage(Text))
     {
         return;
     }

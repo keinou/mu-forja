@@ -676,6 +676,7 @@ void CSystem::UnloadMainSceneInterface()
     SAFE_DELETE(m_pChaosRecipeBookWindow);
     SAFE_DELETE(m_pMuForjaDungeonWindow);
     SAFE_DELETE(m_pMuForjaPassiveTreeWindow);
+    SAFE_DELETE(m_pMuForjaCollectionWindow);
     SAFE_DELETE(m_pNewCharacterInfoWindow);
     SAFE_DELETE(m_pNewPurchaseShopInventory);
     SAFE_DELETE(m_pNewMyShopInventory);

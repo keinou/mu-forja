@@ -113,6 +113,7 @@ export function DocsClient() {
             <div className="docs-nav-title">Referências</div>
             <a href="/docs/drops">Lista de Drops</a>
             <a href="/docs/arvore-passiva">Árvore Passiva da Forja</a>
+            <a href="/docs/colecao">Coleção da Forja</a>
           </div>
         </nav>
       </aside>
