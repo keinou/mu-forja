@@ -1,4 +1,4 @@
-# AGENTS.md — MU FORJA
+﻿# AGENTS.md — MU FORJA
 
 > **Fonte única da verdade** para qualquer agente de IA ou desenvolvedor que trabalhe no **MU FORJA**.
 > Estas regras são obrigatórias. Em caso de dúvida, siga este arquivo; se algo aqui conflitar com um pedido pontual do Rafael, o pedido mais recente dele prevalece e este arquivo deve ser atualizado.
@@ -182,3 +182,6 @@ O monorepo fica em `D:\dev\mu-forja` (KarczevskiPC) e é versionado em `https://
 - Executar build, testes e verificações de ponta a ponta de forma **autônoma**, sem ficar pedindo confirmação para comandos rotineiros.
 - Perguntar apenas antes de ações **destrutivas/irreversíveis** ou decisões de produto em aberto.
 - Comunicação com o Rafael em **Português (PT-BR)**; em mudanças de UI, mostrar screenshots do resultado.
+
+### 6.6 Deploy em VPS e segurança de rede
+- Antes de subir o MU FORJA numa VPS, seguir docs/deploy-vps-seguranca.md (portas expostas x locais, firewall ufw/nftables/Windows, Postgres em 127.0.0.1, layout de segredos, chave de assinatura do Launcher, HTTPS). Scripts: scripts/vps-firewall-linux.sh, scripts/windows-firewall-hardening.ps1.
