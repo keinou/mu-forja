@@ -354,7 +354,7 @@ internal class Quests : InitializerBase
         var classKey = quest.QualifiedCharacter is { } characterClass ? ((CharacterClassNumber)characterClass.Number).ToString() : string.Empty;
         dropItemGroup.Description = DropGroupDescriptions.ResourceManager.GetLocalizedString($"QuestItem{itemKey}{classKey}");
         dropItemGroup.PossibleItems.Add(itemRequirement.Item);
-        dropItemGroup.Chance = 10.0 / 10000.0;
+        dropItemGroup.Chance = 80.0 / 10000.0;
         dropItemGroup.ItemLevel = itemLevel;
 
         itemRequirement.DropItemGroup = dropItemGroup;
