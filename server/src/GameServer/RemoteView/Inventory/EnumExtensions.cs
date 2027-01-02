@@ -1,4 +1,4 @@
-﻿// <copyright file="EnumExtensions.cs" company="MUnique">
+// <copyright file="EnumExtensions.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -47,6 +47,42 @@ public static class EnumExtensions
 
     /// <summary>
     /// Converts the enum value into the enum type used in the packets.
+    /// </summary>
+    /// <param name="storage">The enum value.</param>
+    /// <returns>The converted value.</returns>
+    /// <summary>
+    /// Safely converts a packet <see cref="ItemStorageKind"/> value to <see cref="Storages"/> without throwing on unknown bytes (e.g. 0xFF).
+    /// </summary>
+    /// <param name="storage">The packet storage kind.</param>
+    /// <param name="result">The converted <see cref="Storages"/> value when valid.</param>
+    /// <returns><c>true</c> if the storage kind is recognized; otherwise <c>false</c>.</returns>
+    public static bool TryConvert(this ItemStorageKind storage, out Storages result)
+    {
+        switch (storage)
+        {
+            case ItemStorageKind.Inventory: result = Storages.Inventory; return true;
+            case ItemStorageKind.ChaosMachine: result = Storages.ChaosMachine; return true;
+            case ItemStorageKind.PlayerShop: result = Storages.PersonalStore; return true;
+            case ItemStorageKind.Trade: result = Storages.Trade; return true;
+            case ItemStorageKind.Vault: result = Storages.Vault; return true;
+            case ItemStorageKind.PetTrainer: result = Storages.PetTrainer; return true;
+            case ItemStorageKind.Refinery: result = Storages.Refinery; return true;
+            case ItemStorageKind.Smelting: result = Storages.Smelting; return true;
+            case ItemStorageKind.ItemRestore: result = Storages.ItemRestore; return true;
+            case ItemStorageKind.ChaosCardMaster: result = Storages.ChaosCardMaster; return true;
+            case ItemStorageKind.CherryBlossomSpirit: result = Storages.CherryBlossomSpirit; return true;
+            case ItemStorageKind.SeedCrafting: result = Storages.SeedCrafting; return true;
+            case ItemStorageKind.SeedSphereCrafting: result = Storages.SeedSphereCrafting; return true;
+            case ItemStorageKind.SeedMountCrafting: result = Storages.SeedMountCrafting; return true;
+            case ItemStorageKind.SeedUnmountCrafting: result = Storages.SeedUnmountCrafting; return true;
+            case ItemStorageKind.LuckyItemTrade: result = Storages.LuckyItemTrade; return true;
+            case ItemStorageKind.LuckyItemRefinery: result = Storages.LuckyItemRefinery; return true;
+            default: result = default; return false;
+        }
+    }
+
+    /// <summary>
+    /// Converts the enum value into the enum type used in the game logic.
     /// </summary>
     /// <param name="storage">The enum value.</param>
     /// <returns>The converted value.</returns>

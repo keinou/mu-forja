@@ -5,8 +5,7 @@
 	<link type="text/rcss" href="mu_forja_collection.rcss"/>
 </head>
 <body>
-	<div id="panel" data-model="mu_forja_collection">
-		<img id="cl_item_view" class="cl-item-layer"/>
+	<div id="panel" data-model="mu_forja_collection" data-class-inv-open="inv_open" data-class-under-inv="under_inv">
 		<div class="mf-frame mf-frame-back"></div>
 		<div class="mf-frame mf-frame-top"></div>
 		<div class="mf-frame mf-frame-middle"></div>
@@ -49,10 +48,16 @@
 						data-class-reg="s.registered"
 						data-class-sel="s.selected"
 						data-event-click="cl_select(s.entryId)">
-						<div class="cl-slot-3d" data-attr-id="s.slotDomId"></div>
-						<div class="cl-dim" data-class-hidden="s.registered"></div>
+						<div class="cl-slot-frame">
+							<img class="cl-slot-3d" data-attr-id="s.slotDomId" data-class-unreg="!s.registered"/>
+						</div>
 						<div class="cl-card-name">{{s.name}}</div>
-						<div class="cl-tier-badge" data-attr-class="'cl-tier-badge ' + s.tierClass" data-class-hidden="!s.registered">{{s.tierBadge}}</div>
+						<div class="cl-tier-badge"
+							data-class-hidden="!s.registered"
+							data-class-tier-p9="s.tier == 1"
+							data-class-tier-p13="s.tier == 2"
+							data-class-tier-exc="s.tier == 3"
+							data-class-tier-anc="s.tier == 4">{{s.tierBadge}}</div>
 					</div>
 				</div>
 			</div>
@@ -99,7 +104,9 @@
 				<div class="cl-dialog-title" data-class-hidden="warn_open">Confirmar registro</div>
 				<div class="cl-dialog-title warn" data-class-hidden="!warn_open">Atenção: item valioso</div>
 				<div class="cl-dialog-body">
-					<div class="cl-confirm-slot" id="cl_confirm_slot"></div>
+					<div class="cl-confirm-slot-frame">
+						<img id="cl_confirm_slot" class="cl-confirm-slot"/>
+					</div>
 					<div class="cl-dialog-info">
 						<div class="cl-sel-title">{{confirm_name}}</div>
 						<div class="cl-sel-line">{{confirm_level}}</div>

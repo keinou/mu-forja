@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -15,6 +16,8 @@ namespace mu::ui::window
 {
     // Consumes @@CL|... silent server notices; returns true if handled.
     bool HandleCollectionTelemetryMessage(const wchar_t* wideText);
+    bool IsCollectionPickModeActive();
+    bool TryOfferInventoryItemToCollection(ITEM* item, int serverSlot, bool fromTradeOrShop);
 
     // MU FORJA Item Collection window ("Coleção da Forja", hotkey 'N' or /colecao).
     class CMuForjaCollectionWindow : public CObject
@@ -54,6 +57,7 @@ namespace mu::ui::window
             bool registered = false;
             bool selected = false;
             bool hasMatch = false;
+            int tier = -1;
             Rml::String slotDomId;
             Rml::String name;
             Rml::String tierBadge;
@@ -80,6 +84,8 @@ namespace mu::ui::window
             bool confirm_open = false;
             bool warn_open = false;
             bool pick_mode = false;
+        bool inv_open = false;
+        bool under_inv = false;
             Rml::String pick_label = "Escolher item";
             Rml::String confirm_text;
             Rml::String confirm_name;
@@ -125,17 +131,25 @@ namespace mu::ui::window
         void SendCommand(const std::string& ascii);
         void MarkAllDirty();
         void BeginPick();
-        void PollPick();
         void OfferItem(ITEM* item, int serverSlot, bool fromTradeOrShop);
         void SubmitRegistration();
-        void RenderItems3D();
+        void SyncSlotTargets();
+        void RenderSlot3D(int slotIndex, const Rml::Vector2f& offset, const Rml::Vector2f& size);
+        void RenderConfirm3D(const Rml::Vector2f& offset, const Rml::Vector2f& size);
+        bool IsPickMode() const { return IsVisible() && m_PickMode && !m_View.GetModel().confirm_open; }
         bool FindBestInventoryMatch(int entryId, int& outServerSlot, int& outItemLevel, int& outTier, bool& outExc, bool& outAnc) const;
 
         CManager* m_pNewUIMng = nullptr;
         UI::RmlBridge::ThemedView<Model> m_View{ "mu_forja_collection",
             [this](Rml::DataModelConstructor& c, Model& model) { BindModel(c, model); },
             { { "Data/Interface/RmlUi/mu_forja_collection.rml" } } };
-        UI::Items::ItemCameraTarget m_ItemTarget{ [this](const Rml::Vector2f&, const Rml::Vector2f&) { RenderItems3D(); } };
+        std::array<std::unique_ptr<UI::Items::ItemCameraTarget>, 12> m_SlotTargets;
+        std::unique_ptr<UI::Items::ItemCameraTarget> m_ConfirmTarget;
+        std::array<float, 12> m_SlotZoom{};
+        float m_ConfirmZoom = 1.0f;
+
+        friend bool IsCollectionPickModeActive();
+        friend bool TryOfferInventoryItemToCollection(ITEM* item, int serverSlot, bool fromTradeOrShop);
 
         bool m_DocShown = false;
         std::mutex m_Mutex;

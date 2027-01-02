@@ -3,6 +3,7 @@
 
 #include "stdafx.h"
 #include "UI/Inventory/InventoryActionController.h"
+#include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Inventory/InventoryCtrl.h"
 #include "UI/Core/WindowSystem.h"
@@ -248,6 +249,11 @@ bool CInventoryActionController::MoveItem(CInventoryCtrl* targetControl, CPicked
 {
     const auto sourceStorageType = pPickedItem->GetSourceStorageType();
     const auto targetStorageType = targetControl->GetStorageType();
+    if (sourceStorageType == STORAGE_TYPE::UNDEFINED || targetStorageType == STORAGE_TYPE::UNDEFINED)
+    {
+        CInventoryCtrl::BackupPickedItem();
+        return false;
+    }
     return SendRequestEquipmentItem(sourceStorageType, iSourceIndex, pPickItem, targetStorageType, iTargetIndex);
 }
 
@@ -259,6 +265,11 @@ bool CInventoryActionController::HandleRepairClick(CInventoryCtrl* targetControl
 bool CInventoryActionController::HandleRightClick(CInventoryCtrl* targetControl) const
 {
     m_pContext->ResetMouseRButton();
+
+    if (mu::ui::window::IsCollectionPickModeActive())
+    {
+        return true;
+    }
 
     if (g_pNewUISystem->IsVisible(INTERFACE_STORAGE))
     {
