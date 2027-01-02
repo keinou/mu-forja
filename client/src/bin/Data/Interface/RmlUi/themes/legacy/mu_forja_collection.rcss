@@ -235,8 +235,8 @@ body {
 
 .cl-slot-frame {
 	display: block;
-	width: 60dp;
-	height: 52dp;
+	width: 84dp;
+	height: 66dp;
 	background-color: #0b0805;
 	border: 1dp #382b1c;
 	box-sizing: border-box;
@@ -259,7 +259,7 @@ body {
 	image-color: #ffffff;
 }
 .cl-slot-3d.unreg {
-	image-color: rgba(110, 102, 92, 165);
+	image-color: rgba(214, 204, 188, 235);
 }
 
 .cl-card-name {
@@ -418,11 +418,42 @@ body {
 /* hidden must always win */
 .hidden { display: none; }
 
-#panel.inv-open {
-	left: 6dp;
-	margin-left: 0;
-	width: 650dp;
+/* Category list: an unstyled vertical scrollbar's sliderbar covered the whole
+   list and swallowed every click. Keep wheel scrolling, hide the bar. */
+.cl-cats scrollbarvertical,
+.cl-cats scrollbarvertical slidertrack,
+.cl-cats scrollbarvertical sliderbar,
+.cl-cats scrollbarvertical sliderarrowdec,
+.cl-cats scrollbarvertical sliderarrowinc {
+	width: 0dp;
+	pointer-events: none;
 }
+
+/* Inventory / vault dock on the right (~190px * scale = ~190dp). Use all the
+   remaining width so the detail column keeps its size. */
+#panel.inv-open {
+	left: 4dp;
+	margin-left: 0;
+	width: calc(100% - 200dp);
+}
+#panel.inv-open .cl-grid-col {
+	width: auto;
+	flex: 1 1 auto;
+	flex-shrink: 1;
+	min-width: 0;
+}
+#panel.inv-open .cl-side {
+	flex: 0 0 172dp;
+	width: 172dp;
+	min-width: 172dp;
+}
+#panel.inv-open .cl-card {
+	width: 23.6%;
+}
+#panel.inv-open .cl-slot-frame {
+	width: 92%;
+}
+
 
 #panel.under-inv, #panel.under-inv * {
 	pointer-events: none;

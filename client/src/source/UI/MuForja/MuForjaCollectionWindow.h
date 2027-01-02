@@ -17,6 +17,8 @@ namespace mu::ui::window
     // Consumes @@CL|... silent server notices; returns true if handled.
     bool HandleCollectionTelemetryMessage(const wchar_t* wideText);
     bool IsCollectionPickModeActive();
+    bool IsCollectionWindowOpen();
+    bool IsPointerOverCollectionPanel();
     bool TryOfferInventoryItemToCollection(ITEM* item, int serverSlot, bool fromTradeOrShop);
 
     // MU FORJA Item Collection window ("Coleção da Forja", hotkey 'N' or /colecao).

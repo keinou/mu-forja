@@ -1,5 +1,6 @@
 ﻿
 #include "stdafx.h"
+#include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Core/WindowSystem.h"
 #include "I18N/All.h"
@@ -644,6 +645,11 @@ bool CMyInventory::UpdateMouseEvent()
     if (pPickedItem && IsPress(VK_LBUTTON)
         && !(g_pMainFrame != nullptr && g_pMainFrame->IsMouseOverHud()))
     {
+        // Dropping a picked item onto the Collection window must register it, not throw it on the ground.
+        if (mu::ui::window::IsCollectionWindowOpen() && mu::ui::window::IsPointerOverCollectionPanel())
+        {
+            return true;
+        }
         if (g_pNewUISystem->IsVisible(INTERFACE_NPCSHOP) == true
             || g_pNewUISystem->IsVisible(INTERFACE_TRADE) == true
             || g_pNewUISystem->IsVisible(INTERFACE_DEVILSQUARE) == true

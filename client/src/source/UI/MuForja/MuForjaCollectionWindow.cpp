@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Core/Input/KeyState.h"
 #include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "Network/Server/WSclient.h"
 
@@ -140,6 +141,20 @@ bool mu::ui::window::HandleCollectionTelemetryMessage(const wchar_t* wideText)
     if (g_CollectionInstance)
         g_CollectionInstance->OnServerMessage(utf8);
     return true;
+}
+
+
+bool mu::ui::window::IsCollectionWindowOpen()
+{
+    return g_CollectionInstance && g_CollectionInstance->IsVisible();
+}
+
+bool mu::ui::window::IsPointerOverCollectionPanel()
+{
+    if (!g_CollectionInstance || !g_CollectionInstance->IsVisible())
+        return false;
+    Rml::ElementDocument* doc = g_CollectionInstance->GetPlacedDocument();
+    return doc && UI::RmlBridge::IsPointerWithin(doc->GetElementById("panel"));
 }
 
 bool mu::ui::window::IsCollectionPickModeActive()
@@ -383,6 +398,11 @@ void CMuForjaCollectionWindow::ApplyPendingMessages()
             const EntryDef* e = FindEntryById(eid);
             m.status_warn = false;
             m.confirm_open = false;
+            m.warn_open = false;
+            m_PendingRegSlot = -1;
+            m_PickMode = false;
+            m.pick_mode = false;
+            m.pick_label = "Escolher item";
             m.status_text = std::string("Registrado: ") + (e ? e->name : "Item") + " (" + TierName(tier) + ").";
             needRebuild = true;
         }
@@ -390,6 +410,11 @@ void CMuForjaCollectionWindow::ApplyPendingMessages()
         {
             m.status_warn = true;
             m.confirm_open = false;
+            m.warn_open = false;
+            m_PendingRegSlot = -1;
+            m_PickMode = false;
+            m.pick_mode = false;
+            m.pick_label = "Escolher item";
             m.status_text = parts.size() >= 4 ? parts[3] : ("Ação recusada: " + parts[2]);
             needRebuild = true;
         }
@@ -584,12 +609,13 @@ float ComputeFitZoom(int itemType, float slotPxW, float slotPxH, float slotDpW)
     const ITEM_ATTRIBUTE& attr = ItemAttribute[itemType];
     const float cellsW = static_cast<float>(std::max(1, static_cast<int>(attr.Width)));
     const float cellsH = static_cast<float>(std::max(1, static_cast<int>(attr.Height)));
-    const float dpRatio = slotPxW / slotDpW;
-    const float natW = cellsW * 20.0f * dpRatio;
-    const float natH = cellsH * 20.0f * dpRatio;
-    const float availW = slotPxW * 0.86f;
-    const float availH = slotPxH * 0.86f;
-    return std::max({ 1.0f, natW / availW, natH / availH });
+    (void)slotDpW;
+    // Field of view that makes a one-cell side span most of the slot's shorter
+    // side. Inventory-sized rendering (FOV 1) left the models tiny in the cards.
+    const float shorter = std::min(slotPxW, slotPxH);
+    const float longestCells = std::max(cellsW, cellsH);
+    const float fov = 0.80f * longestCells / std::max(1.0f, shorter / 40.0f);
+    return std::clamp(fov, 0.30f, 1.0f);
 }
 
 void DrawFittedItem3D(int itemType, int level, int exc, int anc, float zoom, float slotDpW,
@@ -601,7 +627,7 @@ void DrawFittedItem3D(int itemType, int level, int exc, int anc, float zoom, flo
     const float cellsW = static_cast<float>(std::max(1, static_cast<int>(attr.Width)));
     const float cellsH = static_cast<float>(std::max(1, static_cast<int>(attr.Height)));
     const float dpRatio = size.x / slotDpW;
-    const float z = std::max(1.0f, zoom);
+    const float z = std::max(0.05f, zoom);
     const float fitW = (cellsW * 20.0f * dpRatio) / z;
     const float fitH = (cellsH * 20.0f * dpRatio) / z;
     const float rx = offset.x + (size.x - fitW) * 0.5f;
@@ -810,6 +836,9 @@ void CMuForjaCollectionWindow::BindModel(Rml::DataModelConstructor& c, Model& mo
         m.confirm_open = false;
         m.warn_open = false;
         m_PendingRegSlot = -1;
+        m_PickMode = false;
+        m.pick_mode = false;
+        m.pick_label = "Escolher item";
         MarkAllDirty();
     });
     c.BindEventCallback("cl_confirm_reg", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) {
@@ -1007,12 +1036,12 @@ bool CMuForjaCollectionWindow::UpdateMouseEvent()
     if (!m_View.GetModel().confirm_open && g_pNewUISystem)
     {
         if (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY) && g_pMyInventory &&
-            UI::RmlBridge::IsPointerWithin(g_pMyInventory->GetPlacedDocument()))
+            UI::RmlBridge::IsPointerWithin(g_pMyInventory->GetPlacedDocument() ? g_pMyInventory->GetPlacedDocument()->GetElementById("panel") : nullptr))
         {
             return true;
         }
         if (g_pNewUISystem->IsVisible(INTERFACE_STORAGE) && g_pStorageInventory &&
-            UI::RmlBridge::IsPointerWithin(g_pStorageInventory->GetPlacedDocument()))
+            UI::RmlBridge::IsPointerWithin(g_pStorageInventory->GetPlacedDocument() ? g_pStorageInventory->GetPlacedDocument()->GetElementById("panel") : nullptr))
         {
             return true;
         }
@@ -1077,9 +1106,9 @@ bool CMuForjaCollectionWindow::Update()
             const bool invVis = g_pNewUISystem && (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY) || g_pNewUISystem->IsVisible(INTERFACE_STORAGE));
             const bool ptrInInv = !m.confirm_open && g_pNewUISystem && (
                 (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY) && g_pMyInventory &&
-                 UI::RmlBridge::IsPointerWithin(g_pMyInventory->GetPlacedDocument())) ||
+                 UI::RmlBridge::IsPointerWithin(g_pMyInventory->GetPlacedDocument() ? g_pMyInventory->GetPlacedDocument()->GetElementById("panel") : nullptr)) ||
                 (g_pNewUISystem->IsVisible(INTERFACE_STORAGE) && g_pStorageInventory &&
-                 UI::RmlBridge::IsPointerWithin(g_pStorageInventory->GetPlacedDocument())));
+                 UI::RmlBridge::IsPointerWithin(g_pStorageInventory->GetPlacedDocument() ? g_pStorageInventory->GetPlacedDocument()->GetElementById("panel") : nullptr)));
             if (m.inv_open != invVis) { m.inv_open = invVis; m_View.MarkDirty("inv_open"); }
             if (m.under_inv != ptrInInv) { m.under_inv = ptrInInv; m_View.MarkDirty("under_inv"); }
             if (Rml::ElementDocument* doc = m_View.Document())
@@ -1088,6 +1117,38 @@ bool CMuForjaCollectionWindow::Update()
                 {
                     panel->SetClass("inv-open", invVis);
                     panel->SetClass("under-inv", ptrInInv);
+                }
+            }
+        }
+        // Clicks on the Collection panel are consumed by RmlUi (pointer-events: auto),
+        // so the legacy IsPress/IsRelease flags never reach UpdateMouseEvent.
+        // Watch the physical/synthetic button edge and accept a held inventory item.
+        {
+            const bool down = Core::Input::IsKeyDown(VK_LBUTTON);
+            const bool pressedEdge = down && !m_LButtonWasDown;
+            const bool releasedEdge = !down && m_LButtonWasDown;
+            m_LButtonWasDown = down;
+            auto& m = m_View.GetModel();
+            if (!m.confirm_open && (pressedEdge || releasedEdge))
+            {
+                const bool overInv = g_pNewUISystem && (
+                    (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY) && g_pMyInventory &&
+                     UI::RmlBridge::IsPointerWithin(g_pMyInventory->GetPlacedDocument() ? g_pMyInventory->GetPlacedDocument()->GetElementById("panel") : nullptr)) ||
+                    (g_pNewUISystem->IsVisible(INTERFACE_STORAGE) && g_pStorageInventory &&
+                     UI::RmlBridge::IsPointerWithin(g_pStorageInventory->GetPlacedDocument() ? g_pStorageInventory->GetPlacedDocument()->GetElementById("panel") : nullptr)));
+                if (!overInv && IsPointerOverCollectionPanel())
+                {
+                    if (CPickedItem* picked = CInventoryCtrl::GetPickedItem(); picked && picked->GetItem())
+                    {
+                        ITEM copy = *picked->GetItem();
+                        const STORAGE_TYPE src = picked->GetSourceStorageType();
+                        const bool bad = (src == STORAGE_TYPE::TRADE || src == STORAGE_TYPE::MYSHOP);
+                        int serverSlot = -1;
+                        if (src == STORAGE_TYPE::INVENTORY)
+                            serverSlot = MAX_EQUIPMENT_INDEX + static_cast<int>(copy.y) * 8 + static_cast<int>(copy.x);
+                        CInventoryCtrl::BackupPickedItem();
+                        OfferItem(&copy, serverSlot, bad || src != STORAGE_TYPE::INVENTORY);
+                    }
                 }
             }
         }
@@ -1112,5 +1173,5 @@ bool CMuForjaCollectionWindow::Render()
 
 float CMuForjaCollectionWindow::GetLayerDepth()
 {
-    return 4.0f;
+    return 4.6f;
 }
