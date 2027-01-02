@@ -18,21 +18,21 @@ public static class DynamicExperienceCurve
     /// Gets the normal experience multiplier for a character with the given reset count.
     /// </summary>
     /// <param name="resets">The current reset count.</param>
-    /// <returns>The absolute experience rate (80, 60, 40, 20 or 10).</returns>
+    /// <returns>The absolute experience rate (200, 160, 120, 100 or 80).</returns>
     public static float GetExperienceRate(int resets) => resets switch
     {
-        <= 10 => 80f,
-        <= 25 => 60f,
-        <= 50 => 40f,
-        <= 75 => 20f,
-        _ => 10f,
+        <= 10 => 200f,
+        <= 25 => 160f,
+        <= 50 => 120f,
+        <= 75 => 100f,
+        _ => 80f,
     };
 
     /// <summary>
     /// Gets the master experience multiplier for a character with the given reset count (half of the normal rate).
     /// </summary>
     /// <param name="resets">The current reset count.</param>
-    /// <returns>The absolute master experience rate (40, 30, 20, 10 or 5).</returns>
+    /// <returns>The absolute master experience rate (100, 80, 60, 50 or 40).</returns>
     public static float GetMasterExperienceRate(int resets) => GetExperienceRate(resets) / 2f;
 
     /// <summary>

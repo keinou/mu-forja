@@ -12,7 +12,7 @@ using MUnique.OpenMU.PlugIns;
 /// Applies the <see cref="DynamicExperienceCurve"/> to every experience gain (solo and party).
 /// </summary>
 [PlugIn]
-[Display(Name = "Dynamic EXP by Resets (Medium-Hard)", Description = "Scales EXP by reset count: 0-10 RR 80x, 11-25 RR 60x, 26-50 RR 40x, 51-75 RR 20x, 76-100 RR 10x. Master EXP is half. VIP +25% stacks on top.")]
+[Display(Name = "Dynamic EXP by Resets (Medium-Hard)", Description = "Scales EXP by reset count: 0-10 RR 200x, 11-25 RR 160x, 26-50 RR 120x, 51-75 RR 100x, 76-100 RR 80x. Master EXP is half. VIP +25% stacks on top.")]
 [Guid("3B7E9C42-5D18-4A6F-9E21-7C4D0A8F6B11")]
 public class DynamicExperiencePlugIn : IExperienceCalculationPlugIn
 {
