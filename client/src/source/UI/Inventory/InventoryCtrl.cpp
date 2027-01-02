@@ -2,6 +2,7 @@
 #include "stdafx.h"
 #include "UI/Core/UIManager.h"
 #include "UI/Inventory/InventoryCtrl.h"
+#include "UI/MuForja/MuForjaCollectionWindow.h"
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "UI/RmlBridge/RmlPanelGeometry.h"
 #include "UI/Inventory/ItemMng.h"
@@ -967,8 +968,17 @@ bool mu::ui::window::CInventoryCtrl::UpdateMouseEvent()
     else if (m_EventState == EVENT_HOVER && mu::ui::window::IsRelease(VK_LBUTTON) && m_iPointedSquareIndex != -1 &&
              nullptr == GetPickedItem() && false == IsLocked() && m_bRepairMode == false)
     {
-        m_EventState = EVENT_PICKING;
         ITEM* pItem = this->FindItem(m_iPointedSquareIndex);
+        if (pItem && mu::ui::window::IsCollectionPickModeActive())
+        {
+            const bool bad = (m_StorageType == STORAGE_TYPE::TRADE || m_StorageType == STORAGE_TYPE::MYSHOP);
+            const int serverSlot = (m_StorageType == STORAGE_TYPE::INVENTORY)
+                ? (MAX_EQUIPMENT_INDEX + static_cast<int>(pItem->y) * 8 + static_cast<int>(pItem->x))
+                : -1;
+            mu::ui::window::TryOfferInventoryItemToCollection(pItem, serverSlot, bad || m_StorageType != STORAGE_TYPE::INVENTORY);
+            return false;
+        }
+        m_EventState = EVENT_PICKING;
         if (pItem)
         {
             if (CreatePickedItem(this, pItem, true))

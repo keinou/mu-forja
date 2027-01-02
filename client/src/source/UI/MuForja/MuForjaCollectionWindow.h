@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <memory>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -15,6 +16,8 @@ namespace mu::ui::window
 {
     // Consumes @@CL|... silent server notices; returns true if handled.
     bool HandleCollectionTelemetryMessage(const wchar_t* wideText);
+    bool IsCollectionPickModeActive();
+    bool TryOfferInventoryItemToCollection(ITEM* item, int serverSlot, bool fromTradeOrShop);
 
     // MU FORJA Item Collection window ("Coleção da Forja", hotkey 'N' or /colecao).
     class CMuForjaCollectionWindow : public CObject
@@ -54,6 +57,7 @@ namespace mu::ui::window
             bool registered = false;
             bool selected = false;
             bool hasMatch = false;
+            int tier = -1;
             Rml::String slotDomId;
             Rml::String name;
             Rml::String tierBadge;
@@ -75,10 +79,35 @@ namespace mu::ui::window
             Rml::String sel_tier = "Não registrado";
             Rml::String sel_bonus;
             Rml::String sel_next;
-            Rml::String inv_match_text = "Nenhum item compatível no inventário.";
+            Rml::String inv_match_text = "Arraste um item do inventário para esta janela, ou use Escolher item.";
             bool can_register = false;
             bool confirm_open = false;
+            bool warn_open = false;
+            bool pick_mode = false;
+        bool inv_open = false;
+        bool under_inv = false;
+            Rml::String pick_label = "Escolher item";
             Rml::String confirm_text;
+            Rml::String confirm_name;
+            Rml::String confirm_level;
+            Rml::String confirm_opts;
+            Rml::String confirm_tier;
+            Rml::String warn_text;
+            Rml::String tier_row0;
+            Rml::String tier_row1;
+            Rml::String tier_row2;
+            Rml::String tier_row3;
+            Rml::String tier_row4;
+            bool tier_row0_cur = false;
+            bool tier_row1_cur = false;
+            bool tier_row2_cur = false;
+            bool tier_row3_cur = false;
+            bool tier_row4_cur = false;
+            bool tier_row0_lock = false;
+            bool tier_row1_lock = false;
+            bool tier_row2_lock = false;
+            bool tier_row3_lock = false;
+            bool tier_row4_lock = false;
 
             Rml::String def_bar_style = "width: 0%;";
             Rml::String hp_bar_style = "width: 0%;";
@@ -100,14 +129,27 @@ namespace mu::ui::window
         void RebuildView();
         void SelectEntry(int entryId);
         void SendCommand(const std::string& ascii);
-        void RenderItems3D();
+        void MarkAllDirty();
+        void BeginPick();
+        void OfferItem(ITEM* item, int serverSlot, bool fromTradeOrShop);
+        void SubmitRegistration();
+        void SyncSlotTargets();
+        void RenderSlot3D(int slotIndex, const Rml::Vector2f& offset, const Rml::Vector2f& size);
+        void RenderConfirm3D(const Rml::Vector2f& offset, const Rml::Vector2f& size);
+        bool IsPickMode() const { return IsVisible() && m_PickMode && !m_View.GetModel().confirm_open; }
         bool FindBestInventoryMatch(int entryId, int& outServerSlot, int& outItemLevel, int& outTier, bool& outExc, bool& outAnc) const;
 
         CManager* m_pNewUIMng = nullptr;
         UI::RmlBridge::ThemedView<Model> m_View{ "mu_forja_collection",
             [this](Rml::DataModelConstructor& c, Model& model) { BindModel(c, model); },
             { { "Data/Interface/RmlUi/mu_forja_collection.rml" } } };
-        UI::Items::ItemCameraTarget m_ItemTarget{ [this](const Rml::Vector2f&, const Rml::Vector2f&) { RenderItems3D(); } };
+        std::array<std::unique_ptr<UI::Items::ItemCameraTarget>, 12> m_SlotTargets;
+        std::unique_ptr<UI::Items::ItemCameraTarget> m_ConfirmTarget;
+        std::array<float, 12> m_SlotZoom{};
+        float m_ConfirmZoom = 1.0f;
+
+        friend bool IsCollectionPickModeActive();
+        friend bool TryOfferInventoryItemToCollection(ITEM* item, int serverSlot, bool fromTradeOrShop);
 
         bool m_DocShown = false;
         std::mutex m_Mutex;
@@ -131,11 +173,20 @@ namespace mu::ui::window
         bool m_Synced = false;
         bool m_AwaitingSync = false;
         double m_SyncRequestedAt = 0.0;
+        bool m_PickMode = false;
+        bool m_WarnNeeded = false;
+        bool m_LButtonWasDown = false;
+        int m_PendingFingerprint = 0;
+        int m_ConfirmType = -1;
+        int m_ConfirmLevel = 0;
+        int m_ConfirmExc = 0;
+        int m_ConfirmAnc = 0;
         int m_PendingRegSlot = -1;
         int m_PendingRegTier = -1;
         std::array<int, 12> m_VisibleItemTypes{};
         std::array<int, 12> m_VisibleItemLevels{};
         std::array<int, 12> m_VisibleItemExc{};
         std::array<int, 12> m_VisibleItemAnc{};
+        std::array<bool, 12> m_VisibleItemRegistered{};
     };
 }

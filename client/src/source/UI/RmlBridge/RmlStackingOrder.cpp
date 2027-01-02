@@ -79,6 +79,7 @@ constexpr DocumentPlacement Placements[] = {
     {"item_endurance.rml", 3.5f, MainScene},
     {"devil_square_enter.rml", 4.0f, MainScene},
     {"blood_castle_enter.rml", 4.1f, MainScene},
+    {"mu_forja_collection.rml", 4.0f, MainScene},
     {"my_inventory.rml", 4.2f, MainScene},
     {"gens_ranking.rml", 4.2f, MainScene},
     {"lucky_coin_exchange.rml", 4.2f, MainScene},

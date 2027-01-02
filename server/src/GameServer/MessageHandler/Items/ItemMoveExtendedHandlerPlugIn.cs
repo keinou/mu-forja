@@ -1,10 +1,11 @@
-﻿// <copyright file="ItemMoveExtendedHandlerPlugIn.cs" company="MUnique">
+// <copyright file="ItemMoveExtendedHandlerPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameServer.MessageHandler.Items;
 
 using System.Runtime.InteropServices;
+using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameServer.RemoteView.Inventory;
@@ -35,6 +36,12 @@ internal class ItemMoveExtendedHandlerPlugIn : IPacketHandlerPlugIn
         ItemMoveRequestExtended message = packet;
 
         // we don't transmit the item binary data anymore in this extended message.
-        await this._moveAction.MoveItemAsync(player, message.FromSlot, message.FromStorage.Convert(), message.ToSlot, message.ToStorage.Convert()).ConfigureAwait(false);
+        if (!message.FromStorage.TryConvert(out var fromStorage) || !message.ToStorage.TryConvert(out var toStorage))
+        {
+            player.Logger.LogWarning("Rejected ItemMoveRequestExtended with invalid storage: from={FromStorage} (slot {FromSlot}) to={ToStorage} (slot {ToSlot})", message.FromStorage, message.FromSlot, message.ToStorage, message.ToSlot);
+            return;
+        }
+
+        await this._moveAction.MoveItemAsync(player, message.FromSlot, fromStorage, message.ToSlot, toStorage).ConfigureAwait(false);
     }
 }
